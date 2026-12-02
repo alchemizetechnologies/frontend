@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { readAccountProfiles } from "./accountStorage";
 import "./AccountContact.css";
 
 const INITIAL_CONTACTS = [
@@ -32,177 +30,27 @@ const INITIAL_CONTACTS = [
   },
 ];
 
-const MORE_MENU_CATEGORIES = [
-  {
-    id: "crm",
-    label: "CRM",
-    items: [
-      { label: "Contacts", pinned: true },
-      { label: "Companies", pinned: true },
-      { label: "Deals", pinned: true },
-      { label: "Tickets", pinned: false },
-      { label: "Products", pinned: false },
-      { label: "Orders", pinned: false },
-      { label: "Segments", pinned: true },
-      { label: "Inbox", pinned: false },
-      { label: "Calls", pinned: false },
-      { label: "Meetings", pinned: false },
-      { label: "Tasks", pinned: false },
-    ],
-  },
-  {
-    id: "marketing",
-    label: "Marketing",
-    items: [
-      { label: "AEO", pinned: true },
-      { label: "Marketing Emails", pinned: true },
-      { label: "Forms", pinned: true },
-      { label: "Campaigns", pinned: true },
-      { label: "Ads", pinned: false },
-      { label: "Social", pinned: false },
-    ],
-  },
-  {
-    id: "content",
-    label: "Content",
-    items: [
-      { label: "Website Pages", pinned: true },
-      { label: "Blog", pinned: true },
-      { label: "Landing Pages", pinned: false },
-      { label: "SEO", pinned: false },
-    ],
-  },
-  {
-    id: "sales",
-    label: "Sales",
-    items: [
-      { label: "Deals", pinned: true },
-      { label: "Forecast", pinned: false },
-      { label: "Sequences", pinned: false },
-      { label: "Documents", pinned: false },
-    ],
-  },
-  {
-    id: "reporting",
-    label: "Reporting",
-    items: [
-      { label: "Dashboards", pinned: true },
-      { label: "Reports", pinned: false },
-    ],
-  },
-];
-
-function NavIcon({ type }) {
-  switch (type) {
-    case "home":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <path d="M3.5 10.5 12 3.5l8.5 7V19.5a1.5 1.5 0 0 1-1.5 1.5H14.5v-5.5h-5V21H5a1.5 1.5 0 0 1-1.5-1.5v-9Z" />
-        </svg>
-      );
-    case "contacts":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <rect x="4" y="3" width="16" height="18" rx="3" />
-          <circle cx="12" cy="9.2" r="2.6" />
-          <path d="M7.8 17c.9-2.1 2.3-3.1 4.2-3.1s3.3 1 4.2 3.1" />
-        </svg>
-      );
-    case "companies":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <rect x="3.5" y="3.5" width="10.5" height="17" rx="2" />
-          <path d="M14 9.5h5a1.5 1.5 0 0 1 1.5 1.5v9.5H14M7.5 7.5h2.5M7.5 11.5h2.5M7.5 15.5h2.5" />
-        </svg>
-      );
-    case "deals":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M12 7v10M14.6 9.6c0-1.1-1.1-1.9-2.6-1.9s-2.6.8-2.6 1.9 1.1 1.6 2.6 2 2.6.9 2.6 2.1-1.1 1.9-2.6 1.9-2.6-.8-2.6-1.9" />
-        </svg>
-      );
-    case "segments":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <rect x="4" y="4" width="16" height="16" rx="3" />
-          <path d="M8 8.8h8M8 12.2h5.5M8 15.6h3.5" />
-        </svg>
-      );
-    case "aeo":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <path d="M4.5 13.5V9.2l11-4.2v12.5l-11-4Z" />
-          <path d="M18.2 8.5a4.2 4.2 0 0 1 0 5.5M7.2 14.6l1.4 4.6" />
-        </svg>
-      );
-    case "email":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <rect x="3" y="5" width="18" height="14" rx="2.5" />
-          <path d="m3.8 6.8 8.2 5.8 8.2-5.8" />
-        </svg>
-      );
-    case "forms":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <rect x="4.5" y="3" width="15" height="18" rx="2.5" />
-          <path d="M8 8h8M8 12h8M8 16h4.5" />
-        </svg>
-      );
-    case "campaigns":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <circle cx="12" cy="12" r="8.5" />
-          <circle cx="12" cy="12" r="4.5" />
-          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "pages":
-      return (
-        <svg viewBox="0 0 24 24" className="hs-ico">
-          <rect x="3" y="4" width="18" height="16" rx="2.5" />
-          <path d="M3 9h18M8.5 4v5" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
-
-export default function WorkspaceDashboard() {
-  const { accountNumber } = useParams();
-  const [activeNav, setActiveNav] = useState("contacts");
+export default function AccountContact() {
   const [activeTab, setActiveTab] = useState("all"); // all | mine | unassigned
-  const [contacts, setContacts] = useState(INITIAL_CONTACTS);
+  const [contacts, setContacts] = useState(() => {
+    try { const saved = JSON.parse(localStorage.getItem("workspace.contacts.v1")); return Array.isArray(saved) ? saved : INITIAL_CONTACTS; }
+    catch { return INITIAL_CONTACTS; }
+  });
   const [selectedIds, setSelectedIds] = useState([]);
   const [tableSearch, setTableSearch] = useState("");
-  const [topSearch, setTopSearch] = useState("");
   const [emailBannerDismissed, setEmailBannerDismissed] = useState(false);
   const [gmailConnected, setGmailConnected] = useState(false);
-  const [setupCollapsed, setSetupCollapsed] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [activeMoreCat, setActiveMoreCat] = useState("crm");
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [newCompany, setNewCompany] = useState("HubSpot");
   const [toastMsg, setToastMsg] = useState("");
 
+  useEffect(() => {
+    try { localStorage.setItem("workspace.contacts.v1", JSON.stringify(contacts)); } catch { /* storage unavailable */ }
+  }, [contacts]);
+
   const tableSearchRef = useRef(null);
-
-  const profiles = readAccountProfiles();
-  const matchedProfile = Object.values(profiles).find(
-    (p) => String(p.accountNumber) === String(accountNumber)
-  );
-  const companyName =
-    matchedProfile?.companyName ||
-    localStorage.getItem("companyName") ||
-    "Alchemize Technologies";
-
-  const activeMoreCategory =
-    MORE_MENU_CATEGORIES.find((c) => c.id === activeMoreCat) ||
-    MORE_MENU_CATEGORIES[0];
 
   useEffect(() => {
     const onKey = (e) => {
@@ -235,10 +83,10 @@ export default function WorkspaceDashboard() {
   }, [contacts, activeTab, tableSearch]);
 
   const toggleSelectAll = () => {
-    if (selectedIds.length === filteredContacts.length) {
-      setSelectedIds([]);
+    if (filteredContacts.every((c) => selectedIds.includes(c.id))) {
+      setSelectedIds((prev) => prev.filter((id) => !filteredContacts.some((c) => c.id === id)));
     } else {
-      setSelectedIds(filteredContacts.map((c) => c.id));
+      setSelectedIds((prev) => [...new Set([...prev, ...filteredContacts.map((c) => c.id)])]);
     }
   };
 
@@ -310,245 +158,8 @@ export default function WorkspaceDashboard() {
   };
 
   return (
-    <div className="hs-page">
-      {/* Top Bar */}
-      <header className="hs-topbar">
-        <div className="hs-topbar-left">
-          <Link to="/" className="hs-brand-btn" title="Back to HubSpot Accounts">
-            <svg className="hs-hubspot-mark" viewBox="0 0 28 28" aria-hidden="true">
-              <path
-                fill="#ff7a59"
-                d="M20.8 9.6V6.3a2.4 2.4 0 0 0 1.4-2.2 2.4 2.4 0 1 0-4.8 0c0 1 .6 1.8 1.4 2.2v3.3a6.5 6.5 0 0 0-3.2 1.5l-8.4-6.5a2.8 2.8 0 0 0 .1-.8 2.8 2.8 0 1 0-2.8 2.8c.6 0 1.1-.2 1.6-.5l8.2 6.4a6.5 6.5 0 0 0-.1 6.2l-2.6 2.6a2.3 2.3 0 0 0-.7-.1 2.4 2.4 0 1 0 2.4 2.4c0-.3-.1-.5-.1-.7l2.5-2.5a6.5 6.5 0 1 0 5.1-10.8Zm-1.1 9.6a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Z"
-              />
-            </svg>
-          </Link>
-
-          <div className="hs-search-box">
-            <input
-              type="search"
-              placeholder="Find in HubSpot"
-              value={topSearch}
-              onChange={(e) => setTopSearch(e.target.value)}
-            />
-            <span className="hs-search-lens">⌕</span>
-          </div>
-
-          <button type="button" className="hs-top-action">
-            <span className="hs-sparkle">✦</span>
-            <span>Breeze Assistant</span>
-          </button>
-
-          <button type="button" className="hs-top-action">
-            <span className="hs-up-ring">↑</span>
-            <span>Upgrade</span>
-          </button>
-        </div>
-
-        <div className="hs-topbar-right">
-          <button
-            type="button"
-            className="hs-top-icon"
-            title="Create Contact"
-            onClick={() => setAddModalOpen(true)}
-          >
-            +
-          </button>
-          <button type="button" className="hs-top-icon" title="Calls">📞</button>
-          <button type="button" className="hs-top-icon" title="Marketplace">🏪</button>
-          <button type="button" className="hs-top-icon" title="Help">?</button>
-          <button type="button" className="hs-top-icon" title="Settings">⚙</button>
-          <button type="button" className="hs-top-icon" title="Notifications">🔔</button>
-          <button type="button" className="hs-top-icon" title="Assistant">◎</button>
-
-          <span className="hs-top-sep" />
-
-          <Link to="/" className="hs-account-pill" title="Switch HubSpot Account">
-            <span className="hs-account-avatar">
-              {companyName.charAt(0).toUpperCase()}
-            </span>
-            <span className="hs-account-name">{companyName}</span>
-            <span className="hs-account-caret">▾</span>
-          </Link>
-        </div>
-      </header>
-
-      {/* Main Shell */}
-      <div className="hs-shell">
-        {/* Dark Left Sidebar */}
-        <aside className="hs-rail">
-          <div className="hs-rail-scroll">
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "home" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("home")}
-            >
-              <NavIcon type="home" />
-              <span>Home</span>
-            </button>
-
-            <div className="hs-rail-divider" />
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "contacts" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("contacts")}
-            >
-              <NavIcon type="contacts" />
-              <span>Contacts</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "companies" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("companies")}
-            >
-              <NavIcon type="companies" />
-              <span>Companies</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "deals" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("deals")}
-            >
-              <NavIcon type="deals" />
-              <span>Deals</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "segments" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("segments")}
-            >
-              <NavIcon type="segments" />
-              <span>Segments</span>
-            </button>
-
-            <div className="hs-rail-group">
-              <span>⌄</span>
-              <span>Marketing</span>
-            </div>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "aeo" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("aeo")}
-            >
-              <NavIcon type="aeo" />
-              <span>AEO</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "emails" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("emails")}
-            >
-              <NavIcon type="email" />
-              <span>Marketing Emails</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "forms" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("forms")}
-            >
-              <NavIcon type="forms" />
-              <span>Forms</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "campaigns" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("campaigns")}
-            >
-              <NavIcon type="campaigns" />
-              <span>Campaigns</span>
-              <span className="hs-rail-up-badge">↑</span>
-            </button>
-
-            <div className="hs-rail-group">
-              <span>⌄</span>
-              <span>Content</span>
-            </div>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "pages" ? "is-selected" : ""}`}
-              onClick={() => setActiveNav("pages")}
-            >
-              <NavIcon type="pages" />
-              <span>Website Pages</span>
-            </button>
-
-            <button
-              type="button"
-              className={`hs-rail-link ${activeNav === "more" ? "is-selected" : ""}`}
-              onClick={() => setMoreOpen((o) => !o)}
-            >
-              <span className="hs-dots">•••</span>
-              <span>More</span>
-            </button>
-          </div>
-
-          <div className="hs-setup-dock">
-            <button
-              type="button"
-              className="hs-setup-dock-btn"
-              onClick={() => setSetupCollapsed((s) => !s)}
-              aria-label="Toggle setup card"
-            >
-              {setupCollapsed ? "⌃" : "⌄"}
-            </button>
-            {!setupCollapsed && (
-              <div className="hs-setup-box">
-                <p>Complete your setup and reach your goals faster.</p>
-                <button type="button" className="hs-setup-go-btn">
-                  <span>◎</span>
-                  <span>Continue</span>
-                </button>
-              </div>
-            )}
-          </div>
-        </aside>
-
-        {/* More Flyout */}
-        {moreOpen && (
-          <div className="hs-flyout" onMouseLeave={() => setMoreOpen(false)}>
-            <div className="hs-flyout-cats">
-              {MORE_MENU_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  className={`hs-flyout-cat ${activeMoreCat === cat.id ? "is-active" : ""}`}
-                  onMouseEnter={() => setActiveMoreCat(cat.id)}
-                  onClick={() => setActiveMoreCat(cat.id)}
-                >
-                  <span>{cat.label}</span>
-                  <span>›</span>
-                </button>
-              ))}
-            </div>
-            <div className="hs-flyout-items">
-              {activeMoreCategory.items.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  className="hs-flyout-item"
-                  onClick={() => {
-                    setActiveNav(item.label.toLowerCase());
-                    setMoreOpen(false);
-                  }}
-                >
-                  <span>{item.label}</span>
-                  {item.pinned && <span>📌</span>}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Main Contacts Sheet */}
-        <main className="hs-contacts-sheet">
+    <div className="account-contacts-root">
+        <section className="hs-contacts-sheet">
           {/* Top Email Sync Banner */}
           {!emailBannerDismissed && (
             <section className="hs-email-banner">
@@ -562,11 +173,11 @@ export default function WorkspaceDashboard() {
                   className={`hs-gmail-btn ${gmailConnected ? "is-connected" : ""}`}
                   onClick={() => {
                     setGmailConnected((v) => !v);
-                    showToast(!gmailConnected ? "Gmail synced with Contacts" : "Gmail disconnected");
+                    showToast(!gmailConnected ? "Gmail demo enabled (no real connection)" : "Gmail demo disabled");
                   }}
                 >
                   <span className="hs-gmail-m">M</span>
-                  <span>{gmailConnected ? "Gmail Connected ✓" : "Connect Gmail"}</span>
+                  <span>{gmailConnected ? "Gmail demo enabled ✓" : "Connect Gmail"}</span>
                 </button>
               </div>
               <button
@@ -739,7 +350,7 @@ export default function WorkspaceDashboard() {
                         type="checkbox"
                         checked={
                           filteredContacts.length > 0 &&
-                          selectedIds.length === filteredContacts.length
+                          filteredContacts.every((c) => selectedIds.includes(c.id))
                         }
                         onChange={toggleSelectAll}
                       />
@@ -841,7 +452,7 @@ export default function WorkspaceDashboard() {
               </div>
             </div>
           </section>
-        </main>
+        </section>
 
         {/* Add Contact Modal */}
         {addModalOpen && (
@@ -902,7 +513,6 @@ export default function WorkspaceDashboard() {
         )}
 
         {toastMsg && <div className="hs-toast">{toastMsg}</div>}
-      </div>
     </div>
   );
 }

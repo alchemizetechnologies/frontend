@@ -1,0 +1,22 @@
+.mem-page{position:relative;isolation:isolate;background:#fff;color:#253342;flex:1;min-width:0;min-height:0;width:100%;height:100%;overflow:auto;font-family:inherit;box-sizing:border-box;}
+.mem-content{display:flex;flex-direction:column;align-items:center;text-align:center;padding:94px 24px 160px;box-sizing:border-box;}
+.mem-keys{width:210px;height:190px;display:block;flex:none;}
+.mem-content h1{font-size:20px;line-height:1.4;font-weight:600;margin:24px 0 30px;color:#253342;}
+.mem-content p{font-size:14px;line-height:24px;margin:0 0 23px;}
+.mem-content a{font-size:14px;font-weight:700;color:#005e63;text-decoration:none;}
+.mem-content a:hover{text-decoration:underline;}
+.mem-feedback{position:absolute;left:10px;bottom:0;width:330px;max-width:calc(100% - 20px);background:#fff;border:1px solid #e1e1e1;border-radius:9px 9px 0 0;box-shadow:0 0 6px #0002;text-align:center;padding:16px 24px 17px;box-sizing:border-box;color:#202020;z-index:2;}
+.mem-feedback h2{font-size:16px;line-height:27px;font-weight:700;margin:0 0 42px;}
+.mem-close{position:absolute;right:9px;top:7px;background:none;border:0;color:#555;font-size:20px;cursor:pointer;padding:0 4px;}
+.mem-ratings{display:flex;justify-content:space-around;align-items:center;gap:12px;}
+.mem-ratings button{width:54px;height:54px;padding:0;background:none;border:0;cursor:pointer;border-radius:50%;transition:transform .15s;}
+.mem-ratings button:hover{transform:translateY(-3px);}
+.mem-ratings button[aria-pressed=true]{outline:3px solid #005e63;outline-offset:3px;}
+.mem-ratings svg{display:block;width:100%;height:100%;}
+.mem-feedback form{text-align:left;margin-top:20px;font-size:13px;}
+.mem-feedback textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #aaa;border-radius:5px;padding:7px;margin:6px 0 12px;font:inherit;resize:vertical;}
+.mem-submit{background:#00494c;color:white;border:0;border-radius:20px;padding:9px 16px;font-weight:600;cursor:pointer;}
+.mem-feedback p{font-size:13px;line-height:20px;}
+.mem-page button:focus-visible,.mem-page a:focus-visible{outline:2px solid #007b83;outline-offset:3px;}
+@media(max-width:700px){.mem-content{padding:50px 16px 40px;}.mem-content h1{font-size:18px;}.mem-feedback{position:relative;bottom:auto;left:auto;margin:12px auto 0;}.mem-keys{width:175px;height:165px;}}
+@media(max-height:620px){.mem-content{padding-top:45px;}.mem-feedback{position:relative;bottom:auto;margin-top:0;}}

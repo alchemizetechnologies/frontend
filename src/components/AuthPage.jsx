@@ -126,6 +126,9 @@ export default function AuthPage({ mode = "signup" }) {
   const [isTestLogin, setIsTestLogin] = useState(false);
   const [authError, setAuthError] = useState("");
   const [email, setEmail] = useState("");
+  const [showProviders, setShowProviders] = useState(false);
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  useEffect(() => { setShowProviders(false); setAuthError(""); }, [mode]);
   const handleEmailSubmit = useCallback((event) => {
     event.preventDefault();
     const emailAddress = email.trim().toLowerCase();
@@ -140,15 +143,12 @@ export default function AuthPage({ mode = "signup" }) {
       if (isSignup) {
         navigate("/onboarding/role");
       } else {
-        setIsTestLogin(true);
-        setWelcomeUser({
-          email: emailAddress,
-          name: emailAddress.split("@")[0],
-        });
+        navigate("/account", { replace: true });
       }
       return;
     }
 
+    if (!isSignup) setShowProviders(true);
     setAuthError("Email sign-in will be available when backend authentication is connected.");
   }, [email, isLocalDevEmailTestMode, isSignup, navigate]);
 
@@ -170,7 +170,7 @@ export default function AuthPage({ mode = "signup" }) {
     }
 
     markAccountCreated(account.email);
-    setWelcomeUser(account);
+    navigate("/account", { replace: true });
   }, [isSignup, navigate]);
 
   const handleGoogleError = useCallback((message) => {
@@ -188,7 +188,7 @@ export default function AuthPage({ mode = "signup" }) {
             </p>
             <h1>Welcome to Alchemize Technologies</h1>
             <p>{welcomeUser.name ? `Welcome, ${welcomeUser.name}.` : "You have signed in successfully."}</p>
-            <Link className="welcome-continue" to="/onboarding/role">Continue</Link>
+            <Link className="welcome-continue" to="/account">Continue</Link>
           </section>
         ) : isSignup ? (
           <section className="signup-card" aria-label="Create account">
@@ -233,30 +233,18 @@ export default function AuthPage({ mode = "signup" }) {
             <AlchemizeMark login />
             <h1>Sign in</h1>
             <p className="login-create">or <Link to="/signup">create an account</Link></p>
-            <GoogleSignInButton width={364} onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
-            <div className="login-divider"><span>OR</span></div>
-            {isLocalDevEmailTestMode && (
-              <p className="auth-test-note" role="note">Local test mode only: email is not verified or saved as an account.</p>
-            )}
             <form className="email-auth-form" onSubmit={handleEmailSubmit}>
-              <label htmlFor="login-email">Email address</label>
-              <input
-                id="login-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@company.com"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-              />
-              <button type="submit">Continue with email</button>
+              <label htmlFor="login-email">Email</label>
+              <input id="login-email" type="email" autoComplete="email"
+                placeholder="Enter your email" value={email} autoFocus
+                onChange={(event) => { setEmail(event.target.value); setAuthError(""); setShowProviders(false); }} required />
+              <button type="submit" disabled={!validEmail}>Continue</button>
             </form>
             {authError && <p className="auth-error" role="alert">{authError}</p>}
-            <p className="auth-note">
-              {isLocalDevEmailTestMode
-                ? "Test only: no email is sent or verified."
-                : "Email sign-in requires backend authentication."}
-            </p>
+            {showProviders && <div className="login-provider-options">
+              <p className="auth-note">Alternatively, choose your Google account to continue.</p>
+              <GoogleSignInButton width={364} onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
+            </div>}
             <div className="login-demo">
               <span>See how Alchemize Technologies can help you achieve your growth goals.</span>
               <Link to="/contact">Get a demo</Link>

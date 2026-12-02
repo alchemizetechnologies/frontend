@@ -1,0 +1,38 @@
+/* Temporary image placeholders */
+
+.seo-image-placeholder {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.seo-feature p,
+.seo-pricing td {
+  white-space: pre-line;
+}
+
+.seo-pricing {
+  scroll-margin-top: 100px;
+}
+
+.seo-chat-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .seo-image-placeholder {
+    display: none;
+  }
+
+  .seo-hero,
+  .seo-feature,
+  .seo-feature.seo-reverse {
+    display: flex;
+    flex-direction: column;
+  }
+}

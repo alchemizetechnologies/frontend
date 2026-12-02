@@ -4,9 +4,40 @@ import { readAccountProfiles } from "./accountStorage";
 import AccountContact from "./AccountContact";
 import Companies from "./companies";
 import Deals from "./Deals";
-import Segments from "./Segments";
+import Segments from "./Segmentss";
+import Inbox from "./Inbox";
+import Calls from "./Calls";
+import Meetings from "./Meetings";
+import MessageTemplates from "./MessageTemplates";
+import Snippets from "./Snippets";
+import Playbooks from "./Playbooks";
+import Ads from "./Ads";
+import MarketingEvents from "./MarketingEvents";
 import AEO from "./AEO";
 import MarketingEmails from "./Marketingemails";
+import Forms from "./Forms";
+import BuyerIntent from "./BuyerIntent";
+import BrandIdentity from "./BrandIdentity";
+import SEO from "./SEO";
+import Campaigns from "./Campaigns";
+import SocialMedia from "./SocialMedia";
+import LeadScoring from "./LeadScoring";
+import WebTraffic from "./WebTraffic";
+import WebsitePages from "./WebsitePages";
+import LandingPages from "./LandingPages";
+import Blog from "./Blog";
+import Memberships from "./Memberships";
+import DesignManager from "./DesignManager";
+import DeveloperProjects from "./DeveloperProjects";
+import DeveloperChangelog from "./DeveloperChangelog";
+import DeveloperDocsHome from "./DeveloperDocsHome";
+import ReportsDashboard from "./ReportsDashboard";
+import Workflows from "./Workflows";
+import StarterUpgrade from "./StarterUpgrade";
+import RevenueWelcome from "./RevenueWelcome";
+import Tickets from "./Tickets";
+import Products from "./Products";
+import Orders from "./Orders";
 import "./AccountsDashboard.css";
 
 const START_GUIDES = [
@@ -15,7 +46,7 @@ const START_GUIDES = [
     label: "Marketing Guide",
     title: "Your Marketing tools progress",
     baseProgress: 40,
-    aiTip: "Connecting your sending domain boosts email open rates by up to 28%.",
+    aiTip: "Authenticate your sending domain to support email deliverability.",
     tasks: [
       {
         id: "mkt-1",
@@ -38,7 +69,7 @@ const START_GUIDES = [
     label: "Sales Guide",
     title: "Your Sales tools progress",
     baseProgress: 25,
-    aiTip: "Teams with customized deal stages close deals 18% faster on average.",
+    aiTip: "Customize your deal stages to reflect your actual sales process.",
     tasks: [
       {
         id: "sls-1",
@@ -54,7 +85,7 @@ const START_GUIDES = [
     label: "Customer Service Guide",
     title: "Your Customer Service tools progress",
     baseProgress: 18,
-    aiTip: "Import your existing contacts first so Breeze AI can auto-tag support tickets.",
+    aiTip: "Start by importing existing contacts and organizing your support inbox.",
     tasks: [
       {
         id: "srv-1",
@@ -77,7 +108,7 @@ const START_GUIDES = [
     label: "Content Guide",
     title: "Your Content tools progress",
     baseProgress: 10,
-    aiTip: "Start with a pre-built starter theme to publish your landing page in under 10 mins.",
+    aiTip: "Start with a pre-built theme to simplify your first landing page.",
     tasks: [
       {
         id: "cnt-1",
@@ -121,7 +152,10 @@ const MORE_MENU_CATEGORIES = [
       { label: "Inbox", pinned: false },
       { label: "Calls", pinned: false },
       { label: "Meetings", pinned: false },
-      { label: "Tasks", pinned: false },
+      { label: "Tasks", pinned: true },
+      { label: "Message Templates", pinned: false },
+      { label: "Snippets", pinned: false },
+      { label: "Playbooks", locked: true, divider: true },
     ],
   },
   {
@@ -130,10 +164,16 @@ const MORE_MENU_CATEGORIES = [
     items: [
       { label: "AEO", pinned: true },
       { label: "Marketing Emails", pinned: true },
-      { label: "Forms", pinned: true },
-      { label: "Campaigns", pinned: true },
       { label: "Ads", pinned: false },
-      { label: "Social", pinned: false },
+      { label: "Events", pinned: false },
+      { label: "Forms", pinned: true },
+      { label: "Buyer Intent", pinned: false },
+      { label: "Brand", pinned: false },
+      { label: "SEO", locked: true, divider: true },
+      { label: "Campaigns", locked: true },
+      { label: "Social", locked: true },
+      { label: "Lead Scoring", locked: true },
+      { label: "Web Traffic Analytics", locked: true },
     ],
   },
   {
@@ -141,9 +181,15 @@ const MORE_MENU_CATEGORIES = [
     label: "Content",
     items: [
       { label: "Website Pages", pinned: true },
-      { label: "Blog", pinned: true },
       { label: "Landing Pages", pinned: false },
-      { label: "SEO", pinned: false },
+      { label: "Blog", pinned: true },
+      { label: "Memberships", pinned: false },
+      { label: "Design Manager", pinned: false },
+      { label: "Videos", locked: true, divider: true },
+      { label: "Podcasts", locked: true },
+      { label: "Case Studies", locked: true },
+      { label: "Embeds", locked: true },
+      { label: "Remix", locked: true },
     ],
   },
   {
@@ -160,6 +206,7 @@ const MORE_MENU_CATEGORIES = [
     id: "revenue",
     label: "Revenue",
     items: [
+      { label: "Revenue Hub", pinned: false },
       { label: "Invoices", pinned: false },
       { label: "Payment Links", pinned: false },
       { label: "Quotes", pinned: false },
@@ -213,9 +260,68 @@ const MORE_MENU_CATEGORIES = [
     items: [
       { label: "Apps", pinned: false },
       { label: "Sandboxes", pinned: false },
+      { label: "Documentation", pinned: false },
     ],
   },
 ];
+
+// Main sidebar structure (rendered from data so every item is styled the same way)
+const RAIL_ITEMS = [
+  { kind: "link", key: "home", label: "Home", icon: "home" },
+  { kind: "divider" },
+  { kind: "link", key: "contacts", label: "Contacts", icon: "contacts" },
+  { kind: "link", key: "companies", label: "Companies", icon: "companies" },
+  { kind: "link", key: "deals", label: "Deals", icon: "deals" },
+  { kind: "link", key: "segments", label: "Segments", icon: "segments" },
+  { kind: "group", label: "Marketing" },
+  { kind: "link", key: "aeo", label: "AEO", icon: "aeo" },
+  { kind: "link", key: "emails", label: "Marketing Emails", icon: "email" },
+  { kind: "link", key: "forms", label: "Forms", icon: "forms" },
+  { kind: "link", key: "campaigns", label: "Campaigns", icon: "campaigns", badge: true },
+  { kind: "group", label: "Content" },
+  { kind: "link", key: "pages", label: "Website Pages", icon: "pages" },
+  { kind: "link", key: "blog", label: "Blog", icon: "blog" },
+  { kind: "group", label: "Platform" },
+  { kind: "link", key: "dashboards", label: "Dashboards", icon: "dashboards" },
+  { kind: "link", key: "workflows", label: "Workflows", icon: "workflows", badge: true },
+];
+
+const GUIDE_ICONS = {
+  marketing: "aeo",
+  sales: "deals",
+  service: "heart",
+  content: "pages",
+  revenue: "deals",
+};
+
+// Keep sidebar, search and More menu on the same navigation keys.
+const NAV_ALIASES = {
+  "marketing emails": "emails",
+  "website pages": "pages",
+  "marketing events": "events",
+  "all forms": "forms",
+};
+const navKey = (label) => {
+  const key = label.trim().toLowerCase();
+  return NAV_ALIASES[key] || key;
+};
+const NAV_LABELS = Object.fromEntries(
+  MORE_MENU_CATEGORIES.flatMap((category) =>
+    category.items.map((item) => [navKey(item.label), item.label])
+  )
+);
+
+function UnavailablePage({ page, onBack }) {
+  return (
+    <section className="hs-panel" style={{ padding: 24 }}>
+      <h1>{NAV_LABELS[page] || page}</h1>
+      <p>This page is not connected yet.</p>
+      <button type="button" className="hs-gradient-cta" onClick={onBack}>
+        Back to Home
+      </button>
+    </section>
+  );
+}
 
 function NavIcon({ type }) {
   switch (type) {
@@ -441,20 +547,27 @@ export default function WorkspaceDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [checkedTasks, setCheckedTasks] = useState({});
-  const [connectedApps, setConnectedApps] = useState({ gmail: true });
+  const [connectedApps, setConnectedApps] = useState({});
   const [breezeOpen, setBreezeOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [setupPrompt, setSetupPrompt] = useState("");
+  const [setupMessages, setSetupMessages] = useState([]);
 
   const searchInputRef = useRef(null);
   const railScrollRef = useRef(null);
-  const crmRef = useRef(null);
-  const mktRef = useRef(null);
-  const contentRef = useRef(null);
-  const platformRef = useRef(null);
+  const moreRef = useRef(null);
+  const flyoutRef = useRef(null);
+  const moreItemsRef = useRef(null);
+  const accountRef = useRef(null);
+  const [moreScroll, setMoreScroll] = useState({ up: false, down: false });
+  const measureMore = () => {
+    const el = moreItemsRef.current;
+    if (el) setMoreScroll({ up: el.scrollTop > 2, down: el.scrollTop + el.clientHeight < el.scrollHeight - 2 });
+  };
 
   const [scrollState, setScrollState] = useState({
     canScrollUp: false,
     canScrollDown: true,
-    activeSection: "crm",
   });
 
   const profiles = readAccountProfiles();
@@ -465,6 +578,13 @@ export default function WorkspaceDashboard() {
     matchedProfile?.companyName ||
     localStorage.getItem("companyName") ||
     "Alchemize Technologies";
+  const ownerName =
+    matchedProfile?.fullName ||
+    matchedProfile?.name ||
+    matchedProfile?.ownerName ||
+    matchedProfile?.userName ||
+    "Account owner";
+  const ownerEmail = matchedProfile?.email || matchedProfile?.userEmail || "";
 
   const activeGuide =
     START_GUIDES.find((g) => g.id === activeGuideId) || START_GUIDES[2];
@@ -472,6 +592,24 @@ export default function WorkspaceDashboard() {
   const activeMoreCategory =
     MORE_MENU_CATEGORIES.find((c) => c.id === activeMoreCat) ||
     MORE_MENU_CATEGORIES[0];
+
+  function sendSetupPrompt(e) {
+    e.preventDefault();
+    const question = setupPrompt.trim();
+    if (!question) return;
+    const next = activeGuide.tasks.find((t) => !checkedTasks[t.id]);
+    setSetupMessages((old) => [
+      ...old,
+      { role: "You", text: question },
+      {
+        role: "Setup guide (demo)",
+        text: next
+          ? `Next recommended step: ${next.title}. ${next.desc}. Use the checklist above to track your progress.`
+          : "All tasks in this guide are marked complete. Choose another guide to continue.",
+      },
+    ]);
+    setSetupPrompt("");
+  }
 
   const currentGuideProgress = useMemo(() => {
     const total = activeGuide.tasks.length;
@@ -502,7 +640,10 @@ export default function WorkspaceDashboard() {
         results.push({
           type: "Guide",
           label: g.label,
-          action: () => setActiveGuideId(g.id),
+          action: () => {
+            setActiveNav("home");
+            setActiveGuideId(g.id);
+          },
         });
       }
       g.tasks.forEach((t) => {
@@ -510,7 +651,10 @@ export default function WorkspaceDashboard() {
           results.push({
             type: "Task",
             label: t.title,
-            action: () => setActiveGuideId(g.id),
+            action: () => {
+              setActiveNav("home");
+              setActiveGuideId(g.id);
+            },
           });
         }
       });
@@ -522,15 +666,13 @@ export default function WorkspaceDashboard() {
           results.push({
             type: cat.label,
             label: item.label,
-            action: () => {
-              setActiveNav(item.label.toLowerCase());
-            },
+            action: () => setActiveNav(navKey(item.label)),
           });
         }
       });
     });
 
-    return results.slice(0, 6);
+    return results.filter((item, index, all) => all.findIndex((other) => other.label === item.label) === index).slice(0, 6);
   }, [searchQuery]);
 
   useEffect(() => {
@@ -542,6 +684,7 @@ export default function WorkspaceDashboard() {
         setSearchFocused(false);
         setBreezeOpen(false);
         setMoreOpen(false);
+        setAccountOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -552,18 +695,9 @@ export default function WorkspaceDashboard() {
     const el = railScrollRef.current;
     if (!el) return;
     const { scrollTop, scrollHeight, clientHeight } = el;
-    const maxScroll = Math.max(1, scrollHeight - clientHeight);
-    const ratio = scrollTop / maxScroll;
-
-    let section = "crm";
-    if (ratio > 0.72) section = "platform";
-    else if (ratio > 0.42) section = "content";
-    else if (ratio > 0.16) section = "marketing";
-
     setScrollState({
       canScrollUp: scrollTop > 10,
       canScrollDown: scrollTop + clientHeight < scrollHeight - 10,
-      activeSection: section,
     });
   };
 
@@ -574,21 +708,61 @@ export default function WorkspaceDashboard() {
   const scrollRailTo = (direction) => {
     const el = railScrollRef.current;
     if (!el) return;
-    el.scrollTo({
-      top: direction === "down" ? el.scrollHeight : 0,
-      behavior: "smooth",
-    });
+    el.scrollBy({ top: direction === "down" ? 180 : -180, behavior: "smooth" });
   };
 
-  const jumpToSection = (ref) => {
-    const container = railScrollRef.current;
-    const target = ref.current;
-    if (!container || !target) return;
-    container.scrollTo({
-      top: target.offsetTop - 8,
-      behavior: "smooth",
-    });
-  };
+  // "More" flyout: close on outside click
+  useEffect(() => {
+    if (!moreOpen) return;
+    const closeOutside = (event) => {
+      if (
+        !flyoutRef.current?.contains(event.target) &&
+        !moreRef.current?.contains(event.target)
+      ) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [moreOpen]);
+
+  // Account menu: close on outside click
+  useEffect(() => {
+    if (!accountOpen) return;
+    const closeOutside = (event) => {
+      if (!accountRef.current?.contains(event.target)) setAccountOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [accountOpen]);
+
+  useEffect(() => {
+    if (!moreOpen || !moreItemsRef.current) return;
+    const el = moreItemsRef.current;
+    el.scrollTop = 0;
+    measureMore();
+    const observer = window.ResizeObserver ? new ResizeObserver(measureMore) : null;
+    observer?.observe(el);
+    window.addEventListener("resize", measureMore);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", measureMore); };
+  }, [activeMoreCat, moreOpen]);
+
+  // Re-measure sidebar after first paint, on resize and when its size changes
+  useEffect(() => {
+    const el = railScrollRef.current;
+    if (!el) return;
+    const t = setTimeout(handleRailScroll, 60);
+    window.addEventListener("resize", handleRailScroll);
+    const observer = window.ResizeObserver
+      ? new ResizeObserver(handleRailScroll)
+      : null;
+    observer?.observe(el);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", handleRailScroll);
+      observer?.disconnect();
+    };
+  }, []);
 
   const toggleTask = (taskId) => {
     setCheckedTasks((prev) => ({ ...prev, [taskId]: !prev[taskId] }));
@@ -598,9 +772,17 @@ export default function WorkspaceDashboard() {
     setConnectedApps((prev) => ({ ...prev, [appKey]: !prev[appKey] }));
   };
 
-  if (activeNav === "contacts") {
-  return <AccountContact onBack={() => setActiveNav("home")} />;
-}
+  const goTo = (key) => {
+    setActiveNav(key);
+    setMoreOpen(false);
+    setSearchFocused(false);
+    setAccountOpen(false);
+  };
+
+  if (activeNav === "documentation") return <DeveloperDocsHome onBack={() => setActiveNav("design manager")} onChangelog={() => setActiveNav("developer changelog")} />;
+
+  if (activeNav === "developer changelog") return <DeveloperChangelog onBack={() => setActiveNav("design manager")} />;
+
   return (
     <div className="hs-page">
       {/* Top Bar */}
@@ -669,7 +851,7 @@ export default function WorkspaceDashboard() {
             <span>Breeze Assistant</span>
           </button>
 
-          <button type="button" className="hs-top-action">
+          <button type="button" className="hs-top-action" onClick={() => setActiveNav("starter")}>
             <span className="hs-up-ring">↑</span>
             <span>Upgrade</span>
           </button>
@@ -698,13 +880,81 @@ export default function WorkspaceDashboard() {
 
           <span className="hs-top-sep" />
 
-          <Link to="/" className="hs-account-pill" title="Switch HubSpot Account">
-            <span className="hs-account-avatar">
-              {companyName.charAt(0).toUpperCase()}
-            </span>
-            <span className="hs-account-name">{companyName}</span>
-            <span className="hs-account-caret">▾</span>
-          </Link>
+          {/* Account pill + profile dropdown */}
+          <div className="hs-account-wrap" ref={accountRef}>
+            <button
+              type="button"
+              className="hs-account-pill"
+              title="Account"
+              aria-haspopup="menu"
+              aria-expanded={accountOpen}
+              onClick={() => setAccountOpen((o) => !o)}
+            >
+              <span className="hs-account-avatar">
+                {companyName.charAt(0).toUpperCase()}
+              </span>
+              <span className="hs-account-name">{companyName}</span>
+              <span className="hs-account-caret">▾</span>
+            </button>
+
+            {accountOpen && (
+              <div className="hs-account-menu" role="menu">
+                <div className="hs-account-who">
+                  <span className="hs-account-avatar-lg">
+                    {ownerName.charAt(0).toUpperCase()}
+                  </span>
+                  <div>
+                    <strong>{ownerName}</strong>
+                    {ownerEmail && <span className="hs-account-mail">{ownerEmail}</span>}
+                  </div>
+                </div>
+                <button type="button" className="hs-account-item is-link" role="menuitem">
+                  Profile &amp; Preferences
+                </button>
+
+                <div className="hs-account-section">
+                  <small>Account</small>
+                  <b>{companyName}</b>
+                  <span>{accountNumber}</span>
+                </div>
+
+                <button type="button" className="hs-account-item" role="menuitem" onClick={() => goTo("home")}>
+                  Start Guide
+                </button>
+                <Link to="/" className="hs-account-item" role="menuitem">
+                  Switch account
+                </Link>
+
+                <div className="hs-account-divider" />
+                <button type="button" className="hs-account-item" role="menuitem" onClick={() => goTo("starter")}>
+                  Pricing &amp; Features
+                </button>
+                <button type="button" className="hs-account-item" role="menuitem">
+                  Account &amp; Billing
+                </button>
+
+                <div className="hs-account-divider" />
+                <button type="button" className="hs-account-item" role="menuitem">
+                  Product Updates
+                </button>
+                <button type="button" className="hs-account-item" role="menuitem">
+                  HubSpot Academy
+                </button>
+                <button type="button" className="hs-account-item" role="menuitem">
+                  Training &amp; Services
+                </button>
+
+                <div className="hs-account-foot">
+                  <Link to="/" className="hs-account-item" role="menuitem">
+                    Sign out
+                  </Link>
+                  <button type="button" className="hs-account-item" role="menuitem">
+                    Privacy policy
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -723,201 +973,54 @@ export default function WorkspaceDashboard() {
               ⌃
             </button>
 
-            {!sidebarCompact && (
-              <div className="hs-rail-minimap" aria-label="Jump to section">
-                {[
-                  { id: "crm", label: "CRM", ref: crmRef },
-                  { id: "marketing", label: "Marketing", ref: mktRef },
-                  { id: "content", label: "Content", ref: contentRef },
-                  { id: "platform", label: "Platform", ref: platformRef },
-                ].map((sec) => (
-                  <button
-                    key={sec.id}
-                    type="button"
-                    className={`hs-minimap-dot ${scrollState.activeSection === sec.id ? "is-active" : ""}`}
-                    onClick={() => jumpToSection(sec.ref)}
-                    title={sec.label}
-                  >
-                    <span className="hs-minimap-tooltip">{sec.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-
             <div
               ref={railScrollRef}
               className="hs-rail-scroll-area"
               onScroll={handleRailScroll}
             >
-              <div ref={crmRef} />
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "home" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("home")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="home" />
-                </span>
-                <span>Home</span>
-              </button>
-
-              <div className="hs-rail-divider" />
-
-              <button
-  type="button"
-  className={`hs-rail-link ${activeNav === "contacts" ? "is-selected" : ""}`}
-  onClick={() => setActiveNav("contacts")}
->
-  <span className="hs-ico-box">
-    <NavIcon type="contacts" />
-  </span>
-  <span>Contacts</span>
-</button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${
-                  activeNav === "companies" ? "is-selected" : ""
-                }`}
-                onClick={() => setActiveNav("companies")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="companies" />
-                </span>
-                <span>Companies</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "deals" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("deals")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="deals" />
-                </span>
-                <span>Deals</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "segments" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("segments")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="segments" />
-                </span>
-                <span>Segments</span>
-              </button>
-
-              <div ref={mktRef} className="hs-rail-group">
-                <span className="hs-chev">⌄</span>
-                <span>Marketing</span>
-              </div>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "aeo" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("aeo")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="aeo" />
-                </span>
-                <span>AEO</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "emails" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("emails")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="email" />
-                </span>
-                <span>Marketing Emails</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "forms" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("forms")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="forms" />
-                </span>
-                <span>Forms</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "campaigns" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("campaigns")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="campaigns" />
-                </span>
-                <span>Campaigns</span>
-                <span className="hs-rail-up-badge">↑</span>
-              </button>
-
-              <div ref={contentRef} className="hs-rail-group">
-                <span className="hs-chev">⌄</span>
-                <span>Content</span>
-              </div>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "pages" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("pages")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="pages" />
-                </span>
-                <span>Website Pages</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "blog" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("blog")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="blog" />
-                </span>
-                <span>Blog</span>
-              </button>
-
-              <div ref={platformRef} className="hs-rail-group">
-                <span className="hs-chev">⌄</span>
-                <span>Platform</span>
-              </div>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "dashboards" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("dashboards")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="dashboards" />
-                </span>
-                <span>Dashboards</span>
-              </button>
-
-              <button
-                type="button"
-                className={`hs-rail-link ${activeNav === "workflows" ? "is-selected" : ""}`}
-                onClick={() => setActiveNav("workflows")}
-              >
-                <span className="hs-ico-box">
-                  <NavIcon type="workflows" />
-                </span>
-                <span>Workflows</span>
-                <span className="hs-rail-up-badge">↑</span>
-              </button>
+              {RAIL_ITEMS.map((item, idx) => {
+                if (item.kind === "divider") {
+                  return <div key={`d-${idx}`} className="hs-rail-divider" />;
+                }
+                if (item.kind === "group") {
+                  return (
+                    <div key={`g-${item.label}`} className="hs-rail-group">
+                      <span className="hs-chev">⌄</span>
+                      <span>{item.label}</span>
+                    </div>
+                  );
+                }
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`hs-rail-link ${activeNav === item.key ? "is-selected" : ""}`}
+                    aria-current={activeNav === item.key ? "page" : undefined}
+                    onClick={() => goTo(item.key)}
+                  >
+                    <span className="hs-ico-box">
+                      <NavIcon type={item.icon} />
+                    </span>
+                    <span>{item.label}</span>
+                    {item.badge && <span className="hs-rail-up-badge">↑</span>}
+                  </button>
+                );
+              })}
 
               <button
                 type="button"
                 className={`hs-rail-link hs-more-trigger ${moreOpen ? "is-open" : ""}`}
-                onClick={() => setMoreOpen((o) => !o)}
+                ref={moreRef}
+                aria-expanded={moreOpen}
+                onClick={() => {
+                  if (!moreOpen) {
+                    const category = MORE_MENU_CATEGORIES.find((c) =>
+                      c.items.some((item) => navKey(item.label) === activeNav)
+                    );
+                    setActiveMoreCat(category?.id || "crm");
+                  }
+                  setMoreOpen((o) => !o);
+                }}
               >
                 <span className="hs-ico-box">
                   <span className="hs-dots">•••</span>
@@ -927,7 +1030,7 @@ export default function WorkspaceDashboard() {
               </button>
 
               <div className="hs-starter-box">
-                <button type="button" className="hs-starter-btn">
+                <button type="button" className="hs-starter-btn" onClick={() => setActiveNav("starter")}>
                   Upgrade to Starter
                 </button>
               </div>
@@ -955,7 +1058,7 @@ export default function WorkspaceDashboard() {
             </button>
           </div>
 
-          <div className="hs-setup-dock">
+          <div className={`hs-setup-dock ${setupCollapsed ? "is-collapsed" : ""}`}>
             <button
               type="button"
               className="hs-setup-dock-btn"
@@ -985,7 +1088,11 @@ export default function WorkspaceDashboard() {
 
         {/* Flyout Menu for "More" */}
         {moreOpen && (
-          <div className="hs-flyout" onMouseLeave={() => setMoreOpen(false)}>
+          <div
+            ref={flyoutRef}
+            className={`hs-flyout ${sidebarCompact ? "is-compact" : ""}`}
+            aria-label="More navigation"
+          >
             <div className="hs-flyout-cats">
               {MORE_MENU_CATEGORIES.map((cat) => (
                 <button
@@ -1000,239 +1107,350 @@ export default function WorkspaceDashboard() {
                 </button>
               ))}
             </div>
-            <div className="hs-flyout-items">
-              {activeMoreCategory.items.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  className="hs-flyout-item"
-                  onClick={() => {
-                    setActiveNav(item.label.toLowerCase());
-                    setMoreOpen(false);
-                  }}
-                >
-                  <span>{item.label}</span>
-                  {item.pinned && (
-                    <span className="hs-pin-mark">
-                      <NavIcon type="pin" />
+            <div className="hs-flyout-right">
+              {moreScroll.up && <button type="button" className="hs-flyout-scroll hs-flyout-scroll-up" aria-label="Scroll menu up" onClick={() => moreItemsRef.current?.scrollBy({ top: -200, behavior: "smooth" })}>⌃</button>}
+              <div
+                ref={moreItemsRef}
+                className="hs-flyout-items"
+                onScroll={measureMore}
+              >
+                {activeMoreCategory.items.map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    className={`hs-flyout-item ${item.divider ? "has-divider" : ""} ${
+                      activeNav === navKey(item.label) ? "is-selected" : ""
+                    }`}
+                    aria-current={activeNav === navKey(item.label) ? "page" : undefined}
+                    onClick={() => {
+                      goTo(navKey(item.label));
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <span className="hs-flyout-meta">
+                      {item.pinned && (
+                        <span className="hs-pin-mark">
+                          <NavIcon type="pin" />
+                        </span>
+                      )}
+                      {item.label === "AEO" && <span className="hs-flyout-beta">Beta</span>}
+                      {item.locked && (
+                        <span className="hs-rail-up-badge" title="Upgrade required">
+                          ↑
+                        </span>
+                      )}
                     </span>
-                  )}
-                </button>
-              ))}
+                  </button>
+                ))}
+              </div>
+              {moreScroll.down && <button type="button" className="hs-flyout-scroll" aria-label="Scroll menu down" onClick={() => moreItemsRef.current?.scrollBy({ top: 200, behavior: "smooth" })}>⌄</button>}
             </div>
           </div>
         )}
 
         {/* Main Light Sheet */}
-        <main className="hs-sheet">
-          {activeNav === "companies" ? (
+        <main
+          className={`hs-sheet ${activeNav === "events" ? "hs-events-sheet" : ""} ${activeNav === "inbox" ? "hs-inbox-sheet" : ""} ${activeNav === "home" ? "hs-start-guide-sheet" : ""} ${
+            ["web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo"].includes(activeNav)
+              ? "hs-campaign-sheet"
+              : ""
+          }`}
+          key={activeNav}
+          style={(["seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
+        >
+          {activeNav === "contacts" ? (
+            <AccountContact onBack={() => setActiveNav("home")} />
+          ) : activeNav === "companies" ? (
             <Companies />
+          ) : activeNav === "orders" ? (
+            <Orders />
+          ) : activeNav === "products" ? (
+            <Products onSetupPayments={() => setActiveNav("revenue hub")} />
+          ) : activeNav === "tickets" ? (
+            <Tickets onSetupPayments={() => setActiveNav("revenue hub")} />
           ) : activeNav === "deals" ? (
             <Deals />
           ) : activeNav === "aeo" ? (
             <AEO />
           ) : activeNav === "emails" ? (
             <MarketingEmails />
+          ) : activeNav === "calls" ? (
+            <Calls />
+          ) : activeNav === "message templates" ? (
+            <MessageTemplates />
+          ) : activeNav === "snippets" ? (
+            <Snippets />
+          ) : activeNav === "events" ? (
+            <MarketingEvents />
+          ) : activeNav === "ads" ? (
+            <Ads onNavigate={setActiveNav} />
+          ) : activeNav === "seo" ? (
+            <SEO onNavigate={setActiveNav} />
+          ) : activeNav === "playbooks" ? (
+            <Playbooks />
+          ) : activeNav === "meetings" ? (
+            <Meetings />
+          ) : activeNav === "inbox" ? (
+            <Inbox />
           ) : activeNav === "segments" ? (
             <Segments />
-          ) : (
+          ) : activeNav === "brand" ? (
+            <BrandIdentity />
+          ) : activeNav === "buyer intent" ? (
+            <BuyerIntent />
+          ) : activeNav === "forms" ? (
+            <Forms ownerName={ownerName} />
+          ) : activeNav === "web traffic analytics" ? (
+            <WebTrafficAnalytics />
+          ) : activeNav === "lead scoring" ? (
+            <LeadScoring />
+          ) : activeNav === "social" ? (
+            <SocialMedia />
+          ) : activeNav === "campaigns" ? (
+            <Campaigns />
+          ) : activeNav === "landing pages" ? (
+            <LandingPages onSetupPayments={() => setActiveNav("revenue hub")} />
+          ) : activeNav === "pages" ? (
+            <WebsitePages />
+          ) : activeNav === "design manager" ? (
+            <DesignManager onNavigate={setActiveNav} />
+          ) : activeNav === "developer projects" ? (
+            <DeveloperProjects onNavigate={setActiveNav} />
+          ) : activeNav === "memberships" ? (
+            <Memberships />
+          ) : activeNav === "blog" ? (
+            <Blog onNavigate={setActiveNav} />
+          ) : activeNav === "revenue hub" ? (
+            <RevenueWelcome />
+          ) : activeNav === "starter" ? (
+            <StarterUpgrade />
+          ) : activeNav === "workflows" ? (
+            <Workflows />
+          ) : activeNav === "dashboards" ? (
+            <ReportsDashboard />
+          ) : activeNav === "home" ? (
             <>
-          <div className="hs-sheet-banner">
-            <div>
-              <span className="hs-banner-eyebrow">WORKSPACE OVERVIEW</span>
-              <h1 className="hs-banner-title">{companyName}</h1>
-            </div>
-            <div className="hs-banner-badges">
-              {accountNumber && (
-                <span className="hs-meta-chip">Account #{accountNumber}</span>
-              )}
-              <span className="hs-meta-chip is-accent">{activeGuide.label}</span>
-            </div>
-          </div>
+              <div className="sg-workspace-heading">
+                <div>
+                  <span className="sg-eyebrow">WORKSPACE / GET STARTED</span>
+                  <h1>Welcome to your workspace</h1>
+                  <p>Set up your tools and get {companyName} ready for growth.</p>
+                </div>
+                <span className="sg-plan-label">
+                  <span aria-hidden="true" /> Setup guide
+                </span>
+              </div>
 
-          <div className="hs-sheet-grid">
-            {/* Start Guides Sidebar Card */}
-            <section className="hs-panel hs-guides-panel">
-              <h2>Start Guides</h2>
+              <div className="hs-sheet-grid">
+                {/* Start Guides Sidebar Card */}
+                <section className="hs-panel hs-guides-panel">
+                  <h2>Start Guides</h2>
+                  <p className="sg-guide-caption">Choose a guide to set up your workspace.</p>
 
-              <div className="hs-guides-nav">
-                {START_GUIDES.map((guide) => {
-                  const isDone = guide.tasks.every((t) => checkedTasks[t.id]);
-                  return (
-                    <button
-                      key={guide.id}
-                      type="button"
-                      className={`hs-guide-item ${activeGuideId === guide.id ? "is-active" : ""}`}
-                      onClick={() => setActiveGuideId(guide.id)}
-                    >
-                      <span>{guide.label}</span>
-                      {isDone && <span className="hs-guide-done-dot">✓</span>}
+                  <div className="hs-guides-nav">
+                    {START_GUIDES.map((guide) => {
+                      const isDone = guide.tasks.every((t) => checkedTasks[t.id]);
+                      return (
+                        <button
+                          key={guide.id}
+                          type="button"
+                          className={`hs-guide-item ${activeGuideId === guide.id ? "is-active" : ""}`}
+                          aria-pressed={activeGuideId === guide.id}
+                          onClick={() => setActiveGuideId(guide.id)}
+                        >
+                          <span className="sg-guide-name">
+                            <NavIcon type={GUIDE_ICONS[guide.id]} />
+                            {guide.label}
+                          </span>
+                          {isDone && <span className="hs-guide-done-dot">✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <hr className="hs-panel-hr" />
+
+                  <div className="hs-panel-actions">
+                    <button type="button" className="hs-panel-link" onClick={() => setActiveNav("starter")}>
+                      <NavIcon type="dashboards" />
+                      <span>View your plan</span>
                     </button>
-                  );
-                })}
-              </div>
+                    <button type="button" className="hs-panel-link">
+                      <NavIcon type="users" />
+                      <span>Invite your team</span>
+                      <span className="hs-info-circle">i</span>
+                    </button>
+                  </div>
 
-              <hr className="hs-panel-hr" />
+                  <div className="hs-connect-block">
+                    <h3>Ready to connect:</h3>
+                    <p className="sg-guide-caption">Integration selection preview</p>
+                    <div className="hs-connect-row">
+                      <button
+                        type="button"
+                        className={`hs-connect-btn ${connectedApps.gmail ? "is-connected" : ""}`}
+                        title={connectedApps.gmail ? "Gmail selected (demo)" : "Select Gmail (demo)"}
+                        onClick={() => toggleAppConnect("gmail")}
+                      >
+                        <svg viewBox="0 0 24 24" className="hs-brand-mini">
+                          <path fill="#EA4335" d="M4 7.5 12 13l8-5.5V18a1 1 0 0 1-1 1h-2.5v-7.2L12 15l-4.5-3.2V19H5a1 1 0 0 1-1-1V7.5Z" />
+                          <path fill="#C5221F" d="M4 7.5A1.5 1.5 0 0 1 6.4 6.3L12 10.2l5.6-3.9A1.5 1.5 0 0 1 20 7.5L12 13 4 7.5Z" />
+                        </svg>
+                        {connectedApps.gmail && <span className="hs-conn-badge">✓</span>}
+                      </button>
+                      <button
+                        type="button"
+                        className={`hs-connect-btn ${connectedApps.calendar ? "is-connected" : ""}`}
+                        title={connectedApps.calendar ? "Calendar selected (demo)" : "Select Calendar (demo)"}
+                        onClick={() => toggleAppConnect("calendar")}
+                      >
+                        <svg viewBox="0 0 24 24" className="hs-brand-mini">
+                          <rect x="4" y="5" width="16" height="15" rx="2.5" fill="#E8F0FE" stroke="#1A73E8" strokeWidth="1.6" />
+                          <path d="M4 9.5h16M8.5 3.5v3M15.5 3.5v3" stroke="#1A73E8" strokeWidth="1.6" strokeLinecap="round" />
+                          <text x="12" y="16.8" textAnchor="middle" fill="#1A73E8" fontSize="7.5" fontWeight="800">31</text>
+                        </svg>
+                        {connectedApps.calendar && <span className="hs-conn-badge">✓</span>}
+                      </button>
+                      <button
+                        type="button"
+                        className={`hs-connect-btn ${connectedApps.outlook ? "is-connected" : ""}`}
+                        title={connectedApps.outlook ? "Outlook selected (demo)" : "Select Outlook (demo)"}
+                        onClick={() => toggleAppConnect("outlook")}
+                      >
+                        <svg viewBox="0 0 24 24" className="hs-brand-mini">
+                          <rect x="4" y="5" width="16" height="14" rx="2.5" fill="#E6F2FB" stroke="#0078D4" strokeWidth="1.6" />
+                          <circle cx="12" cy="12" r="3.4" fill="none" stroke="#0078D4" strokeWidth="1.8" />
+                        </svg>
+                        {connectedApps.outlook && <span className="hs-conn-badge">✓</span>}
+                      </button>
+                      <button type="button" className="hs-connect-btn" title="More integrations">
+                        <NavIcon type="plus" />
+                      </button>
+                    </div>
+                  </div>
+                </section>
 
-              <div className="hs-panel-actions">
-                <button type="button" className="hs-panel-link">
-                  <NavIcon type="dashboards" />
-                  <span>View your plan</span>
-                </button>
-                <button type="button" className="hs-panel-link">
-                  <NavIcon type="users" />
-                  <span>Invite your team</span>
-                  <span className="hs-info-circle">i</span>
-                </button>
-              </div>
-
-              <div className="hs-connect-block">
-                <h3>Ready to connect:</h3>
-                <div className="hs-connect-row">
-                  <button
-                    type="button"
-                    className={`hs-connect-btn ${connectedApps.gmail ? "is-connected" : ""}`}
-                    title={connectedApps.gmail ? "Gmail Connected" : "Connect Gmail"}
-                    onClick={() => toggleAppConnect("gmail")}
-                  >
-                    <svg viewBox="0 0 24 24" className="hs-brand-mini">
-                      <path fill="#EA4335" d="M4 7.5 12 13l8-5.5V18a1 1 0 0 1-1 1h-2.5v-7.2L12 15l-4.5-3.2V19H5a1 1 0 0 1-1-1V7.5Z" />
-                      <path fill="#C5221F" d="M4 7.5A1.5 1.5 0 0 1 6.4 6.3L12 10.2l5.6-3.9A1.5 1.5 0 0 1 20 7.5L12 13 4 7.5Z" />
-                    </svg>
-                    {connectedApps.gmail && <span className="hs-conn-badge">✓</span>}
-                  </button>
-                  <button
-                    type="button"
-                    className={`hs-connect-btn ${connectedApps.calendar ? "is-connected" : ""}`}
-                    title={connectedApps.calendar ? "Calendar Connected" : "Connect Calendar"}
-                    onClick={() => toggleAppConnect("calendar")}
-                  >
-                    <svg viewBox="0 0 24 24" className="hs-brand-mini">
-                      <rect x="4" y="5" width="16" height="15" rx="2.5" fill="#E8F0FE" stroke="#1A73E8" strokeWidth="1.6" />
-                      <path d="M4 9.5h16M8.5 3.5v3M15.5 3.5v3" stroke="#1A73E8" strokeWidth="1.6" strokeLinecap="round" />
-                      <text x="12" y="16.8" textAnchor="middle" fill="#1A73E8" fontSize="7.5" fontWeight="800">31</text>
-                    </svg>
-                    {connectedApps.calendar && <span className="hs-conn-badge">✓</span>}
-                  </button>
-                  <button
-                    type="button"
-                    className={`hs-connect-btn ${connectedApps.outlook ? "is-connected" : ""}`}
-                    title={connectedApps.outlook ? "Outlook Connected" : "Connect Outlook"}
-                    onClick={() => toggleAppConnect("outlook")}
-                  >
-                    <svg viewBox="0 0 24 24" className="hs-brand-mini">
-                      <rect x="4" y="5" width="16" height="14" rx="2.5" fill="#E6F2FB" stroke="#0078D4" strokeWidth="1.6" />
-                      <circle cx="12" cy="12" r="3.4" fill="none" stroke="#0078D4" strokeWidth="1.8" />
-                    </svg>
-                    {connectedApps.outlook && <span className="hs-conn-badge">✓</span>}
-                  </button>
-                  <button type="button" className="hs-connect-btn" title="More integrations">
-                    <NavIcon type="plus" />
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            {/* Right Stack */}
-            <div className="hs-stack">
-              {/* Progress Card */}
-              <section className="hs-panel hs-progress-panel">
-                <div className="hs-progress-head">
-                  <NavIcon type="heart" />
-                  <h3>{activeGuide.title}</h3>
-                  {currentGuideProgress === 100 && (
-                    <span className="hs-complete-pill">All tasks done!</span>
-                  )}
-                </div>
-                <div className="hs-progress-meter">
-                  <div className="hs-meter-track">
+                {/* Right Stack */}
+                <div className="hs-stack">
+                  {/* Progress Card */}
+                  <section className="hs-panel hs-progress-panel">
+                    <div className="hs-progress-head">
+                      <NavIcon type="heart" />
+                      <h3>{activeGuide.title}</h3>
+                      {currentGuideProgress === 100 && (
+                        <span className="hs-complete-pill">All tasks done!</span>
+                      )}
+                    </div>
+                    <div className="sg-progress-caption">
+                      <span>Setup progress</span>
+                      <span>
+                        {activeGuide.tasks.filter((t) => checkedTasks[t.id]).length} of{" "}
+                        {activeGuide.tasks.length} checklist tasks completed
+                      </span>
+                    </div>
                     <div
-                      className="hs-meter-fill"
-                      style={{ width: `${currentGuideProgress}%` }}
-                    />
-                  </div>
-                  <span className="hs-meter-label">{currentGuideProgress}%</span>
-                </div>
-              </section>
-
-              {/* AI Setup Card */}
-              <section className="hs-panel hs-assistant-panel">
-                <div className="hs-assistant-art" aria-hidden="true">
-                  <div className="hs-art-badge b1">
-                    <Link to="/AccountContact">
-                      <NavIcon type="contacts" />
-                    </Link>
-                  </div>
-                  <div className="hs-art-badge b2">✓</div>
-                  <div className="hs-art-badge b3">
-                    <NavIcon type="deals" />
-                  </div>
-                  <div className="hs-art-badge b4">
-                    <NavIcon type="workflows" />
-                  </div>
-                </div>
-                <div className="hs-assistant-body">
-                  <h3>Pick up where you left off</h3>
-                  <p>{activeGuide.aiTip}</p>
-                  <button
-                    type="button"
-                    className="hs-gradient-cta"
-                    onClick={() => setBreezeOpen(true)}
-                  >
-                    <NavIcon type="spark" />
-                    <span>Continue setup</span>
-                  </button>
-                </div>
-              </section>
-
-              {/* Recommended Card */}
-              <section className="hs-panel hs-rec-panel">
-                <div className="hs-rec-top">
-                  <span className="hs-bolt-badge">
-                    <NavIcon type="bolt" />
-                  </span>
-                  <h3>Recommended: All you need to get started</h3>
-                </div>
-
-                {activeGuide.tasks.map((task) => {
-                  const done = Boolean(checkedTasks[task.id]);
-                  const pct = done ? 100 : task.progress;
-
-                  return (
-                    <div
-                      key={task.id}
-                      className={`hs-step-row ${done ? "is-done" : ""}`}
-                      onClick={() => toggleTask(task.id)}
+                      className="hs-progress-meter"
+                      role="progressbar"
+                      aria-label={activeGuide.title}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={currentGuideProgress}
                     >
-                      <div className="hs-step-main">
-                        <span className={`hs-step-check ${done ? "is-checked" : ""}`}>
-                          {done ? "✓" : ""}
-                        </span>
-                        <div>
-                          <h4>{task.title}</h4>
-                          <p>{task.desc}</p>
-                        </div>
+                      <div className="hs-meter-track">
+                        <div className="hs-meter-fill" style={{ width: `${currentGuideProgress}%` }} />
                       </div>
+                      <span className="hs-meter-label">{currentGuideProgress}%</span>
+                    </div>
+                  </section>
 
-                      <div className="hs-step-meta">
-                        <div className="hs-step-bar-wrap">
-                          <div className="hs-step-bar">
-                            <div
-                              className="hs-step-bar-fill"
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                          <span>{pct}%</span>
-                        </div>
-                        <small>{done ? "Completed" : task.time}</small>
+                  {/* AI Setup Card */}
+                  <section className="hs-panel hs-assistant-panel">
+                    <div className="hs-assistant-art" aria-hidden="true">
+                      <div className="hs-art-badge b1">
+                        <NavIcon type="contacts" />
+                      </div>
+                      <div className="hs-art-badge b2">✓</div>
+                      <div className="hs-art-badge b3">
+                        <NavIcon type="deals" />
+                      </div>
+                      <div className="hs-art-badge b4">
+                        <NavIcon type="workflows" />
                       </div>
                     </div>
-                  );
-                })}
-              </section>
-            </div>
-          </div>
+                    <div className="hs-assistant-body">
+                      <span className="sg-assistant-kicker">✦ GUIDED SETUP</span>
+                      <h3>Pick up where you left off</h3>
+                      <p>Your setup assistant will help you finish setting up {companyName}.</p>
+                      <button
+                        type="button"
+                        className="hs-gradient-cta"
+                        onClick={() => setBreezeOpen(true)}
+                      >
+                        <NavIcon type="spark" />
+                        <span>Continue setup</span>
+                      </button>
+                    </div>
+                  </section>
+
+                  {/* Recommended Card */}
+                  <section className="hs-panel hs-rec-panel">
+                    <div className="hs-rec-top">
+                      <span className="hs-bolt-badge">
+                        <NavIcon type="bolt" />
+                      </span>
+                      <div>
+                        <h3>Recommended: All you need to get started</h3>
+                        <p className="sg-rec-caption">Complete these steps at your own pace.</p>
+                      </div>
+                    </div>
+
+                    {activeGuide.tasks.map((task) => {
+                      const done = Boolean(checkedTasks[task.id]);
+                      const pct = done ? 100 : task.progress;
+
+                      return (
+                        <div
+                          key={task.id}
+                          className={`hs-step-row ${done ? "is-done" : ""}`}
+                          role="checkbox"
+                          aria-checked={done}
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === " " || e.key === "Enter") {
+                              e.preventDefault();
+                              toggleTask(task.id);
+                            }
+                          }}
+                          onClick={() => toggleTask(task.id)}
+                        >
+                          <div className="hs-step-main">
+                            <span className={`hs-step-check ${done ? "is-checked" : ""}`}>
+                              {done ? "✓" : ""}
+                            </span>
+                            <div>
+                              <h4>{task.title}</h4>
+                              <p>{task.desc}</p>
+                            </div>
+                          </div>
+
+                          <div className="hs-step-meta">
+                            <div className="hs-step-bar-wrap">
+                              <div className="hs-step-bar">
+                                <div className="hs-step-bar-fill" style={{ width: `${pct}%` }} />
+                              </div>
+                              <span>{pct}%</span>
+                            </div>
+                            <small>{done ? "Completed" : task.time}</small>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </section>
+                </div>
+              </div>
             </>
+          ) : (
+            <UnavailablePage page={activeNav} onBack={() => setActiveNav("home")} />
           )}
         </main>
 
@@ -1244,17 +1462,23 @@ export default function WorkspaceDashboard() {
                 <span className="hs-sparkle">
                   <NavIcon type="spark" />
                 </span>
-                <strong>Breeze Setup Copilot</strong>
+                <strong>Breeze Setup Assistant</strong>
               </div>
               <button
                 type="button"
                 className="hs-breeze-close"
+                aria-label="Close assistant"
                 onClick={() => setBreezeOpen(false)}
               >
                 ✕
               </button>
             </div>
             <div className="hs-breeze-body">
+              <div className="sg-assistant-intro">
+                <span className="sg-assistant-symbol">✦</span>
+                <h3>Let’s get your workspace ready</h3>
+                <p>Follow your recommended checklist, one step at a time.</p>
+              </div>
               <div className="hs-breeze-card">
                 <small>ACTIVE FOCUS • {activeGuide.label.toUpperCase()}</small>
                 <h4>{activeGuide.title}</h4>
@@ -1276,7 +1500,28 @@ export default function WorkspaceDashboard() {
                   );
                 })}
               </div>
+              <div className="hs-setup-messages" aria-live="polite">
+                {setupMessages.map((m, i) => (
+                  <div key={i}>
+                    <strong>{m.role}</strong>
+                    <p>{m.text}</p>
+                  </div>
+                ))}
+              </div>
             </div>
+            <form className="hs-setup-chat" onSubmit={sendSetupPrompt}>
+              <label htmlFor="hs-setup-prompt">Ask your setup assistant</label>
+              <textarea
+                id="hs-setup-prompt"
+                value={setupPrompt}
+                onChange={(e) => setSetupPrompt(e.target.value)}
+                placeholder="What would you like to set up?"
+              />
+              <button className="hs-gradient-cta" disabled={!setupPrompt.trim()}>
+                Send →
+              </button>
+              <small>Local setup guide demo · no AI service connected</small>
+            </form>
           </aside>
         )}
       </div>
