@@ -1,44 +1,47 @@
-
 import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
 } from "react-router-dom";
 
-import Dashboard from "./components/dashboard";
-import About from "./components/About";
-import Contact from "./components/Contact";
-import Pricing from "./components/Pricing";
-import MarketingPlus from "./components/MarketingPlus";
-import SmartCrm from "./components/SmartCrm";
-import SalesHub from "./components/SalesHub";
-import ServiceHub from "./components/ServiceHub";
-import ContentHub from "./components/ContentHub";
-import Bundle from "./components/Bundle";
-import SitePage from "./components/SitePage";
-import Footer from "./components/footer";
-import AuthPage from "./components/AuthPage";
-import OnboardingRole from "./components/OnboardingRole";
-import CompanyWebsite from "./components/CompanyWebsite";
-import AccountReview from "./components/AccountReview";
-import AccountWelcome, { OnboardingLoading } from "./components/AccountWelcome";
-import EmailSync from "./components/EmailSync";
-import AiAssistSetup from "./components/AiAssistSetup";
-import AiToolsSetup from "./components/AiToolsSetup";
-import AccountDetails from "./components/AccountDetails";
-import AccountsDashboard from "./components/AccountsDashboard";
-import AccountWorkspace from "./components/AccountWorkspace";
-import AccountContact from "./components/AccountContact";
+import Dashboard from "./components/pages/dashboard";
+import About from "./components/pages/About";
+import Contact from "./components/pages/Contact";
+import Pricing from "./components/pages/Pricing";
+import MarketingPlus from "./components/pages/MarketingPlus";
+import SmartCrm from "./components/pages/SmartCrm";
+import SalesHub from "./components/pages/SalesHub";
+import ServiceHub from "./components/pages/ServiceHub";
+import ContentHub from "./components/pages/ContentHub";
+import Bundle from "./components/pages/Bundle";
+import SitePage from "./components/pages/SitePage";
+import Footer from "./components/shared/footer";
+import AuthPage from "./components/auth/AuthPage";
+import OnboardingRole from "./components/onboarding/OnboardingRole";
+import CompanyWebsite from "./components/onboarding/CompanyWebsite";
+import AccountReview from "./components/account/AccountReview";
+import AccountWelcome, {
+  OnboardingLoading,
+} from "./components/account/AccountWelcome";
+import EmailSync from "./components/onboarding/EmailSync";
+import AiAssistSetup from "./components/onboarding/AiAssistSetup";
+import AiToolsSetup from "./components/onboarding/AiToolsSetup";
+import AccountDetails from "./components/account/AccountDetails";
+import AccountsDashboard from "./components/account/AccountsDashboard";
+import AccountWorkspace from "./components/account/AccountWorkspace";
+import AccountContact from "./components/account/AccountContact";
 
 // Companies Page
-import Companies from "./components/companies";
+import Companies from "./components/crm/companies";
+
+// Developer Portal
+import DeveloperPortal from "./components/developer/DeveloperPortal";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         <Route
           path="/"
           element={<Navigate to="/dashboard" replace />}
@@ -62,11 +65,6 @@ function App() {
               <Footer />
             </>
           }
-        />
-
-        <Route
-          path="/About"
-          element={<Navigate to="/about" replace />}
         />
 
         <Route
@@ -149,11 +147,29 @@ function App() {
           }
         />
 
-        <Route path="/signup" element={<AuthPage mode="signup" />} />
-        <Route path="/login" element={<AuthPage mode="login" />} />
+        {/* Authentication */}
 
-        <Route path="/account" element={<AccountsDashboard />} />
-        <Route path="/account/:accountId" element={<AccountDetails />} />
+        <Route
+          path="/signup"
+          element={<AuthPage mode="signup" />}
+        />
+
+        <Route
+          path="/login"
+          element={<AuthPage mode="login" />}
+        />
+
+        {/* Account Dashboard */}
+
+        <Route
+          path="/account"
+          element={<AccountsDashboard />}
+        />
+
+        <Route
+          path="/account/:accountId"
+          element={<AccountDetails />}
+        />
 
         <Route
           path="/workspace/:accountNumber"
@@ -165,19 +181,71 @@ function App() {
           element={<AccountContact />}
         />
 
-        <Route path="/contacts" element={<AccountContact />} />
+        <Route
+          path="/contacts"
+          element={<AccountContact />}
+        />
 
-        {/* Companies Page Route */}
-        <Route path="/companies" element={<Companies />} />
+        <Route
+          path="/companies"
+          element={<Companies />}
+        />
 
-        <Route path="/onboarding/role" element={<OnboardingRole />} />
-        <Route path="/onboarding/company-website" element={<CompanyWebsite />} />
-        <Route path="/onboarding/review" element={<AccountReview />} />
-        <Route path="/onboarding/welcome" element={<AccountWelcome />} />
-        <Route path="/onboarding/email-sync" element={<EmailSync />} />
-        <Route path="/onboarding/ai-loading" element={<OnboardingLoading />} />
-        <Route path="/onboarding/ai-assist" element={<AiAssistSetup />} />
-        <Route path="/onboarding/ai-tools" element={<AiToolsSetup />} />
+        {/* Developer Portal Routes */}
+
+        <Route
+          path="/developer"
+          element={<DeveloperPortal initialPage="changelog" />}
+        />
+
+        <Route
+          path="/developer/*"
+          element={<DeveloperPortal />}
+        />
+
+        {/* Onboarding Routes */}
+
+        <Route
+          path="/onboarding/role"
+          element={<OnboardingRole />}
+        />
+
+        <Route
+          path="/onboarding/company-website"
+          element={<CompanyWebsite />}
+        />
+
+        <Route
+          path="/onboarding/review"
+          element={<AccountReview />}
+        />
+
+        <Route
+          path="/onboarding/welcome"
+          element={<AccountWelcome />}
+        />
+
+        <Route
+          path="/onboarding/email-sync"
+          element={<EmailSync />}
+        />
+
+        <Route
+          path="/onboarding/ai-loading"
+          element={<OnboardingLoading />}
+        />
+
+        <Route
+          path="/onboarding/ai-assist"
+          element={<AiAssistSetup />}
+        />
+
+        <Route
+          path="/onboarding/ai-tools"
+          element={<AiToolsSetup />}
+        />
+
+        {/* Fallback Route */}
 
         <Route
           path="*"
@@ -188,7 +256,6 @@ function App() {
             </>
           }
         />
-
       </Routes>
     </BrowserRouter>
   );
