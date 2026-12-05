@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./AuthPage.css";
-import { markAccountCreated } from "../account/accountStorage";
+import { authRequest, saveAuthenticatedProfile } from "./authApi";
+import { readCurrentAccount } from "../account/accountStorage";
 
 function AlchemizeMark({ login = false }) {
   return (
@@ -13,44 +14,6 @@ function AlchemizeMark({ login = false }) {
       </span>
     </div>
   );
-}
-
-function saveAccountProfile(user) {
-  const email = user.email?.trim().toLowerCase() || "";
-  const accountId = email || user.sub || user.uid;
-  if (!accountId) {
-    throw new Error("The sign-in provider did not return an account identifier.");
-  }
-
-  const storedAccounts = localStorage.getItem("accountProfiles") || localStorage.getItem("googleAccounts");
-  const accounts = storedAccounts ? JSON.parse(storedAccounts) : {};
-  if (!accounts || Array.isArray(accounts) || typeof accounts !== "object") {
-    throw new Error("Saved account data is invalid. Clear this browser's saved accounts and try again.");
-  }
-
-  const existingAccount = accounts[accountId]
-    || Object.values(accounts).find((account) => (
-      account && typeof account.email === "string" && account.email.trim().toLowerCase() === email
-    ))
-    || {};
-  const timestamp = new Date().toISOString();
-  const profile = {
-    ...existingAccount,
-    sub: user.sub || user.uid || existingAccount.sub || accountId,
-    name: user.name?.trim() || user.displayName?.trim() || existingAccount.name || email.split("@")[0],
-    email: email || existingAccount.email || "",
-    picture: user.picture || user.photoURL || existingAccount.picture || "",
-    createdAt: existingAccount.createdAt || timestamp,
-    updatedAt: timestamp,
-  };
-
-  localStorage.setItem("accountProfiles", JSON.stringify({
-    ...accounts,
-    [accountId]: profile,
-  }));
-  localStorage.setItem("currentAccountId", accountId);
-  localStorage.removeItem("googleUser");
-  return profile;
 }
 
 function GoogleSignInButton({ width = 364, onSuccess, onError }) {
@@ -67,14 +30,7 @@ function GoogleSignInButton({ width = 364, onSuccess, onError }) {
         client_id: clientId,
         callback: (response) => {
           try {
-            const base64 = response.credential.split(".")[1]
-              .replace(/-/g, "+")
-              .replace(/_/g, "/");
-            const binary = atob(base64);
-            const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-            const payload = JSON.parse(new TextDecoder().decode(bytes));
-
-            onSuccess(payload);
+            onSuccess(response.credential);
           } catch {
             onError("Could not read the Google sign-in response. Please try again.");
           }
@@ -117,19 +73,69 @@ function GoogleSignInButton({ width = 364, onSuccess, onError }) {
   return <div className="google-signin-host" ref={buttonRef} aria-label="Continue with Google" />;
 }
 
+function OtpInput({ value, onChange, disabled }) {
+  return (
+    <div className="otp-input-row">
+      <div className="otp-digit-boxes" aria-hidden="true">
+        {Array.from({ length: 6 }, (_, index) => (
+          <span
+            key={index}
+            className={index === value.length && value.length < 6 ? "active" : ""}
+          >
+            {value[index] || ""}
+          </span>
+        ))}
+      </div>
+      <input
+        id="login-otp"
+        className="otp-native-input"
+        type="text"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        aria-label="6-digit verification code"
+        aria-labelledby="login-otp-label"
+        value={value}
+        maxLength={6}
+        pattern="[0-9]{6}"
+        required
+        disabled={disabled}
+        onChange={(event) => {
+          onChange(event.target.value.replace(/\D/g, "").slice(0, 6));
+        }}
+        onFocus={(event) => {
+          const end = event.currentTarget.value.length;
+          event.currentTarget.setSelectionRange(end, end);
+        }}
+        onClick={(event) => {
+          const end = event.currentTarget.value.length;
+          event.currentTarget.setSelectionRange(end, end);
+        }}
+      />
+    </div>
+  );
+}
+
+function getAccountDashboardPath() {
+  const account = readCurrentAccount();
+  if (!account?.accountNumber) {
+    throw new Error("Your account dashboard is not ready. Please complete account setup.");
+  }
+  return `/workspace/${encodeURIComponent(account.accountNumber)}/dashboard`;
+}
+
 export default function AuthPage({ mode = "signup" }) {
   const isSignup = mode === "signup";
   const navigate = useNavigate();
-  const isLocalDevEmailTestMode = import.meta.env.DEV
-    && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
-  const [welcomeUser, setWelcomeUser] = useState(null);
-  const [isTestLogin, setIsTestLogin] = useState(false);
   const [authError, setAuthError] = useState("");
+  const [authNotice, setAuthNotice] = useState("");
   const [email, setEmail] = useState("");
-  const [showProviders, setShowProviders] = useState(false);
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  useEffect(() => { setShowProviders(false); setAuthError(""); }, [mode]);
-  const handleEmailSubmit = useCallback((event) => {
+  const handleEmailSubmit = useCallback(async (event) => {
     event.preventDefault();
     const emailAddress = email.trim().toLowerCase();
     if (!emailAddress) {
@@ -138,39 +144,81 @@ export default function AuthPage({ mode = "signup" }) {
     }
 
     setAuthError("");
-
-    if (isLocalDevEmailTestMode) {
-      if (isSignup) {
-        navigate("/onboarding/role");
-      } else {
-        navigate("/account", { replace: true });
-      }
-      return;
-    }
-
-    if (!isSignup) setShowProviders(true);
-    setAuthError("Email sign-in will be available when backend authentication is connected.");
-  }, [email, isLocalDevEmailTestMode, isSignup, navigate]);
-
-  const handleGoogleSuccess = useCallback((user) => {
-    let account;
+    setAuthNotice("");
+    setIsSubmitting(true);
     try {
-      account = saveAccountProfile(user);
+      if (!isSignup && otpSent) {
+        const result = await authRequest("/login/verify", {
+          body: { email: emailAddress, otp },
+        });
+        const account = saveAuthenticatedProfile(result.user);
+        setAuthError("");
+        if (account.accountCreated) {
+          navigate(getAccountDashboardPath(), { replace: true });
+        } else {
+          navigate("/onboarding/role", { replace: true });
+        }
+        return;
+      }
+
+      const result = await authRequest(isSignup ? "/register" : "/login", {
+        body: isSignup
+          ? { email: emailAddress, password, name: name.trim() }
+          : { email: emailAddress, password },
+      });
+      if (result.verificationRequired) {
+        setOtp("");
+        setOtpSent(true);
+        setAuthNotice(result.message || "We sent a verification code to your email.");
+        setAuthError("");
+        return;
+      }
+      const account = saveAuthenticatedProfile(result.user);
       setAuthError("");
-      setIsTestLogin(false);
+      if (isSignup) {
+        localStorage.removeItem("createdAccountEmail");
+        navigate("/onboarding/role");
+      } else if (account.accountCreated) {
+        navigate(getAccountDashboardPath(), { replace: true });
+      } else {
+        navigate("/onboarding/role", { replace: true });
+      }
     } catch (error) {
-      setAuthError(error instanceof Error ? error.message : "Could not save this account in the browser.");
-      return;
+      setAuthError(error instanceof Error ? error.message : "Authentication failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
+  }, [email, isSignup, name, navigate, otp, otpSent, password]);
 
-    if (isSignup) {
-      localStorage.removeItem("createdAccountEmail");
-      navigate("/onboarding/role");
-      return;
+  const handleGoogleSuccess = useCallback(async (credential) => {
+    setIsSubmitting(true);
+    try {
+      const result = await authRequest("/google", {
+        body: { credential, intent: isSignup ? "signup" : "login" },
+      });
+      if (result.verificationRequired) {
+        setEmail(result.email);
+        setOtp("");
+        setOtpSent(true);
+        setAuthNotice(result.message || "We sent a verification code to your email.");
+        setAuthError("");
+        return;
+      }
+      const account = saveAuthenticatedProfile(result.user);
+      setAuthError("");
+      if (isSignup) {
+        localStorage.removeItem("createdAccountEmail");
+        navigate("/onboarding/role");
+      } else if (account.accountCreated) {
+        navigate(getAccountDashboardPath(), { replace: true });
+      } else {
+        navigate("/onboarding/role", { replace: true });
+      }
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Google sign-in failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    markAccountCreated(account.email);
-    navigate("/account", { replace: true });
   }, [isSignup, navigate]);
 
   const handleGoogleError = useCallback((message) => {
@@ -180,17 +228,7 @@ export default function AuthPage({ mode = "signup" }) {
   return (
     <main className={"auth-page " + mode}>
       <div className="auth-main">
-        {welcomeUser ? (
-          <section className="welcome-card" aria-label="Sign-in successful">
-            <AlchemizeMark login />
-            <p className="auth-success-label" role="status">
-              {isTestLogin ? "Test login successful — email not verified" : "Login successful"}
-            </p>
-            <h1>Welcome to Alchemize Technologies</h1>
-            <p>{welcomeUser.name ? `Welcome, ${welcomeUser.name}.` : "You have signed in successfully."}</p>
-            <Link className="welcome-continue" to="/account">Continue</Link>
-          </section>
-        ) : isSignup ? (
+        {isSignup ? (
           <section className="signup-card" aria-label="Create account">
             <AlchemizeMark />
             <h1>Create your account</h1>
@@ -200,10 +238,17 @@ export default function AuthPage({ mode = "signup" }) {
               <GoogleSignInButton width={410} onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
             </div>
             <div className="auth-divider"><span>OR</span></div>
-            {isLocalDevEmailTestMode && (
-              <p className="auth-test-note" role="note">Local test mode only: email is not verified or saved as an account.</p>
-            )}
             <form className="email-auth-form" onSubmit={handleEmailSubmit}>
+              <label htmlFor="signup-name">Name</label>
+              <input
+                id="signup-name"
+                type="text"
+                autoComplete="name"
+                placeholder="Your name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                maxLength={100}
+              />
               <label htmlFor="signup-email">Email address</label>
               <input
                 id="signup-email"
@@ -214,14 +259,24 @@ export default function AuthPage({ mode = "signup" }) {
                 onChange={(event) => setEmail(event.target.value)}
                 required
               />
-              <button type="submit">Continue with email</button>
+              <label htmlFor="signup-password">Password</label>
+              <input
+                id="signup-password"
+                type="password"
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                minLength={8}
+                maxLength={128}
+                required
+              />
+              <button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Creating account..." : "Create account with email"}
+              </button>
             </form>
             {authError && <p className="auth-error" role="alert">{authError}</p>}
-            <p className="auth-note">
-              {isLocalDevEmailTestMode
-                ? "Test only: no email is sent or verified."
-                : "Email sign-in requires backend authentication."}
-            </p>
+            <p className="auth-note">Your account is securely saved to the database.</p>
 
             <p className="auth-terms">
               By continuing, you acknowledge Alchemize Technologies&apos; <a href="#privacy">Privacy<br className="term-break" /> Policy</a> and agree to get occasional product updates and<br className="desktop-break" /> promotional emails.
@@ -233,18 +288,51 @@ export default function AuthPage({ mode = "signup" }) {
             <AlchemizeMark login />
             <h1>Sign in</h1>
             <p className="login-create">or <Link to="/signup">create an account</Link></p>
+            <div className="login-provider-options">
+              <GoogleSignInButton width={364} onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
+            </div>
+            <div className="login-divider"><span>OR</span></div>
             <form className="email-auth-form" onSubmit={handleEmailSubmit}>
               <label htmlFor="login-email">Email</label>
               <input id="login-email" type="email" autoComplete="email"
                 placeholder="Enter your email" value={email} autoFocus
-                onChange={(event) => { setEmail(event.target.value); setAuthError(""); setShowProviders(false); }} required />
-              <button type="submit" disabled={!validEmail}>Continue</button>
+                onChange={(event) => { setEmail(event.target.value); setAuthError(""); setAuthNotice(""); }} required />
+              {otpSent ? (
+                <>
+                  <label id="login-otp-label" htmlFor="login-otp">6-digit verification code</label>
+                  <OtpInput
+                    value={otp}
+                    disabled={isSubmitting}
+                    onChange={(nextOtp) => {
+                      setOtp(nextOtp);
+                      setAuthError("");
+                    }}
+                  />
+                  <button type="button" className="otp-back-button" onClick={() => {
+                    setOtpSent(false);
+                    setOtp("");
+                    setAuthError("");
+                  }}>
+                    Use another email or password
+                  </button>
+                </>
+              ) : (
+                <>
+                  <label htmlFor="login-password">Password</label>
+                  <input id="login-password" type="password" autoComplete="current-password"
+                    placeholder="Enter your password" value={password}
+                    onChange={(event) => { setPassword(event.target.value); setAuthError(""); }}
+                    maxLength={128} required />
+                </>
+              )}
+              <button type="submit" disabled={!validEmail || (otpSent ? otp.length !== 6 : !password) || isSubmitting}>
+                {isSubmitting
+                  ? (otpSent ? "Verifying..." : "Sending OTP...")
+                  : (otpSent ? "Verify and sign in" : "Send OTP and sign in")}
+              </button>
             </form>
+            {authNotice && <p className="auth-note" role="status">{authNotice}</p>}
             {authError && <p className="auth-error" role="alert">{authError}</p>}
-            {showProviders && <div className="login-provider-options">
-              <p className="auth-note">Alternatively, choose your Google account to continue.</p>
-              <GoogleSignInButton width={364} onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
-            </div>}
             <div className="login-demo">
               <span>See how Alchemize Technologies can help you achieve your growth goals.</span>
               <Link to="/contact">Get a demo</Link>

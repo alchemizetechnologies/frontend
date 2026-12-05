@@ -20,7 +20,7 @@ If you are developing a production application, we recommend using TypeScript wi
 The assistant sends chat messages through the local Node API. Gemini is the default provider for free-tier testing; keep its key on the server.
 
 1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
-2. Copy `.env.example` to `src/.env` and add `AI_PROVIDER=gemini`, `GEMINI_API_KEY`, and `GEMINI_MODEL=gemini-3.5-flash-lite`. Do not put the key in a `VITE_*` variable or commit it.
+2. The Node API loads `src/.env` and `D:\hub\backend\.env`. Keep `AI_PROVIDER`, `GEMINI_API_KEY`, and `GEMINI_MODEL=gemini-3.5-flash-lite` in either file. Do not put API keys in `VITE_*` variables or commit them.
 3. In one terminal run `npm run api`.
 4. In another terminal run `npm run dev`.
 
@@ -32,4 +32,20 @@ The workspace chat's **Generate image** action uses Stability AI's Stable Diffus
 
 ### Authentication
 
-Google sign-in uses Google Identity Services. Email entry is a localhost-only test flow and does not verify or save the email. Connect the backend authentication before enabling email sign-in outside local development.
+Authentication uses the Python API and PostgreSQL. The API creates its `users` and `auth_sessions` tables on startup, stores email/password accounts with PBKDF2 password hashes, and uses an HttpOnly session cookie. Google sign-in tokens are verified by the backend before an account is created or signed in.
+
+1. Install PostgreSQL and create a database named `alchemize`.
+2. In `D:\hub\backend`, copy `.env.example` to `.env`, set `DATABASE_URL`, and set `GOOGLE_CLIENT_ID` if using Google sign-in. Keep `COOKIE_SECURE=false` for local HTTP development; set it to `true` behind HTTPS in production.
+3. Install and start the Python backend from `D:\hub\backend`:
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+   ```
+
+4. If using Google sign-in, set the same OAuth web client ID as `VITE_GOOGLE_CLIENT_ID` in `src/.env` and `GOOGLE_CLIENT_ID` in the backend `.env`. Add the frontend's local and production origins to the Google OAuth client.
+5. In separate terminals, run `npm run api` and `npm run dev` from the frontend project. Vite proxies `/api/auth` to Python and the remaining `/api` endpoints to the existing Node AI API.
+
+Email signup requires a password of at least 8 characters. Signup, login, Google sign-in, onboarding profile saves, logout, and account deletion are handled by the Python API. The browser only keeps a non-sensitive profile cache; passwords and session tokens are not stored in local storage.

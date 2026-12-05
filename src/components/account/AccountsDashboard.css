@@ -1522,19 +1522,6 @@
   outline-offset: -2px;
 }
 
-/* Setup dock toggle: tidy pill */
-.hs-page .hs-setup-dock.is-collapsed .hs-setup-dock-btn {
-  height: 34px;
-  border-radius: 999px;
-  background: #3f4248;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.hs-page .hs-setup-dock.is-collapsed .hs-setup-dock-btn:hover { background: #4a4d53; }
-
-
 /* =========================================================
    SIDEBAR BOTTOM – Upgrade button, tool icons, setup dock
    ========================================================= */
@@ -1605,9 +1592,25 @@
 /* Setup dock card */
 .hs-page .hs-rail .hs-setup-dock {
   margin-top: 8px;
+  max-height: 220px;
   padding: 0;
   border: 0;
   background: transparent;
+  opacity: 1;
+  overflow: hidden;
+  transform: translateY(0);
+  visibility: visible;
+  transition: max-height 0.24s ease, margin-top 0.24s ease, opacity 0.18s ease, transform 0.24s ease, visibility 0s;
+}
+
+.hs-page .hs-rail .hs-setup-dock.is-hidden {
+  margin-top: 0;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  visibility: hidden;
+  transition: max-height 0.24s ease, margin-top 0.24s ease, opacity 0.18s ease, transform 0.24s ease, visibility 0s linear 0.24s;
 }
 
 .hs-page .hs-rail .hs-setup-box {
@@ -1661,19 +1664,6 @@
 }
 
 .hs-page .hs-rail button.hs-setup-go-btn:hover { background: #1b1d21; }
-
-.hs-page .hs-rail button.hs-setup-dock-btn {
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #b9bec5;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.hs-page .hs-rail button.hs-setup-dock-btn:hover { color: #fff; }
-
 
 /* =========================================================
    "MORE" FLYOUT – rebuilt as a clean two-column grid
@@ -1964,3 +1954,92 @@
 .hs-page .hs-flyout button.hs-flyout-scroll { position: absolute; bottom: 0; left: 0; right: 0; width: 100%; height: 32px; background: #333; border-top: 1px solid #858585; z-index: 2; }
 .hs-page .hs-flyout button.hs-flyout-scroll-up { top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid #858585; }
 @media(max-width:900px){ .hs-page > .hs-shell > .hs-flyout { left: 72px; width: min(500px, calc(100% - 84px)); max-width: none; } }
+
+/* Workspace home polish and continuous scroll controls */
+.hs-page .hs-start-guide-sheet {
+  scroll-behavior: smooth;
+  scroll-padding-top: 12px;
+}
+
+.hs-page .sg-workspace-heading {
+  padding: 26px 30px;
+  border: 1px solid #f0dfd7;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #fff 5%, #fff8f4 68%, #fff0e8 100%);
+  box-shadow: 0 12px 30px -26px rgba(23, 33, 43, 0.45);
+  align-items: center;
+}
+
+.hs-page .sg-workspace-heading h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+
+.hs-page .sg-workspace-heading .sg-eyebrow {
+  color: #a44c37;
+}
+
+.hs-page .hs-guides-panel {
+  top: 16px;
+  border-color: #e7eaf0;
+  box-shadow: 0 8px 24px -20px rgba(23, 33, 43, 0.38);
+}
+
+.hs-page .hs-stack > .hs-panel {
+  border-radius: 18px;
+  box-shadow: 0 8px 24px -20px rgba(23, 33, 43, 0.4);
+}
+
+.hs-page .hs-stack > .hs-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -18px rgba(23, 33, 43, 0.38);
+}
+
+.hs-home-scroll-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #e6c9bf;
+  border-radius: 999px;
+  background: #fff;
+  color: #7e3326;
+  box-shadow: 0 8px 24px rgba(23, 33, 43, 0.16);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  animation: hs-home-scroll-appear 160ms ease-out;
+}
+
+.hs-home-scroll-top > span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.hs-home-scroll-top:hover {
+  background: #fff6f2;
+  transform: translateY(-2px);
+}
+
+@keyframes hs-home-scroll-appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .hs-page .sg-workspace-heading {
+    padding: 20px 18px;
+    align-items: flex-start;
+  }
+
+  .hs-home-scroll-top {
+    right: 16px;
+    bottom: 16px;
+  }
+}

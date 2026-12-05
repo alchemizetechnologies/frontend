@@ -4,6 +4,7 @@ import "../onboarding/OnboardingRole.css";
 import "../onboarding/CompanyWebsite.css";
 import "./AccountReview.css";
 import { markAccountCreated, readCurrentAccount } from "./accountStorage";
+import { authRequest } from "../auth/authApi";
 
 function getCompanyDomain() {
   const website = localStorage.getItem("companyWebsite") || "";
@@ -46,20 +47,35 @@ export default function AccountReview() {
   const [companyName, setCompanyName] = useState(() => getCompanyName(domain));
   const [companyEmail, setCompanyEmail] = useState(() => domain ? `info@${domain}` : "");
   const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const navigate = useNavigate();
   const user = readCurrentAccount() || {};
   const firstName = user.name?.trim().split(/\s+/)[0];
 
-  function createAccount() {
+  async function createAccount() {
+    setIsSaving(true);
+    setSaveError("");
     localStorage.setItem("companyName", companyName.trim());
     localStorage.setItem("companyEmail", companyEmail.trim());
-    markAccountCreated(user.email, {
+    const details = {
       companyName: companyName.trim(),
       companyEmail: companyEmail.trim(),
       companyWebsite: localStorage.getItem("companyWebsite") || "",
       role: localStorage.getItem("userRole") || "",
-    });
-    navigate("/onboarding/welcome");
+    };
+    try {
+      await authRequest("/me", {
+        method: "PATCH",
+        body: details,
+      });
+      markAccountCreated(user.email, details);
+      navigate("/onboarding/welcome");
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Could not save your account. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -113,8 +129,9 @@ export default function AccountReview() {
           )}
         </div>
 
-        <button className="review-create" type="button" onClick={createAccount}>
-          Create my account
+        {saveError && <p className="review-error" role="alert">{saveError}</p>}
+        <button className="review-create" type="button" onClick={createAccount} disabled={isSaving}>
+          {isSaving ? "Saving account..." : "Create my account"}
         </button>
         <p className="review-terms">
           By creating an account, you agree to the{" "}

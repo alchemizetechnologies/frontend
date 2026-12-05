@@ -103,6 +103,18 @@
   cursor: pointer;
 }
 
+.review-create:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.review-error {
+  margin: 16px 0 -16px;
+  color: #a3261c;
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .review-step > .review-terms {
   margin: 32px auto 0;
   max-width: 330px;

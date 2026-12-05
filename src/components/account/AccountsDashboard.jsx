@@ -8,6 +8,10 @@ import Segments from "../marketing/Segmentss";
 import Inbox from "../marketing/Inbox";
 import Calls from "../crm/Calls";
 import Meetings from "../marketing/Meetings";
+import MeetingsScheduler from "../developer/MeetingsScheduler";
+import ActivityFeed from "../developer/ActivityFeed";
+import SalesWorkspace from "../developer/SalesWorkspace";
+import ProspectingAgent from "../developer/ProspectingAgent";
 import MessageTemplates from "../marketing/MessageTemplates";
 import Snippets from "../marketing/Snippets";
 import Playbooks from "../crm/Playbooks";
@@ -206,8 +210,8 @@ const MORE_MENU_CATEGORIES = [
       { label: "Calendar", new: true },
       { label: "Meetings Scheduler" },
       { label: "Activity Feed" },
-      { label: "Sales Workspace", locked: true, divider: true },
-      { label: "Prospecting Agent", locked: true },
+      { label: "Sales Workspace", divider: true },
+      { label: "Prospecting Agent" },
       { label: "Documents", locked: true },
       { label: "Sequences", locked: true },
       { label: "Forecast", locked: true },
@@ -313,7 +317,6 @@ const NAV_ALIASES = {
   "website pages": "pages",
   "marketing events": "events",
   "all forms": "forms",
-  "meetings scheduler": "meetings",
 };
 const navKey = (label) => {
   const key = label.trim().toLowerCase();
@@ -556,7 +559,6 @@ export default function WorkspaceDashboard() {
   const [activeNav, setActiveNav] = useState("home");
   const [moreOpen, setMoreOpen] = useState(false);
   const [activeMoreCat, setActiveMoreCat] = useState("crm");
-  const [setupCollapsed, setSetupCollapsed] = useState(false);
   const [sidebarCompact, setSidebarCompact] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
@@ -566,9 +568,13 @@ export default function WorkspaceDashboard() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [setupPrompt, setSetupPrompt] = useState("");
   const [setupMessages, setSetupMessages] = useState([]);
+  const [homeScrollProgress, setHomeScrollProgress] = useState(0);
+  const [homeHasScrolled, setHomeHasScrolled] = useState(false);
 
   const searchInputRef = useRef(null);
+  const homeSheetRef = useRef(null);
   const railScrollRef = useRef(null);
+  const railAutoScrollRef = useRef({ frame: null, direction: 0, lastTime: null });
   const moreRef = useRef(null);
   const flyoutRef = useRef(null);
   const moreItemsRef = useRef(null);
@@ -709,21 +715,76 @@ export default function WorkspaceDashboard() {
     const el = railScrollRef.current;
     if (!el) return;
     const { scrollTop, scrollHeight, clientHeight } = el;
-    setScrollState({
+    const nextState = {
       canScrollUp: scrollTop > 10,
       canScrollDown: scrollTop + clientHeight < scrollHeight - 10,
-    });
+    };
+    setScrollState((previous) => (
+      previous.canScrollUp === nextState.canScrollUp
+      && previous.canScrollDown === nextState.canScrollDown
+        ? previous
+        : nextState
+    ));
   };
 
   useEffect(() => {
     handleRailScroll();
-  }, [setupCollapsed, sidebarCompact]);
+  }, [homeHasScrolled, sidebarCompact]);
 
   const scrollRailTo = (direction) => {
     const el = railScrollRef.current;
     if (!el) return;
     el.scrollBy({ top: direction === "down" ? 180 : -180, behavior: "smooth" });
   };
+
+  const stopRailAutoScroll = () => {
+    const loop = railAutoScrollRef.current;
+    loop.direction = 0;
+    loop.lastTime = null;
+    if (loop.frame !== null) cancelAnimationFrame(loop.frame);
+    loop.frame = null;
+  };
+
+  const startRailAutoScroll = (direction) => {
+    stopRailAutoScroll();
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+    const loop = railAutoScrollRef.current;
+    loop.direction = direction === "down" ? 1 : -1;
+    const step = (timestamp) => {
+      const el = railScrollRef.current;
+      if (!el || !loop.direction) {
+        stopRailAutoScroll();
+        return;
+      }
+
+      const elapsed = loop.lastTime === null ? 0 : Math.min(timestamp - loop.lastTime, 50);
+      loop.lastTime = timestamp;
+      el.scrollBy({
+        top: loop.direction * elapsed * 0.18,
+        behavior: "instant",
+      });
+
+      const reachedEnd = loop.direction > 0
+        ? el.scrollTop + el.clientHeight >= el.scrollHeight - 1
+        : el.scrollTop <= 0;
+      if (reachedEnd) {
+        stopRailAutoScroll();
+        handleRailScroll();
+        return;
+      }
+
+      loop.frame = requestAnimationFrame(step);
+    };
+
+    loop.frame = requestAnimationFrame(step);
+  };
+
+  useEffect(() => () => {
+    const loop = railAutoScrollRef.current;
+    loop.direction = 0;
+    if (loop.frame !== null) cancelAnimationFrame(loop.frame);
+  }, []);
 
   // "More" flyout: close on outside click
   useEffect(() => {
@@ -784,6 +845,17 @@ export default function WorkspaceDashboard() {
 
   const toggleAppConnect = (appKey) => {
     setConnectedApps((prev) => ({ ...prev, [appKey]: !prev[appKey] }));
+  };
+
+  const updateHomeScrollProgress = (event) => {
+    const sheet = event.currentTarget;
+    const scrollableHeight = sheet.scrollHeight - sheet.clientHeight;
+    setHomeHasScrolled(sheet.scrollTop > 48);
+    setHomeScrollProgress(
+      scrollableHeight > 0
+        ? Math.round((sheet.scrollTop / scrollableHeight) * 100)
+        : 0
+    );
   };
 
   const goTo = (key) => {
@@ -941,7 +1013,7 @@ export default function WorkspaceDashboard() {
                 <button type="button" className="hs-account-item" role="menuitem" onClick={() => goTo("home")}>
                   Start Guide
                 </button>
-                <Link to="/" className="hs-account-item" role="menuitem">
+                <Link to="/account" className="hs-account-item" role="menuitem">
                   Switch account
                 </Link>
 
@@ -987,6 +1059,8 @@ export default function WorkspaceDashboard() {
               type="button"
               className={`hs-scroll-arrow-btn is-up ${scrollState.canScrollUp ? "is-visible" : ""}`}
               onClick={() => scrollRailTo("up")}
+              onMouseEnter={() => startRailAutoScroll("up")}
+              onMouseLeave={stopRailAutoScroll}
               aria-label="Scroll sidebar up"
               title="Scroll up"
             >
@@ -1071,6 +1145,8 @@ export default function WorkspaceDashboard() {
               type="button"
               className={`hs-scroll-arrow-btn is-down ${scrollState.canScrollDown ? "is-visible" : ""}`}
               onClick={() => scrollRailTo("down")}
+              onMouseEnter={() => startRailAutoScroll("down")}
+              onMouseLeave={stopRailAutoScroll}
               aria-label="Scroll sidebar down"
               title="Scroll down"
             >
@@ -1078,31 +1154,24 @@ export default function WorkspaceDashboard() {
             </button>
           </div>
 
-          <div className={`hs-setup-dock ${setupCollapsed ? "is-collapsed" : ""}`}>
-            <button
-              type="button"
-              className="hs-setup-dock-btn"
-              onClick={() => setSetupCollapsed((s) => !s)}
-              aria-label="Toggle setup card"
-            >
-              {setupCollapsed ? `⌃ Setup ${overallSetupPct}%` : "⌄"}
-            </button>
-            {!setupCollapsed && (
-              <div className="hs-setup-box">
-                <div className="hs-setup-mini-head">
-                  <span className="hs-setup-pill">{overallSetupPct}% Ready</span>
-                </div>
-                <p>Complete your setup and reach your goals faster.</p>
-                <button
-                  type="button"
-                  className="hs-setup-go-btn"
-                  onClick={() => setBreezeOpen(true)}
-                >
-                  <span className="hs-go-icon">◎</span>
-                  <span>Continue</span>
-                </button>
+          <div
+            className={`hs-setup-dock ${activeNav === "home" && homeHasScrolled ? "is-hidden" : ""}`}
+            aria-hidden={activeNav === "home" && homeHasScrolled}
+          >
+            <div className="hs-setup-box">
+              <div className="hs-setup-mini-head">
+                <span className="hs-setup-pill">{overallSetupPct}% Ready</span>
               </div>
-            )}
+              <p>Complete your setup and reach your goals faster.</p>
+              <button
+                type="button"
+                className="hs-setup-go-btn"
+                onClick={() => setBreezeOpen(true)}
+              >
+                <span className="hs-go-icon">◎</span>
+                <span>Continue</span>
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -1172,12 +1241,14 @@ export default function WorkspaceDashboard() {
         {/* Main Light Sheet */}
         <main
           className={`hs-sheet ${activeNav === "events" ? "hs-events-sheet" : ""} ${activeNav === "inbox" ? "hs-inbox-sheet" : ""} ${activeNav === "home" ? "hs-start-guide-sheet" : ""} ${
-            ["calendar", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo"].includes(activeNav)
+            ["calendar", "meetings scheduler", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo"].includes(activeNav)
               ? "hs-campaign-sheet"
               : ""
           }`}
           key={activeNav}
-          style={(["calendar", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
+          ref={activeNav === "home" ? homeSheetRef : undefined}
+          onScroll={activeNav === "home" ? updateHomeScrollProgress : undefined}
+          style={(                    ["calendar", "meetings scheduler", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
         >
           {activeNav === "contacts" ? (
             <AccountContact onBack={() => setActiveNav("home")} />
@@ -1211,8 +1282,16 @@ export default function WorkspaceDashboard() {
             <SEO onNavigate={setActiveNav} />
           ) : activeNav === "playbooks" ? (
             <Playbooks />
+          ) : activeNav === "meetings scheduler" ? (
+            <MeetingsScheduler />
+          ) : activeNav === "activity feed" ? (
+            <ActivityFeed />
           ) : activeNav === "meetings" ? (
             <Meetings />
+          ) : activeNav === "sales workspace" ? (
+            <SalesWorkspace />
+          ) : activeNav === "prospecting agent" ? (
+            <ProspectingAgent />
           ) : activeNav === "inbox" ? (
             <Inbox />
           ) : activeNav === "segments" ? (
@@ -1483,6 +1562,17 @@ export default function WorkspaceDashboard() {
                   </section>
                 </div>
               </div>
+              {homeScrollProgress >= 8 && (
+                <button
+                  type="button"
+                  className="hs-home-scroll-top"
+                  aria-label="Scroll to top"
+                  onClick={() => homeSheetRef.current?.scrollTo({ top: 0, behavior: "smooth" })}
+                >
+                  <span aria-hidden="true">↑</span>
+                  <span>Back to top</span>
+                </button>
+              )}
             </>
           ) : (
             <UnavailablePage page={activeNav} onBack={() => setActiveNav("home")} />

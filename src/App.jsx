@@ -18,6 +18,7 @@ import Bundle from "./components/pages/Bundle";
 import SitePage from "./components/pages/SitePage";
 import Footer from "./components/shared/footer";
 import AuthPage from "./components/auth/AuthPage";
+import RequireAuth from "./components/auth/RequireAuth";
 import OnboardingRole from "./components/onboarding/OnboardingRole";
 import CompanyWebsite from "./components/onboarding/CompanyWebsite";
 import AccountReview from "./components/account/AccountReview";
@@ -28,8 +29,9 @@ import EmailSync from "./components/onboarding/EmailSync";
 import AiAssistSetup from "./components/onboarding/AiAssistSetup";
 import AiToolsSetup from "./components/onboarding/AiToolsSetup";
 import AccountDetails from "./components/account/AccountDetails";
-import AccountsDashboard from "./components/account/AccountsDashboard";
+import AccountSelection from "./components/account/AccountSelection";
 import AccountWorkspace from "./components/account/AccountWorkspace";
+import AccountsDashboard from "./components/account/AccountsDashboard";
 import AccountContact from "./components/account/AccountContact";
 
 // Companies Page
@@ -163,32 +165,37 @@ function App() {
 
         <Route
           path="/account"
-          element={<AccountsDashboard />}
+          element={<RequireAuth><AccountSelection /></RequireAuth>}
         />
 
         <Route
           path="/account/:accountId"
-          element={<AccountDetails />}
+          element={<RequireAuth><AccountDetails /></RequireAuth>}
+        />
+
+        <Route
+          path="/workspace/:accountNumber/dashboard"
+          element={<RequireAuth><AccountsDashboard /></RequireAuth>}
         />
 
         <Route
           path="/workspace/:accountNumber"
-          element={<AccountWorkspace />}
+          element={<RequireAuth><AccountWorkspace /></RequireAuth>}
         />
 
         <Route
           path="/workspace/:accountNumber/contacts"
-          element={<AccountContact />}
+          element={<RequireAuth><AccountContact /></RequireAuth>}
         />
 
         <Route
           path="/contacts"
-          element={<AccountContact />}
+          element={<RequireAuth><AccountContact /></RequireAuth>}
         />
 
         <Route
           path="/companies"
-          element={<Companies />}
+          element={<RequireAuth><Companies /></RequireAuth>}
         />
 
         {/* Developer Portal Routes */}
