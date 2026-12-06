@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { authRequest } from "../auth/authApi";
 import "../pages/dashboard.css";
 
 const menus = {
@@ -30,7 +31,21 @@ export default function Navbar({ hideOnScroll = false, hideUtility = false, comp
   const [searchOpen, setSearchOpen] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [userHasAccount, setUserHasAccount] = useState(false);
   const closeMenus = () => { setOpen(null); setMenuOpen(false); setSearchOpen(false); };
+  useEffect(() => {
+    let active = true;
+    authRequest("/me", { method: "GET" })
+      .then(({ user }) => {
+        if (active) setUserHasAccount(Boolean(user.accountCreated));
+      })
+      .catch(error => {
+        if (active && error.status !== 401) {
+          console.error("Could not check the current account.", error);
+        }
+      });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 110);
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
@@ -56,7 +71,9 @@ export default function Navbar({ hideOnScroll = false, hideUtility = false, comp
         </div>
         <div className="util-right">
           <button type="button" className="icon-btn" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen(value => !value)}><SearchIcon /></button>
-          <Link to="/login" onClick={closeMenus}>Log in</Link>
+          <Link to={userHasAccount ? "/account" : "/login"} onClick={closeMenus}>
+            {userHasAccount ? "Go to my account" : "Log in"}
+          </Link>
           <Dropdown name="About" open={open} setOpen={setOpen} align="right" />
         </div>
       </div>

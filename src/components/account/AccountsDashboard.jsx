@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { authRequest } from "../auth/authApi";
 import { readAccountProfiles } from "./accountStorage";
 import AccountContact from "./AccountContact";
 import Companies from "../crm/companies";
@@ -12,6 +13,10 @@ import MeetingsScheduler from "../developer/MeetingsScheduler";
 import ActivityFeed from "../developer/ActivityFeed";
 import SalesWorkspace from "../developer/SalesWorkspace";
 import ProspectingAgent from "../developer/ProspectingAgent";
+import Documents from "../developer/Documents";
+import Sequences from "../developer/Sequences";
+import Forecasting from "../developer/Forecasting";
+import SalesAnalytics from "../developer/SalesAnalytics";
 import MessageTemplates from "../marketing/MessageTemplates";
 import Snippets from "../marketing/Snippets";
 import Playbooks from "../crm/Playbooks";
@@ -45,11 +50,22 @@ import DeveloperDocsHome from "../developer/DeveloperDocsHome";
 import ReportsDashboard from "../crm/ReportsDashboard";
 import Workflows from "../crm/Workflows";
 import StarterUpgrade from "../crm/StarterUpgrade";
-import RevenueWelcome from "../crm/RevenueWelcome";
+import Revenue from "../developer/Revenue";
+import Contracts from "../developer/Contracts";
+import Invoices from "../developer/Invoices";
+import Payments from "../developer/Payments";
+import Subscriptions from "../developer/Subscriptions";
+import PaymentLinks from "../developer/PaymentLinks";
+import RevenueAgent from "../developer/RevenueAgent";
+import Quotes from "../developer/Quotes";
+import BillingPortal from "../developer/BillingPortal";
+import Chatflows from "../developer/Chatflows";
+import HelpDesk from "../developer/HelpDesk";
 import Tickets from "../crm/Tickets";
 import Products from "../crm/Products";
 import Orders from "../crm/Orders";
 import "./AccountsDashboard.css";
+import "./MoreMenu.css";
 
 const START_GUIDES = [
   {
@@ -204,82 +220,51 @@ const MORE_MENU_CATEGORIES = [
     ],
   },
   {
-    id: "sales",
-    label: "Sales",
-    items: [
+    id: "sales", label: "Sales", items: [
       { label: "Calendar", new: true },
       { label: "Meetings Scheduler" },
       { label: "Activity Feed" },
-      { label: "Sales Workspace", divider: true },
-      { label: "Prospecting Agent" },
+      { label: "Sales Workspace", locked: true, divider: true },
+      { label: "Prospecting Agent", locked: true },
       { label: "Documents", locked: true },
       { label: "Sequences", locked: true },
       { label: "Forecast", locked: true },
       { label: "Sales Analytics", locked: true },
-      { label: "Deals", pinned: true },
     ],
   },
   {
-    id: "revenue",
-    label: "Revenue",
-    items: [
-      { label: "Revenue Hub", pinned: false },
-      { label: "Invoices", pinned: false },
-      { label: "Payment Links", pinned: false },
-      { label: "Quotes", pinned: false },
+    id: "revenue", label: "Revenue", items: [
+      { label: "Revenue Overview" }, { label: "Contracts" },
+      { label: "Invoices" }, { label: "Payments" },
+      { label: "Subscriptions" }, { label: "Payment Links" },
+      { label: "Revenue Agent", beta: true },
+      { label: "Quotes", locked: true, divider: true },
+      { label: "Billing Portal", locked: true },
     ],
   },
   {
-    id: "service",
-    label: "Service",
-    items: [
-      { label: "Help Desk", pinned: false },
-      { label: "Tickets", pinned: false },
-      { label: "Knowledge Base", pinned: false },
+    id: "service", label: "Service", items: [
+      { label: "Chatflows" }, { label: "Help Desk", locked: true, divider: true },
+      { label: "Customer Success", locked: true }, { label: "Customer Agent", locked: true },
+      { label: "Knowledge Base", locked: true }, { label: "Customer Portal", locked: true },
+      { label: "Feedback Surveys", locked: true }, { label: "Service Analytics", locked: true },
     ],
   },
   {
-    id: "data",
-    label: "Data Management",
-    items: [
-      { label: "Data Model", pinned: false },
-      { label: "Integrations", pinned: false },
-      { label: "Custom Events", pinned: false },
+    id: "data", label: "Data Management", items: [
+      { label: "Data Agent" },
+      { label: "Event Management" }, { label: "Data Model" }, { label: "Data Enrichment" },
+      { label: "Data Quality", locked: true, divider: true }, { label: "Data Studio", locked: true },
     ],
   },
   {
-    id: "agents",
-    label: "Agents",
-    items: [
-      { label: "Breeze Studio", pinned: false },
-      { label: "Customer Agent", pinned: false },
+    id: "agents", label: "Agents", items: [
+      { label: "Context" }, { label: "Agent Marketplace" }, { label: "Agent Hub", locked: true, divider: true },
     ],
   },
-  {
-    id: "automation",
-    label: "Automation",
-    items: [
-      { label: "Workflows", pinned: true },
-      { label: "Chatflows", pinned: false },
-    ],
-  },
-  {
-    id: "reporting",
-    label: "Reporting",
-    items: [
-      { label: "Dashboards", pinned: true },
-      { label: "Reports", pinned: false },
-    ],
-  },
-  {
-    id: "development",
-    label: "Development",
-    items: [
-      { label: "Apps", pinned: false },
-      { label: "Sandboxes", pinned: false },
-      { label: "Documentation", pinned: false },
-    ],
-  },
+  { id: "automation", label: "Automation", items: [{ label: "Workflows", locked: true }] },
+  { id: "reporting", label: "Reporting", items: [{ label: "Dashboards", pinned: true }, { label: "Reports" }] },
+  { id: "development", label: "Development", direct: "developer projects", items: [] },
 ];
 
 // Main sidebar structure (rendered from data so every item is styled the same way)
@@ -317,6 +302,7 @@ const NAV_ALIASES = {
   "website pages": "pages",
   "marketing events": "events",
   "all forms": "forms",
+  "revenue overview": "revenue hub",
 };
 const navKey = (label) => {
   const key = label.trim().toLowerCase();
@@ -338,6 +324,10 @@ function UnavailablePage({ page, onBack }) {
       </button>
     </section>
   );
+}
+
+function MorePin() {
+  return <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m9 2 5 5-2 1-2-1-3 3v2l-2-2-3 3 3-3-2-2h2l3-3-1-2Z" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" /></svg>;
 }
 
 function NavIcon({ type }) {
@@ -555,6 +545,7 @@ function NavIcon({ type }) {
 
 export default function WorkspaceDashboard() {
   const { accountNumber } = useParams();
+  const navigate = useNavigate();
   const [activeGuideId, setActiveGuideId] = useState("service");
   const [activeNav, setActiveNav] = useState("home");
   const [moreOpen, setMoreOpen] = useState(false);
@@ -566,6 +557,7 @@ export default function WorkspaceDashboard() {
   const [connectedApps, setConnectedApps] = useState({});
   const [breezeOpen, setBreezeOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
   const [setupPrompt, setSetupPrompt] = useState("");
   const [setupMessages, setSetupMessages] = useState([]);
   const [homeScrollProgress, setHomeScrollProgress] = useState(0);
@@ -579,6 +571,15 @@ export default function WorkspaceDashboard() {
   const flyoutRef = useRef(null);
   const moreItemsRef = useRef(null);
   const accountRef = useRef(null);
+  const handleSignOut = async () => {
+    setSignOutError("");
+    try {
+      await authRequest("/logout");
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      setSignOutError(error instanceof Error ? error.message : "Could not sign out. Please try again.");
+    }
+  };
   const [moreScroll, setMoreScroll] = useState({ up: false, down: false });
   const measureMore = () => {
     const el = moreItemsRef.current;
@@ -681,6 +682,7 @@ export default function WorkspaceDashboard() {
     });
 
     MORE_MENU_CATEGORIES.forEach((cat) => {
+      if (cat.direct && cat.label.toLowerCase().includes(q)) results.push({ type: "Navigation", label: cat.label, action: () => setActiveNav(cat.direct) });
       cat.items.forEach((item) => {
         if (item.label.toLowerCase().includes(q)) {
           results.push({
@@ -1037,9 +1039,10 @@ export default function WorkspaceDashboard() {
                 </button>
 
                 <div className="hs-account-foot">
-                  <Link to="/" className="hs-account-item" role="menuitem">
+                  <button type="button" className="hs-account-item" role="menuitem" onClick={handleSignOut}>
                     Sign out
-                  </Link>
+                  </button>
+                  {signOutError && <p role="alert">{signOutError}</p>}
                   <button type="button" className="hs-account-item" role="menuitem">
                     Privacy policy
                   </button>
@@ -1106,10 +1109,11 @@ export default function WorkspaceDashboard() {
                 className={`hs-rail-link hs-more-trigger ${moreOpen ? "is-open" : ""}`}
                 ref={moreRef}
                 aria-expanded={moreOpen}
+                style={moreOpen || MORE_MENU_CATEGORIES.some(c => c.direct === activeNav || c.items.some(item => navKey(item.label) === activeNav && !RAIL_ITEMS.some(rail => rail.key === activeNav))) ? { outline: "1px solid #ff5c00", outlineOffset: "-1px" } : undefined}
                 onClick={() => {
                   if (!moreOpen) {
                     const category = MORE_MENU_CATEGORIES.find((c) =>
-                      c.items.some((item) => navKey(item.label) === activeNav)
+                      c.direct === activeNav || c.items.some((item) => navKey(item.label) === activeNav)
                     );
                     setActiveMoreCat(category?.id || "crm");
                   }
@@ -1179,7 +1183,7 @@ export default function WorkspaceDashboard() {
         {moreOpen && (
           <div
             ref={flyoutRef}
-            className={`hs-flyout ${sidebarCompact ? "is-compact" : ""}`}
+            className={`hs-flyout hs-more-v2 ${sidebarCompact ? "is-compact" : ""} ${activeMoreCategory.direct ? "is-single" : ""}`}
             aria-label="More navigation"
           >
             <div className="hs-flyout-cats">
@@ -1187,16 +1191,17 @@ export default function WorkspaceDashboard() {
                 <button
                   key={cat.id}
                   type="button"
-                  className={`hs-flyout-cat ${activeMoreCat === cat.id ? "is-active" : ""}`}
+                  className={`hs-flyout-cat ${activeMoreCat === cat.id ? "is-active" : ""} ${cat.direct === activeNav || cat.items.some(item => navKey(item.label) === activeNav) ? "is-current-category" : ""}`}
                   onMouseEnter={() => setActiveMoreCat(cat.id)}
-                  onClick={() => setActiveMoreCat(cat.id)}
+                  onFocus={() => setActiveMoreCat(cat.id)}
+                  onClick={() => cat.direct ? goTo(cat.direct) : setActiveMoreCat(cat.id)}
                 >
                   <span>{cat.label}</span>
-                  <span>›</span>
+                  <span style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:16,flexShrink:0,color:"#fff"}}>{cat.direct ? <MorePin /> : <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>
                 </button>
               ))}
             </div>
-            <div className="hs-flyout-right">
+            <div className="hs-flyout-right" style={activeMoreCategory.direct ? { display: "none" } : undefined}>
               {moreScroll.up && <button type="button" className="hs-flyout-scroll hs-flyout-scroll-up" aria-label="Scroll menu up" onClick={() => moreItemsRef.current?.scrollBy({ top: -200, behavior: "smooth" })}>⌃</button>}
               <div
                 ref={moreItemsRef}
@@ -1216,18 +1221,16 @@ export default function WorkspaceDashboard() {
                     }}
                   >
                     <span>{item.label}</span>
-                    <span className="hs-flyout-meta">
+                    <span className="hs-flyout-meta" style={{display:"inline-flex",alignItems:"center",justifyContent:"flex-end",flexShrink:0,gap:6,marginLeft:"auto",color:"#fff"}}>
                       {item.pinned && (
                         <span className="hs-pin-mark">
-                          <NavIcon type="pin" />
+                          <MorePin />
                         </span>
                       )}
                       {item.new && <span style={{background:"#00833e",color:"white",borderRadius:12,padding:"2px 8px",fontSize:11,fontWeight:700}}>New</span>}
-                      {item.label === "AEO" && <span className="hs-flyout-beta">Beta</span>}
+                      {(item.beta || item.label === "AEO") && <span className="hs-flyout-beta">Beta</span>}
                       {item.locked && (
-                        <span className="hs-rail-up-badge" title="Upgrade required">
-                          ↑
-                        </span>
+                        <span title="Upgrade required" aria-label="Upgrade required" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",width:16,height:16,flexShrink:0,color:"#fff"}}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1"/><path d="M8 11.5V4.5M5.5 7 8 4.5 10.5 7" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
                       )}
                     </span>
                   </button>
@@ -1241,14 +1244,14 @@ export default function WorkspaceDashboard() {
         {/* Main Light Sheet */}
         <main
           className={`hs-sheet ${activeNav === "events" ? "hs-events-sheet" : ""} ${activeNav === "inbox" ? "hs-inbox-sheet" : ""} ${activeNav === "home" ? "hs-start-guide-sheet" : ""} ${
-            ["calendar", "meetings scheduler", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo"].includes(activeNav)
+            ["calendar", "meetings scheduler", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows"].includes(activeNav)
               ? "hs-campaign-sheet"
               : ""
           }`}
           key={activeNav}
           ref={activeNav === "home" ? homeSheetRef : undefined}
           onScroll={activeNav === "home" ? updateHomeScrollProgress : undefined}
-          style={(                    ["calendar", "meetings scheduler", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
+          style={(                    ["calendar", "meetings scheduler", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "help desk"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
         >
           {activeNav === "contacts" ? (
             <AccountContact onBack={() => setActiveNav("home")} />
@@ -1292,6 +1295,34 @@ export default function WorkspaceDashboard() {
             <SalesWorkspace />
           ) : activeNav === "prospecting agent" ? (
             <ProspectingAgent />
+          ) : activeNav === "documents" ? (
+            <Documents />
+          ) : activeNav === "sequences" ? (
+            <Sequences />
+          ) : activeNav === "forecast" ? (
+            <Forecasting />
+          ) : activeNav === "sales analytics" ? (
+            <SalesAnalytics />
+          ) : activeNav === "contracts" ? (
+            <Contracts />
+          ) : activeNav === "invoices" ? (
+            <Invoices />
+          ) : activeNav === "payments" ? (
+            <Payments />
+          ) : activeNav === "subscriptions" ? (
+            <Subscriptions onNavigate={setActiveNav} />
+          ) : activeNav === "payment links" ? (
+            <PaymentLinks />
+          ) : activeNav === "revenue agent" ? (
+            <RevenueAgent />
+          ) : activeNav === "quotes" ? (
+            <Quotes />
+          ) : activeNav === "billing portal" ? (
+            <BillingPortal />
+          ) : activeNav === "chatflows" ? (
+            <Chatflows />
+          ) : activeNav === "help desk" ? (
+            <HelpDesk />
           ) : activeNav === "inbox" ? (
             <Inbox />
           ) : activeNav === "segments" ? (
@@ -1335,7 +1366,7 @@ export default function WorkspaceDashboard() {
           ) : activeNav === "blog" ? (
             <Blog onNavigate={setActiveNav} />
           ) : activeNav === "revenue hub" ? (
-            <RevenueWelcome />
+            <Revenue onNavigate={setActiveNav} />
           ) : activeNav === "starter" ? (
             <StarterUpgrade />
           ) : activeNav === "workflows" ? (
