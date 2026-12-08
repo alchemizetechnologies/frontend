@@ -1,7 +1,7 @@
 import React,{useState,useRef} from 'react';
 import './ConnectedApps.css';
 import MarketplaceWorkflows from './MarketplaceWorkflows';
-import MarketplaceTemplates from './MarketPlaceTemplates';
+import MarketplaceTemplates from './MarketplaceTemplates';
 // Screenshot-derived catalogue; installation counts are illustrative snapshots.
 const catalog=[
 ['Make','54K','Connect Alchemize to any app or API to automate your workflows.','Make'],['Mailchimp Campaign Sync','31K','Sync email activity and contacts between Alchemize and Mailchimp.'],['Sakari SMS Texting','6K','Two-way and automated SMS messaging.','Sakari SMS'],['WooCommerce by MakeWebBetter','9K','Integrate WooCommerce with CRM, abandoned cart and automation.','MakeWebBetter'],['Kickbox Email Validation','3K','Validate email addresses to improve inbox placement.','Kickbox, Inc'],['WhatsApp Integration by TimelinesAI','3K','WhatsApp chats, calls, attachments and campaigns.','TimelinesAI'],['G2','3K','Create review campaigns and send review invitations.','G2'],

@@ -5,7 +5,7 @@ import { readAccountProfiles } from "./accountStorage";
 import AccountContact from "./AccountContact";
 import Companies from "../crm/companies";
 import Deals from "../crm/Deals";
-import Segments from "../marketing/Segmentss";
+import Segments from "../marketing/Segments";
 import Inbox from "../marketing/Inbox";
 import Calls from "../crm/Calls";
 import Meetings from "../marketing/Meetings";
@@ -88,6 +88,10 @@ import KnowledgeBase from "../developer/KnowledgeBase";
 import CustomerPortal from "../developer/CustomerPortal";
 import CustomerFeedback from "../developer/CustomerFeedback";
 import ServiceReports from "../developer/ServiceReports";
+import AIContext from "../developer/AIContext";
+import DataEnrichment from "../developer/DataEnrichment";
+import DataQuality from "../developer/DataQuality";
+import DataStudio from "../developer/DataStudio";
 import Tickets from "../crm/Tickets";
 import Products from "../crm/Products";
 import Orders from "../crm/Orders";
@@ -282,7 +286,7 @@ const MORE_MENU_CATEGORIES = [
       { label: "Data Integration" },
       { label: "Data Agent" },
       { label: "Event Management" }, { label: "Data Model" }, { label: "Data Enrichment" },
-      { label: "Data Quality", locked: true, divider: true }, { label: "Data Studio", locked: true },
+      { label: "Data Quality", divider: true }, { label: "Data Studio" },
     ],
   },
   {
@@ -1341,14 +1345,14 @@ export default function WorkspaceDashboard() {
         {/* Main Light Sheet */}
         <main
           className={`hs-sheet ${activeNav === "events" ? "hs-events-sheet" : ""} ${activeNav === "inbox" ? "hs-inbox-sheet" : ""} ${activeNav === "home" ? "hs-start-guide-sheet" : ""} ${
-            ["calendar", "meetings scheduler", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics", "account billing", "account defaults", "audit log", "connected apps", "connected marketplace", "data model", "event management", "notification preferences", "product updates", "users & teams"].includes(activeNav)
+            ["calendar", "meetings scheduler", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data enrichment", "data quality", "data studio", "data agent", "context", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics", "account billing", "account defaults", "audit log", "connected apps", "connected marketplace", "data model", "event management", "notification preferences", "product updates", "users & teams"].includes(activeNav)
               ? "hs-campaign-sheet"
               : ""
           }`}
           key={activeNav}
           ref={activeNav === "home" ? homeSheetRef : undefined}
           onScroll={activeNav === "home" ? updateHomeScrollProgress : undefined}
-          style={(                    ["calendar", "meetings scheduler", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics", "account billing", "account defaults", "audit log", "connected apps", "connected marketplace", "data model", "event management", "notification preferences", "product updates", "users & teams"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
+          style={(                    ["calendar", "meetings scheduler", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data enrichment", "data quality", "data studio", "data agent", "context", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics", "account billing", "account defaults", "audit log", "connected apps", "connected marketplace", "data model", "event management", "notification preferences", "product updates", "users & teams"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
         >
           {activeNav === "contacts" ? (
             <AccountContact onBack={() => setActiveNav("home")} />
@@ -1422,8 +1426,21 @@ export default function WorkspaceDashboard() {
             <HelpDesk />
           ) : activeNav === "data integration" ? (
             <DataIntegration onNavigate={goTo} />
+          ) : activeNav === "data enrichment" ? (
+            <DataEnrichment onNavigate={goTo} />
+          ) : activeNav === "data quality" ? (
+            <DataQuality />
+          ) : activeNav === "data studio" ? (
+            <DataStudio />
           ) : activeNav === "data agent" ? (
             <DataAgent onNavigate={(key) => goTo(key.replace(/-/g, " "))} />
+          ) : activeNav === "context" ? (
+            <AIContext
+              accountNumber={accountNumber}
+              ownerName={ownerName}
+              ownerEmail={ownerEmail}
+              onNavigate={goTo}
+            />
           ) : activeNav === "customer success" ? (
             <CustomerSuccess />
           ) : activeNav === "customer agent" ? (
