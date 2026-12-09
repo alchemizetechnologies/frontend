@@ -17,15 +17,10 @@
   display: inline-flex;
   align-items: center;
   height: 100%;
-}
-
-.accounts-brand-mark {
-  width: 22px;
-  height: 26px;
   color: #ff7a59;
-  fill: #ff7a59;
-  stroke: #ff7a59;
-  stroke-width: 3;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
   stroke-linecap: round;
 }
 

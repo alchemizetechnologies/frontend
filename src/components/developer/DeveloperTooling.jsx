@@ -53,9 +53,9 @@ const guides = [
   {
     "id": "cli",
     "group": 1,
-    "title": "HubSpot CLI",
+    "title": "alchemizetechnologies CLI",
     "summary": "Learn command-line workflows for local development, builds and deployments.",
-    "intro": "A command-line interface makes repetitive project tasks reproducible. This independent guide uses standard npm commands for your React project rather than requiring a HubSpot account.",
+    "intro": "A command-line interface makes repetitive project tasks reproducible. This independent guide uses standard npm commands for your React project rather than requiring a alchemizetechnologies account.",
     "sections": [
       [
         "Prepare the environment",

@@ -5,7 +5,7 @@ import "./footer.css";
 
 const popularFeatures = [
   ["All Products and Features", "products"],
-  ["HubSpot AEO", "aeo"],
+  ["alchemizetechnologies AEO", "aeo"],
   ["Free Meeting Scheduler App", "meeting-scheduler"],
   ["Email Tracking Software", "email-tracking"],
   ["AI Content Writer", "ai-content-writer"],
@@ -74,7 +74,7 @@ const legalLinks = [
 
 function Footer() {
   return (
-    <footer className="hubspot-footer">
+    <footer className="alchemizetechnologies-footer">
       <div className="footer-container">
 
         {/* FOOTER MAIN COLUMNS */}
@@ -195,23 +195,11 @@ function Footer() {
 
         </div>
 
-        {/* HUBSPOT LOGO */}
-        <div className="footer-logo">
-          <a
-            href="https://www.hubspot.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="footer-logo-icon">☼</span>
-            <span>HubSpot</span>
-          </a>
-        </div>
-
         {/* COPYRIGHT AND LEGAL LINKS */}
         <div className="footer-bottom">
 
           <p className="footer-copyright">
-            Copyright © 2026 HubSpot, Inc.
+            Copyright © 2026 alchemizetechnologies, Inc.
           </p>
 
           <div className="footer-legal-links">

@@ -3,12 +3,12 @@ import './DeveloperAppsMenu.css';
 const base = 'https://developers.hubspot.com/docs/';
 const groups = [
  ['Customize & Extend', [
- ['App Management Overview','Introduction to app management, including authentication, personal access keys, and distribution','apps/developer-platform/build-apps/manage-apps-in-hubspot'],
+ ['App Management Overview','Introduction to app management, including authentication, personal access keys, and distribution','apps/developer-platform/build-apps/manage-apps-in-alchemizetechnologies'],
  ['Building CRM UI Extensions','Build React-based custom cards and UI components for the CRM','apps/developer-platform/add-features/ui-extensibility/app-cards/overview']]],
  ['Data & Automation', [
- ['Workflow Actions & Automation','Creating custom workflow actions or serverless functions to extend HubSpot automation','apps/developer-platform/add-features/custom-workflow-actions'],
- ['App Objects','Extend the HubSpot CRM with app-specific objects','apps/developer-platform/add-features/app-objects/quickstart-guide-to-app-objects'],
- ['App Events','Send enriched activity data from your external systems directly into HubSpot','apps/developer-platform/add-features/app-events/overview'],
+ ['Workflow Actions & Automation','Creating custom workflow actions or serverless functions to extend alchemizetechnologies automation','apps/developer-platform/add-features/custom-workflow-actions'],
+ ['App Objects','Extend the alchemizetechnologies CRM with app-specific objects','apps/developer-platform/add-features/app-objects/quickstart-guide-to-app-objects'],
+ ['App Events','Send enriched activity data from your external systems directly into alchemizetechnologies','apps/developer-platform/add-features/app-events/overview'],
  ['Custom Objects & Data Models','Managing custom objects and properties via API – schemas, relationships, enterprise contexts','api-reference/crm-custom-objects-v3/guide']]]
 ];
 export default function DeveloperAppsMenu({onClose}) {

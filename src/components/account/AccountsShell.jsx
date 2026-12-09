@@ -11,14 +11,8 @@ export function AccountsHeader() {
   return (
     <header className="accounts-header">
       <div className="accounts-header-inner">
-        <Link className="accounts-brand" to="/dashboard" aria-label="HubSpot home">
-          <svg className="accounts-brand-mark" viewBox="0 0 34 38" aria-hidden="true">
-            <circle cx="22" cy="23" r="6" />
-            <path d="M22 17V8M17 19 9 13M16 27 9 32" />
-            <circle cx="22" cy="5" r="3" />
-            <circle cx="6" cy="11" r="3" />
-            <circle cx="6" cy="33" r="3" />
-          </svg>
+        <Link className="accounts-brand" to="/dashboard" aria-label="alchemizetechnologies home">
+          alchemizetechnologies
         </Link>
         <div className="accounts-user-menu">
           <button

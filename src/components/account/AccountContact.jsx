@@ -6,10 +6,10 @@ const INITIAL_CONTACTS = [
     id: "c-1",
     name: "Brian Halligan (Sa...",
     fullName: "Brian Halligan",
-    email: "bh@hubspot.com",
+    email: "bh@alchemizetechnologies.com",
     phone: "--",
     owner: "No owner",
-    company: "HubSpot",
+    company: "alchemizetechnologies",
     lastActivity: "Yesterday at 12:22 PM GMT+...",
     leadStatus: "--",
     createDate: "Yesterday at 12:22 PM GMT+...",
@@ -19,10 +19,10 @@ const INITIAL_CONTACTS = [
     id: "c-2",
     name: "Maria Johnson (Sa...",
     fullName: "Maria Johnson",
-    email: "emailmaria@hubspot.co...",
+    email: "emailmaria@alchemizetechnologies.co...",
     phone: "--",
     owner: "No owner",
-    company: "HubSpot",
+    company: "alchemizetechnologies",
     lastActivity: "Yesterday at 2:22 PM GMT+5:...",
     leadStatus: "--",
     createDate: "Yesterday at 12:22 PM GMT+...",
@@ -43,7 +43,7 @@ export default function AccountContact() {
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [newEmail, setNewEmail] = useState("");
-  const [newCompany, setNewCompany] = useState("HubSpot");
+  const [newCompany, setNewCompany] = useState("alchemizetechnologies");
   const [toastMsg, setToastMsg] = useState("");
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export default function AccountContact() {
       email: newEmail.trim(),
       phone: "--",
       owner: "No owner",
-      company: newCompany.trim() || "HubSpot",
+      company: newCompany.trim() || "alchemizetechnologies",
       lastActivity: "Just now",
       leadStatus: "New",
       createDate: "Just now",
@@ -137,7 +137,7 @@ export default function AccountContact() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "hubspot-contacts.csv";
+    a.download = "alchemizetechnologies-contacts.csv";
     a.click();
     URL.revokeObjectURL(url);
     showToast("Exported contacts CSV");
@@ -166,7 +166,7 @@ export default function AccountContact() {
               <div className="hs-email-banner-copy">
                 <h2>Connect your email to sync all your contacts and conversations in one place</h2>
                 <p>
-                  HubSpot uses this connection to organize communication history and enrich profiles with accurate job titles, locations, and more.
+                  alchemizetechnologies uses this connection to organize communication history and enrich profiles with accurate job titles, locations, and more.
                 </p>
                 <button
                   type="button"

@@ -4,7 +4,7 @@ import Navbar from "../shared/Navbar";
 import "./Pricing.css";
 
 const sideSections = [
-  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "HubSpot for Marketers"]],
+  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "alchemizetechnologies for Marketers"]],
   ["Products", ["Smart CRM", "Marketing", "Sales", "Service", "Content", "Data", "Revenue", "Commerce Hub", "Operations Hub", "Breeze", "App Marketplace"]],
 ];
 
@@ -27,7 +27,7 @@ const plans = [
     button: "Buy now",
     secondary: "Talk to Sales",
     billingToggle: true,
-    credits: "500 HubSpot Credits",
+    credits: "500 alchemizetechnologies Credits",
     includesTitle: "Free tools, plus:",
     features: [
       { name: "Marketing Hub Starter", detail: "Includes 1,000 marketing contacts" },
@@ -95,10 +95,10 @@ const faqs = [
   "How many marketing contacts can I have with a Marketing Hub plan?",
   "How many emails can I send with a paid Marketing Hub plan?",
   "How many users do I get with my Marketing Hub plan?",
-  "How many HubSpot Credits do I get with my Marketing Hub plan?",
+  "How many alchemizetechnologies Credits do I get with my Marketing Hub plan?",
   "Do I need to buy onboarding for Marketing Hub?",
-  "What type of support does HubSpot offer?",
-  "Does HubSpot offer discount pricing for startups and nonprofits?",
+  "What type of support does alchemizetechnologies offer?",
+  "Does alchemizetechnologies offer discount pricing for startups and nonprofits?",
 ];
 
 const currencies = [
@@ -148,7 +148,7 @@ export default function Pricing() {
                   <Link to="/pricing/bundle" key={link}>{link}</Link>
                 ) : link === "Smart CRM" ? (
                   <Link to="/pricing/smart-crm" key={link}>{link}</Link>
-                ) : link === "HubSpot for Marketers" ? (
+                ) : link === "alchemizetechnologies for Marketers" ? (
                   <Link to="/pricing/marketing-plus" key={link}>{link}</Link>
                 ) : link === "Sales" ? (
                   <Link to="/pricing/sales" key={link}>{link}</Link>
@@ -159,7 +159,7 @@ export default function Pricing() {
                 ) : (
                   <a
                     className={link === "Free Tools" ? "active" : ""}
-                    href={link === "Marketing" || link === "HubSpot for Marketers"
+                    href={link === "Marketing" || link === "alchemizetechnologies for Marketers"
                       ? "#marketing-hub"
                       : link === "Free Tools" ? "#free-tools" : "#"}
                     key={link}
@@ -228,7 +228,7 @@ export default function Pricing() {
 
           <div className="pricing-heading" id="free-tools">
             <h1>Free Tools</h1>
-            <p>Get access to all of HubSpot's free foundational tools</p>
+            <p>Get access to all of alchemizetechnologies's free foundational tools</p>
           </div>
 
           <div className="plan-grid free-tools-grid">
@@ -329,7 +329,7 @@ export default function Pricing() {
               <span className="integration-logo ads">Google Ads</span>
               <span className="integration-logo shopify">S</span>
               <span className="integration-logo gmail">M</span>
-              <span className="integration-logo hubspot">✣</span>
+              
               <span className="integration-logo salesforce">cloud</span>
             </div>
           </section>
@@ -341,11 +341,11 @@ export default function Pricing() {
                 <button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>
                   <span>{openFaq === index ? "⌄" : "›"}</span>{faq}
                 </button>
-                {openFaq === index && <p>{faq.replace("?", "")} is available across the selected HubSpot Marketing Hub plan. Contact sales or choose a plan to see exact limits and eligible features.</p>}
+                {openFaq === index && <p>{faq.replace("?", "")} is available across the selected alchemizetechnologies Marketing Hub plan. Contact sales or choose a plan to see exact limits and eligible features.</p>}
               </div>
             ))}
               <div className="faq-contact">
-                <h3>Still have questions about how HubSpot's software can<br className="faq-contact-break" /> help your business?</h3>
+                <h3>Still have questions about how alchemizetechnologies's software can<br className="faq-contact-break" /> help your business?</h3>
                 <a href="tel:+1008000503669">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" /></svg>
                   +0 (008) 000-503669

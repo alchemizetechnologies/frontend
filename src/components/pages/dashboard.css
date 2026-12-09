@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offs
 .chat-panel{width:280px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.2)}
 .chat-panel p{margin:6px 0 16px;color:var(--mute)}
 
-/* High contrast mode (blue/indigo accents like hubspot.com) */
+/* High contrast mode (blue/indigo accents like alchemizetechnologies.com) */
 .hc{--bg:#fff;--soft:#fff;--ink:#000;--mute:#000;--line:#000;--dark:#000;--hc:#1a0aa8;--hc-d:#12077a}
 .hc .btn{background:var(--hc);border-color:var(--hc);color:#fff}
 .hc .btn:hover{background:var(--hc-d);border-color:var(--hc-d)}
@@ -301,7 +301,7 @@ body{font-family:Inter,system-ui,sans-serif}
 .sc-text{font-size:27px;line-height:1.12}
 @media (prefers-reduced-motion:reduce){.mock{transition:none}}
 
-/* ===== What is HubSpot + trusted-by marquee + product cards ===== */
+/* ===== What is alchemizetechnologies + trusted-by marquee + product cards ===== */
 .what{background:var(--bg);padding:80px 0 0;text-align:left}
 .what-grid{display:grid;grid-template-columns:700px 1fr;align-items:start}
 .what h2{font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:40px;line-height:1.2;margin:0;color:#1f1f1f}
@@ -420,7 +420,7 @@ body{font-family:Inter,system-ui,sans-serif}
 }
 
 /* =================================
-   HUBSPOT AI AGENT SHOWCASE
+   alchemizetechnologies AI AGENT SHOWCASE
 ================================= */
 
 .agents-sec {

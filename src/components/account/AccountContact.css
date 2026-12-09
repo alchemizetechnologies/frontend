@@ -39,21 +39,21 @@
 }
 
 .hs-brand-btn {
-  width: 32px;
-  height: 32px;
+  min-height: 32px;
+  padding: 0 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .hs-brand-btn:hover {
   background: rgba(255, 255, 255, 0.08);
-}
-
-.hs-hubspot-mark {
-  width: 24px;
-  height: 24px;
 }
 
 .hs-search-box {

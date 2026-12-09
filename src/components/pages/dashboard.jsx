@@ -15,7 +15,7 @@ const menus = {
 };
 const pills = [
   "Market, sell, and serve with data behind every ask.",
-  "Work where you want. HubSpot takes it from there.",
+  "Work where you want. alchemizetechnologies takes it from there.",
   "Stay in control. Get results you can trust.",
 ];
 const brands = [
@@ -75,7 +75,7 @@ const mockRows = [
 // Card photos live in src/assets (card2 and card3 are low-res; swap in the originals if you have them)
 const showcase = [
   { id: "one", img: card1, text: ["Market, sell, and serve with data behind every ask."], mock: true },
-  { id: "two", img: card2, text: ["Work where you want.", "HubSpot takes it from there."], desc: "Work in HubSpot or in tools like Claude and ChatGPT. Your customer data comes with you, and your work syncs back." },
+  { id: "two", img: card2, text: ["Work where you want.", "alchemizetechnologies takes it from there."], desc: "Work in alchemizetechnologies or in tools like Claude and ChatGPT. Your customer data comes with you, and your work syncs back." },
   { id: "three", img: card3, text: ["Stay in control.", "Get results you can trust."], desc: "Marketing, sales, and service share one set of customer data, so your teams and AI always know what customers need." },
 ];
 
@@ -146,7 +146,7 @@ const agentCards = [
 const stories = {
   Enterprise: {
     quote:
-      "HubSpot took the time to understand our business needs fully. Their pre-sales and subsequent support really stood out from the start. They committed to engage with us deeply and work side-by-side with us on the implementation. They’ve since more than met this commitment.",
+      "alchemizetechnologies took the time to understand our business needs fully. Their pre-sales and subsequent support really stood out from the start. They committed to engage with us deeply and work side-by-side with us on the implementation. They’ve since more than met this commitment.",
     who: "Adam Jones",
     role: "Director of Business Development, Unipart",
     stats: [
@@ -157,7 +157,7 @@ const stories = {
 
   "Mid-Sized Business": {
     quote:
-      "HubSpot helps businesses grow with connected customer data.",
+      "alchemizetechnologies helps businesses grow with connected customer data.",
     who: "Customer Success Story",
     role: "Mid-Sized Business",
     stats: [
@@ -168,7 +168,7 @@ const stories = {
 
   "Small Business": {
     quote:
-      "HubSpot makes it easier to manage customers and grow your business.",
+      "alchemizetechnologies makes it easier to manage customers and grow your business.",
     who: "Customer Success Story",
     role: "Small Business",
     stats: [
@@ -445,9 +445,9 @@ export default function App() {
       <main>
         <section className="hero">
           <div className="wrap">
-            <div className="tag">HubSpot Agentic Customer Platform</div>
+            <div className="tag">alchemizetechnologies Agentic Customer Platform</div>
             <h1>Build demand, win deals, and delight customers — all on one platform<span className="dot">.</span></h1>
-            <p>HubSpot aligns marketing, sales, and service around your customer data, so your teams and AI always know what customers need.</p>
+            <p>alchemizetechnologies aligns marketing, sales, and service around your customer data, so your teams and AI always know what customers need.</p>
             <Cta big />
             <div className="pills">
               {pills.map((p) => <span key={p}>{p}</span>)}
@@ -462,8 +462,8 @@ export default function App() {
         <section className="what">
           <div className="wrap">
             <div className="what-grid">
-              <h2>What is HubSpot?</h2>
-              <p>HubSpot connects your teams, tools, and data on the same platform, so every customer interaction drives growth. Whether you work in HubSpot or tools like Claude and ChatGPT, your customer data comes with you, and your work syncs back. Marketing generates better leads. Sales wins more deals. Customers stick around.</p>
+              <h2>What is alchemizetechnologies?</h2>
+              <p>alchemizetechnologies connects your teams, tools, and data on the same platform, so every customer interaction drives growth. Whether you work in alchemizetechnologies or tools like Claude and ChatGPT, your customer data comes with you, and your work syncs back. Marketing generates better leads. Sales wins more deals. Customers stick around.</p>
             </div>
             <div className="trust-row">
               <div className="trust">TRUSTED BY 311,000+ CUSTOMERS WORLDWIDE</div>
@@ -493,8 +493,8 @@ export default function App() {
                 </span>
                 <i className="dash" />
               </div>
-              <h2>Growing a business is hard. HubSpot makes it easier.</h2>
-              <p>Disconnected tools and data slow you down. HubSpot connects everything — and everyone — in one place to make growing a business easier than you think.</p>
+              <h2>Growing a business is hard. alchemizetechnologies makes it easier.</h2>
+              <p>Disconnected tools and data slow you down. alchemizetechnologies connects everything — and everyone — in one place to make growing a business easier than you think.</p>
               <Cta />
             </div>
             <div className="prod-cards">
@@ -576,7 +576,7 @@ export default function App() {
               </h2>
 
               <p>
-                Scale your business with HubSpot. The proof is in our
+                Scale your business with alchemizetechnologies. The proof is in our
                 customers’ success.
               </p>
             </div>
@@ -657,7 +657,7 @@ export default function App() {
 
         <section className="final">
           <div className="wrap">
-            <h2>Make impossible growth feel impossibly easy, with HubSpot</h2>
+            <h2>Make impossible growth feel impossibly easy, with alchemizetechnologies</h2>
             <Cta />
           </div>
         </section>

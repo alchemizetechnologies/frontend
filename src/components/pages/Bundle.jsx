@@ -63,7 +63,7 @@ const addOns = [
   {
     name: "Conversational Context Limit Increase",
     price: 4170,
-    description: "Analyze 5,000 more conversational records (e.g., call transcripts, chats, emails) per month in HubSpot. Purchase multiple limit increase packs for more volume.",
+    description: "Analyze 5,000 more conversational records (e.g., call transcripts, chats, emails) per month in alchemizetechnologies. Purchase multiple limit increase packs for more volume.",
   },
   {
     name: "AEO Answers Limit Increase",
@@ -73,7 +73,7 @@ const addOns = [
   {
     name: "API Limit Increase",
     price: 41700,
-    description: "Increase your included API call volume for your integrations between your HubSpot account and other services. Each capacity pack will add an additional 1,000,000 calls per day on top of the API calls included in your base subscription tier. Additionally, your rate limit will increase to 250 requests per 10-second.",
+    description: "Increase your included API call volume for your integrations between your alchemizetechnologies account and other services. Each capacity pack will add an additional 1,000,000 calls per day on top of the API calls included in your base subscription tier. Additionally, your rate limit will increase to 250 requests per 10-second.",
   },
 ];
 
@@ -201,7 +201,7 @@ export default function Bundle() {
             <a href="#">Customer Platform</a>
             <a href="#">Free Tools</a>
             <a className="active" href="#bundle-title">Create a Bundle</a>
-            <a href="#">HubSpot for Marketers</a>
+            <a href="#">alchemizetechnologies for Marketers</a>
           </section>
           <section>
             <h3>Products</h3>
@@ -285,7 +285,7 @@ export default function Bundle() {
 
               <section className="bundle-credits">
                 <div>
-                  <h3>HubSpot Credits <span title="Credits are used by eligible HubSpot features">ⓘ</span></h3>
+                  <h3>alchemizetechnologies Credits <span title="Credits are used by eligible alchemizetechnologies features">ⓘ</span></h3>
                   <strong>Included</strong>
                   <p>{500 + extraCreditPacks * 1000} credits/mo</p>
                   <small>Fuel features that do work for you. Add additional credits to scale your impact.</small>

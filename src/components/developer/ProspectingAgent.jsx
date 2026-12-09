@@ -36,7 +36,7 @@ export default function ProspectingAgent() {
       setError(
         searchError instanceof Error
           ? searchError.message
-          : "Could not search HubSpot. Try again.",
+          : "Could not search alchemizetechnologies. Try again.",
       );
     } finally {
       setLoading(false);
@@ -49,11 +49,11 @@ export default function ProspectingAgent() {
         <header className="pa-workspace-header">
           <span className="pa-workspace-kicker">SALES / PROSPECTING</span>
           <h1>Prospecting Agent</h1>
-          <p>Find real contacts associated with a company in your HubSpot CRM.</p>
+          <p>Find real contacts associated with a company in your alchemizetechnologies CRM.</p>
         </header>
 
         <section className="pa-search-card" aria-labelledby="pa-search-title">
-          <h2 id="pa-search-title">Search HubSpot for prospects</h2>
+          <h2 id="pa-search-title">Search alchemizetechnologies for prospects</h2>
           <p>Enter a company website or domain to find its associated contacts.</p>
           <form className="pa-search-form" onSubmit={findProspects}>
             <label className="pa-search-field">
@@ -74,7 +74,7 @@ export default function ProspectingAgent() {
             </button>
           </form>
           <p className="pa-search-note">
-            Results come directly from your connected HubSpot company and contact records.
+            Results come directly from your connected alchemizetechnologies company and contact records.
           </p>
         </section>
 
@@ -82,7 +82,7 @@ export default function ProspectingAgent() {
 
         {loading && (
           <p className="pa-search-status" role="status" aria-live="polite">
-            Searching HubSpot...
+            Searching alchemizetechnologies...
           </p>
         )}
 
@@ -91,13 +91,13 @@ export default function ProspectingAgent() {
             {!searchResult.company ? (
               <div className="pa-empty-state">
                 <h2>No matching company found</h2>
-                <p>HubSpot has no company record for {searchResult.domain}.</p>
+                <p>alchemizetechnologies has no company record for {searchResult.domain}.</p>
               </div>
             ) : (
               <>
                 <header className="pa-results-header">
                   <div>
-                    <span className="pa-results-kicker">HUBSPOT COMPANY</span>
+                    <span className="pa-results-kicker">alchemizetechnologies COMPANY</span>
                     <h2>{searchResult.company.name}</h2>
                     <p>{searchResult.company.domain}</p>
                   </div>
@@ -109,7 +109,7 @@ export default function ProspectingAgent() {
                 {searchResult.prospects.length === 0 ? (
                   <div className="pa-empty-state">
                     <h3>No associated contacts found</h3>
-                    <p>This company record has no contacts in HubSpot.</p>
+                    <p>This company record has no contacts in alchemizetechnologies.</p>
                   </div>
                 ) : (
                   <div className="pa-prospect-list">

@@ -58,8 +58,8 @@ const groups = [
       ["AI Segment Suggestions (Beta)", "", y],
       [
         "Live chat",
-        "Includes HubSpot branding",
-        "Remove HubSpot branding"
+        "Includes alchemizetechnologies branding",
+        "Remove alchemizetechnologies branding"
       ],
       [
         "Conversational bots",
@@ -96,8 +96,8 @@ const groups = [
     [
       [
         "Email marketing",
-        "2,000 email sends per calendar month, with HubSpot branding",
-        "10x marketing contact tier email send limit per calendar month\nRemove HubSpot branding\nAdditional features"
+        "2,000 email sends per calendar month, with alchemizetechnologies branding",
+        "10x marketing contact tier email send limit per calendar month\nRemove alchemizetechnologies branding\nAdditional features"
       ],
       [
         "Email automation",
@@ -126,7 +126,7 @@ const groups = [
       [
         "Cookie Management Tools",
         "Create up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button.",
-        "Create up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove HubSpot branding."
+        "Create up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove alchemizetechnologies branding."
       ],
       [
         "Reporting dashboard",
@@ -153,7 +153,7 @@ const groups = [
         "",
         "5,000 campaigns per account"
       ],
-      ["HubSpot Work (Beta)", "", "Full automation"],
+      ["alchemizetechnologies Work (Beta)", "", "Full automation"],
       ["Video creation & editing", "", y],
       [
         "Omni-channel marketing automation",
@@ -169,17 +169,17 @@ const features = [
   [
     "Understand how to optimize your content in one convenient location",
 
-    "With limited time to learn the ins-and-outs of website best practices, it can be difficult to understand where to focus your efforts to have the biggest impact on content performance.\n\nThat’s where HubSpot’s recommendation tools come in. You’ll get actionable recommendations on how to optimize your website’s speed, mobile performance, on-page SEO, accessibility, and more."
+    "With limited time to learn the ins-and-outs of website best practices, it can be difficult to understand where to focus your efforts to have the biggest impact on content performance.\n\nThat’s where alchemizetechnologies’s recommendation tools come in. You’ll get actionable recommendations on how to optimize your website’s speed, mobile performance, on-page SEO, accessibility, and more."
   ],
   [
     "Plan your content strategy and build search authority",
 
-    "Today, search engines reward websites whose content is organized by topics. HubSpot’s content strategy tool makes it easy to discover and rank for the topics that matter to you and your customers.\n\nYou’ll get topic suggestions based on relevance, competition, and popularity, as well as access to monthly search data so you can estimate how ranking for specific topics will translate to organic traffic gains. Then, use HubSpot’s integrated content tools to create clusters of web pages and blog content around each of your core topics.\n\nEasily designate canonical URLs to focus your search authority on your most influential pages, track all your important topics in one dashboard, and watch your traffic increase over time as you build search authority."
+    "Today, search engines reward websites whose content is organized by topics. alchemizetechnologies’s content strategy tool makes it easy to discover and rank for the topics that matter to you and your customers.\n\nYou’ll get topic suggestions based on relevance, competition, and popularity, as well as access to monthly search data so you can estimate how ranking for specific topics will translate to organic traffic gains. Then, use alchemizetechnologies’s integrated content tools to create clusters of web pages and blog content around each of your core topics.\n\nEasily designate canonical URLs to focus your search authority on your most influential pages, track all your important topics in one dashboard, and watch your traffic increase over time as you build search authority."
   ],
   [
     "Report on your performance and rank in search",
 
-    "Get detailed reports from HubSpot’s SEO tools, ranging from what terms and topics people are searching for, to where your content ranks for any given query.\n\nGet data straight from Google that can be used to inform your SEO strategy when you integrate Google Search Console with HubSpot. Metrics like total impressions, average position, and clickthrough rate will tell you exactly where your content stands in Google’s search results so you can lean into what’s working, and take steps to improve what isn’t."
+    "Get detailed reports from alchemizetechnologies’s SEO tools, ranging from what terms and topics people are searching for, to where your content ranks for any given query.\n\nGet data straight from Google that can be used to inform your SEO strategy when you integrate Google Search Console with alchemizetechnologies. Metrics like total impressions, average position, and clickthrough rate will tell you exactly where your content stands in Google’s search results so you can lean into what’s working, and take steps to improve what isn’t."
   ]
 ];
 
@@ -356,7 +356,7 @@ export default function SEO() {
       {/* Introduction */}
 
       <h2 className="seo-intro">
-        HubSpot’s SEO tools are integrated with all our
+        alchemizetechnologies’s SEO tools are integrated with all our
         content tools, so you never miss an optimization
         opportunity
       </h2>

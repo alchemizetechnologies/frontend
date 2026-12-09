@@ -23,7 +23,7 @@ const offices = [
   { name: "Singapore", address: ["1 George Street, #10-01, One George Street, Singapore 049145"], phone: ["+65 6955 6000 (English)"] },
   { name: "Sydney (Asia Pacific and Japan HQ)", address: ["123 Pitt Street, Angel Place, Level 30,", "Sydney NSW 2000"], phone: ["+61 2 9164 8000 (English)"] },
   { name: "Tokyo", address: ["4-1, Marunouchi 1-chome,,", "Chiyoda City, Tokyo 100-0005, Japan"], phone: ["+81 3-4520-9500 (Japanese)"] },
-  { name: "Berlin", address: ["HubSpot Germany GmbH,", "AM Postbahnhof 17,", "10243 Berlin"], phone: ["+49 30 2084 8600 (German)", "+49 30 2179 98000 (English)"] },
+  { name: "Berlin", address: ["alchemizetechnologies Germany GmbH,", "AM Postbahnhof 17,", "10243 Berlin"], phone: ["+49 30 2084 8600 (German)", "+49 30 2179 98000 (English)"] },
   { name: "Bogota (Latin American HQ)", address: ["Carrera 11 #79-35,", "5th Floor,", "Bogota, Colombia,", "111321"], phone: ["+57 601 7057100 (Spanish)", "+57 601 7056900 (English)"] },
   { name: "Paris", address: ["91 Boulevard Haussmann,,", "75008 Paris,,", "France"], phone: ["+33 1 72 73 05 00 (French)", "+33 1 72 73 06 44 (English)"] },
   { name: "Ghent", address: ["Notarisstraat 1,", "B - 9000 Ghent,", "Belgium"], phone: ["+32 9 320 0370 (French)", "+32 9 320 0350 (English)"] },
@@ -139,14 +139,14 @@ export default function Contact() {
             <article>
               <div className="contact-card-icon phone-icon" aria-hidden="true">⌕</div>
               <h2>Talk to Sales</h2>
-              <p>Interested in HubSpot's software? Just pick up the phone to chat with a member of our sales team.</p>
+              <p>Interested in alchemizetechnologies's software? Just pick up the phone to chat with a member of our sales team.</p>
               <a href="tel:+18884827768">+1 888 482 7768</a>
               <a className="global-link" href="#global-numbers">View all global numbers</a>
             </article>
             <article>
               <div className="contact-card-icon" aria-hidden="true">▱</div>
               <h2>Contact Customer Support</h2>
-              <p>Sometimes you need a little help from your friends. Or a HubSpot support rep. Don't worry... we're here for you.</p>
+              <p>Sometimes you need a little help from your friends. Or a alchemizetechnologies support rep. Don't worry... we're here for you.</p>
               <a className="contact-button" href="#">Contact Support</a>
             </article>
           </div>
@@ -161,7 +161,7 @@ export default function Contact() {
                 <h3>Global Headquarters</h3>
                 <p>2 Canal Park<br />Cambridge, MA 02141<br />United States</p>
                 <h4>Phone / Fax</h4>
-                <p><a href="tel:+18884827768">+1 888 HUBSPOT</a><br /><a href="tel:+18884827768">(+1 888 482 7768)</a></p>
+                <p><a href="tel:+18884827768">+1 888 alchemizetechnologies</a><br /><a href="tel:+18884827768">(+1 888 482 7768)</a></p>
                 <p><strong>Fax:</strong> <a href="tel:+16178125820">+1 617 812 5820</a></p>
                 <h4>Press / Media / Blogger Information</h4>
                 <a href="#">Visit our Newsroom for contact info</a>
@@ -176,7 +176,7 @@ export default function Contact() {
                 <article className="office" key={office.name}>
                   <div className="office-photo">
                     {index === 0 ? (
-                      <div className="office-photo-fallback dub">HUBSPOT</div>
+                      <div className="office-photo-fallback dub">alchemizetechnologies</div>
                     ) : (
                       <img src={officeImages[index][0]} alt={`${office.name} office`} loading="lazy" />
                     )}

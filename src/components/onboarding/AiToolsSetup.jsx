@@ -16,7 +16,7 @@ const toolCatalog = [
   { id: "gmail", name: "Gmail", mark: "M", tone: "red", description: "Keep team email workflows organized." },
   { id: "outlook", name: "Outlook", mark: "O", tone: "cyan", description: "Coordinate email and team schedules." },
   { id: "linkedin-sales-navigator", name: "LinkedIn Sales Navigator", mark: "in", tone: "navy", description: "Find and organize sales prospects." },
-  { id: "chatgpt-connector", name: "HubSpot connector for ChatGPT", mark: "✦", tone: "green", description: "Use your workspace context in ChatGPT." },
+  { id: "chatgpt-connector", name: "alchemizetechnologies connector for ChatGPT", mark: "✦", tone: "green", description: "Use your workspace context in ChatGPT." },
 ];
 
 const suggestedToolSets = {

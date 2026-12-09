@@ -19,7 +19,7 @@ export default function Payments({onConnectStripe, onCreateStripeAccount, onManu
  const save=(e)=>{e.preventDefault(); if(!form.customer.trim() || !Number.isFinite(Number(form.amount)) || Number(form.amount)<=0)return; setRecords(r=>[...r,{...form,id:Date.now()}]);setModal('');setNotice('Manual payment recorded in this session. No money was transferred.');setForm({customer:'',amount:'',currency:'USD',method:'Bank transfer',reference:''});};
  return <div className="payments-page"><div className="payments-content">
  <div className="payments-brand"><span className="payments-stripe-logo" aria-hidden="true">S</span> Stripe</div>
- <h1>Get paid faster, right inside HubSpot</h1>
+ <h1>Get paid faster, right inside alchemizetechnologies</h1>
  <p className="payments-description">Connect Stripe to collect payments from quotes, contracts, invoices, and payment links — all within Revenue Hub. <button className="payments-link" onClick={()=>open(onLearnMore,'learn')}>Learn more ↗</button></p>
  <button className="payments-primary payments-connect-btn" onClick={()=>open(onConnectStripe,'connect')}>Connect with Stripe</button>
  <div className="payments-links"><p>Don't have a Stripe account? <button className="payments-link" onClick={()=>open(onCreateStripeAccount,'account')}>Create account ↗</button></p><p>Need another way to collect payments? <button className="payments-link" onClick={()=>open(onManualPayment,'manual')}>Create a manual payment.</button></p></div>

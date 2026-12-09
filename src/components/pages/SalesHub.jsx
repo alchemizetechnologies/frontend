@@ -5,7 +5,7 @@ import "./Pricing.css";
 import "./SalesHub.css";
 
 const sidebarSections = [
-  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "HubSpot for Marketers"]],
+  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "alchemizetechnologies for Marketers"]],
   ["Products", ["Smart CRM", "Marketing", "Sales", "Service", "Content", "Data", "Revenue", "Commerce Hub", "Operations Hub", "Breeze", "App Marketplace"]],
 ];
 
@@ -24,7 +24,7 @@ const plans = [
     price: "₹585",
     period: "/mo/seat",
     oldPrice: "₹1,670/mo/seat",
-    credits: "500 HubSpot Credits",
+    credits: "500 alchemizetechnologies Credits",
     includes: "Free tools, plus:",
     features: ["Agent Hub", "Agent Builder", "Prospecting agent", "Notetaker", "Calling", "Task queues", "Intent signals"],
     note: "Discounts available for new customers only.",
@@ -37,7 +37,7 @@ const plans = [
     price: "₹7,497",
     period: "/mo/seat",
     oldPrice: "₹8,330/mo/seat",
-    credits: "3,000 HubSpot Credits",
+    credits: "3,000 alchemizetechnologies Credits",
     includes: "Sales Hub Starter, plus:",
     features: ["Deal Progression (BETA)", "Forecasting", "Deal Plans (BETA)", "Conversation intelligence", "Sequences"],
     note: "Cost shown does not include required one-time Professional Onboarding for ₹125,000.",
@@ -49,7 +49,7 @@ const plans = [
     description: "Our most powerful sales software for advanced control and flexibility.",
     price: "₹12,500",
     period: "/mo/seat",
-    credits: "5,000 HubSpot Credits",
+    credits: "5,000 alchemizetechnologies Credits",
     includes: "Sales Hub Professional, plus:",
     features: ["Deal splits", "Deal journey analytics", "Lead Form Routing", "Pipeline approvals for Deals", "Standard sandbox account"],
     note: "Cost shown does not include required one-time Enterprise Onboarding for ₹292,000.",
@@ -96,8 +96,8 @@ const comparisonSections = [
   {
     title: "Build Pipeline",
     rows: [
-      ["HubSpot mobile app", "check", "check", "check", "check"],
-      ["1-to-1 email", "Includes HubSpot branding.", "Remove HubSpot branding.", "Remove HubSpot branding.", "Remove HubSpot branding."],
+      ["alchemizetechnologies mobile app", "check", "check", "check", "check"],
+      ["1-to-1 email", "Includes alchemizetechnologies branding.", "Remove alchemizetechnologies branding.", "Remove alchemizetechnologies branding.", "Remove alchemizetechnologies branding."],
       ["Canned snippets", "Up to 3 snippets.", "Up to 5,000 snippets.", "Up to 5,000 snippets.", "Up to 5,000 snippets."],
       ["Email templates", "Up to 3 templates.", "Up to 10,000 templates.", "Up to 10,000 templates.", "Up to 10,000 templates."],
       ["1:1 video messaging", "-", "-", "check", "check"],
@@ -107,11 +107,11 @@ const comparisonSections = [
       ["Data Agent", "-", "check", "check", "check"],
       ["Prospecting agent", "-", "check", "check", "check"],
       ["Customer agent", "-", "-", "check", "check"],
-      ["Live chat", "Includes HubSpot branding.", "Remove HubSpot branding.", "Additional features.", "Additional features."],
+      ["Live chat", "Includes alchemizetechnologies branding.", "Remove alchemizetechnologies branding.", "Additional features.", "Additional features."],
       ["Conversational bots", "Limited features.", "Limited features.", "Additional features.", "Additional features."],
-      ["Facebook Messenger integration", "Send and receive messages.", "Remove HubSpot branding.", "Additional features.", "Custom options."],
+      ["Facebook Messenger integration", "Send and receive messages.", "Remove alchemizetechnologies branding.", "Additional features.", "Custom options."],
       ["Calling", "-", "500 minutes per account.", "3,000 minutes per account.", "12,000 minutes per account."],
-      ["HubSpot-provided phone numbers", "-", "1 number.", "Up to 3 numbers.", "Up to 5 numbers."],
+      ["alchemizetechnologies-provided phone numbers", "-", "1 number.", "Up to 3 numbers.", "Up to 5 numbers."],
       ["Call transcription and coaching", "-", "-", "Up to 750 hours per month.", "Up to 1,500 hours per month."],
       ["Coaching playbooks", "-", "-", "check", "check"],
       ["Interactive Voice Response", "-", "-", "check", "check"],
@@ -131,7 +131,7 @@ const comparisonSections = [
       ["Pipeline approvals for Deals", "-", "-", "-", "check"],
       ["Deal splits", "-", "-", "-", "check"],
       ["Deal Plans (BETA)", "-", "-", "check", "check"],
-      ["Meeting scheduling", "1 personal meeting link with HubSpot branding.", "Up to 1,000 personal and team meeting links.", "Up to 1,000 meeting links.", "Up to 1,000 meeting links."],
+      ["Meeting scheduling", "1 personal meeting link with alchemizetechnologies branding.", "Up to 1,000 personal and team meeting links.", "Up to 1,000 meeting links.", "Up to 1,000 meeting links."],
       ["Product library", "Limited features.", "Up to 1,000 products.", "Up to 15,000 products.", "Up to 15,000 products."],
       ["Sales workspace", "-", "Limited features.", "Additional features.", "Additional features."],
       ["Reporting dashboard", "10 dashboards, 50 reports per dashboard.", "30 dashboards, 50 reports per dashboard.", "75 dashboards, 50 reports per dashboard.", "100 dashboards, 50 reports per dashboard."],
@@ -146,7 +146,7 @@ const comparisonSections = [
       ["Conversation intelligence", "-", "-", "Call transcription and analysis.", "Advanced call transcription and analysis."],
       ["Tracked terms", "-", "-", "Up to 5,000 tracked terms.", "Up to 5,000 tracked terms."],
       ["Playbooks", "-", "-", "Up to 5 playbooks.", "Up to 5,000 playbooks."],
-      ["HubSpot Work (BETA)", "-", "Limited automation.", "Full automation.", "Full automation."],
+      ["alchemizetechnologies Work (BETA)", "-", "Limited automation.", "Full automation.", "Full automation."],
       ["Standard sandbox account", "-", "-", "-", "One standard sandbox account."],
     ],
   },
@@ -154,7 +154,7 @@ const comparisonSections = [
 
 const faqs = [
   {
-    question: "What's the difference between Sales Hub and HubSpot Smart CRM?",
+    question: "What's the difference between Sales Hub and alchemizetechnologies Smart CRM?",
     answer: "Sales Hub adds sales-specific tools for prospecting, managing pipelines, and closing deals. Smart CRM focuses on unifying customer data, teams, and connected tools.",
   },
   {
@@ -162,20 +162,20 @@ const faqs = [
     answer: "Free tools include up to two users. Paid Sales Hub plans are priced per seat, so you can add seats to fit your team.",
   },
   {
-    question: "How many HubSpot Credits do I get with my Sales Hub plan?",
-    answer: "Sales Hub Starter includes 500 credits, Professional includes 3,000, and Enterprise includes 5,000 HubSpot Credits.",
+    question: "How many alchemizetechnologies Credits do I get with my Sales Hub plan?",
+    answer: "Sales Hub Starter includes 500 credits, Professional includes 3,000, and Enterprise includes 5,000 alchemizetechnologies Credits.",
   },
   {
     question: "What's the difference between Sales and Service Hub?",
     answer: "Sales Hub helps teams find prospects, manage deals, and grow revenue. Service Hub provides tools for customer support and service teams.",
   },
   {
-    question: "What type of support does HubSpot offer?",
-    answer: "Support options depend on your subscription. Paid plans include access to HubSpot support resources, with additional support options available on higher tiers.",
+    question: "What type of support does alchemizetechnologies offer?",
+    answer: "Support options depend on your subscription. Paid plans include access to alchemizetechnologies support resources, with additional support options available on higher tiers.",
   },
   {
-    question: "Does HubSpot offer discount pricing for startups and nonprofits?",
-    answer: "Eligible startups and nonprofits may qualify for discounted pricing. Contact HubSpot to learn about current eligibility and offers.",
+    question: "Does alchemizetechnologies offer discount pricing for startups and nonprofits?",
+    answer: "Eligible startups and nonprofits may qualify for discounted pricing. Contact alchemizetechnologies to learn about current eligibility and offers.",
   },
 ];
 
@@ -207,7 +207,7 @@ export default function SalesHub() {
               <h3>{section}</h3>
               {links.map((link) => {
                 if (link === "Create a Bundle") return <Link key={link} to="/pricing/bundle">{link}</Link>;
-                if (link === "HubSpot for Marketers") return <Link key={link} to="/pricing/marketing-plus">{link}</Link>;
+                if (link === "alchemizetechnologies for Marketers") return <Link key={link} to="/pricing/marketing-plus">{link}</Link>;
                 if (link === "Smart CRM") return <Link key={link} to="/pricing/smart-crm">{link}</Link>;
                 if (link === "Free Tools" || link === "Customer Platform") return <Link key={link} to="/pricing">{link}</Link>;
                 if (link === "Sales") return <Link className="active" key={link} to="/pricing/sales">{link}</Link>;
@@ -224,10 +224,10 @@ export default function SalesHub() {
         <div className="pricing-main">
           <div className="starter-banner sales-banner">
             <div>
-              <strong>Manage your full revenue journey in one place with HubSpot for Marketers.</strong>
+              <strong>Manage your full revenue journey in one place with alchemizetechnologies for Marketers.</strong>
               <p>Get Marketing Hub Professional or Enterprise with Content Hub Professional or Enterprise, for one powerful price.</p>
             </div>
-            <Link to="/pricing/marketing-plus">Explore HubSpot for Marketers ↗</Link>
+            <Link to="/pricing/marketing-plus">Explore alchemizetechnologies for Marketers ↗</Link>
           </div>
 
           <div className="pricing-heading sales-heading">
@@ -280,9 +280,9 @@ export default function SalesHub() {
 
           <section className="credits-card sales-credits">
             <div className="credits-copy">
-              <h2>HubSpot Credits:</h2>
+              <h2>alchemizetechnologies Credits:</h2>
               <h3>Power features and agents that do work for you</h3>
-              <p>HubSpot has powerful AI agents and features that do work for you. You can take advantage of these features with HubSpot Credits. Buy credits in packs to easily plan your spend or pay-as-you-go for added flexibility.</p>
+              <p>alchemizetechnologies has powerful AI agents and features that do work for you. You can take advantage of these features with alchemizetechnologies Credits. Buy credits in packs to easily plan your spend or pay-as-you-go for added flexibility.</p>
               <svg className="credits-flower" viewBox="0 0 170 190" role="img" aria-label="Illustration of a flower growing from coins">
                 <g fill="none" stroke="#1b4145" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M88 145c-10-42 2-68 5-94M91 115c-24-14-35-9-45-5 12 16 26 21 45 14M94 93c16-16 31-20 45-18-6 17-20 26-44 27" />
@@ -357,8 +357,8 @@ export default function SalesHub() {
           <div className="sales-catalog">Looking for the full list of features? <a href="#">View the Sales Hub product and services catalog ↗</a></div>
           <div className="integration-call pricing-help"><h3>Want to see how Sales Hub works?</h3><Link to="/contact">Talk to our sales team ↗</Link></div>
           <section className="integration-banner">
-            <div><h2>Connect Sales Hub to the tools your team already uses.</h2><p>Explore hundreds of integrations in the HubSpot App Marketplace.</p><Link to="/contact">Browse integrations ↗</Link></div>
-            <div className="integration-art" aria-hidden="true"><span className="integration-logo slack">✣</span><span className="integration-logo zapier">zapier</span><span className="integration-logo mailchimp">mailchimp</span><span className="integration-logo ads">Google Ads</span><span className="integration-logo shopify">S</span><span className="integration-logo gmail">M</span><span className="integration-logo hubspot">✥</span></div>
+            <div><h2>Connect Sales Hub to the tools your team already uses.</h2><p>Explore hundreds of integrations in the alchemizetechnologies App Marketplace.</p><Link to="/contact">Browse integrations ↗</Link></div>
+            <div className="integration-art" aria-hidden="true"><span className="integration-logo slack">✣</span><span className="integration-logo zapier">zapier</span><span className="integration-logo mailchimp">mailchimp</span><span className="integration-logo ads">Google Ads</span><span className="integration-logo shopify">S</span><span className="integration-logo gmail">M</span></div>
           </section>
 
           <section className="faq-section sales-faq">
@@ -374,7 +374,7 @@ export default function SalesHub() {
             ))}
           </section>
           <div className="faq-contact">
-            <h3>Still have questions about how HubSpot's software can help your business?</h3>
+            <h3>Still have questions about how alchemizetechnologies's software can help your business?</h3>
             <a href="tel:+0008000502669"><span aria-hidden="true">☎</span> +0 (008) 000-502669</a>
           </div>
         </div>

@@ -5,7 +5,7 @@ import "./Pricing.css";
 import "./MarketingPlus.css";
 
 const platformLinks = [
-  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "HubSpot for Marketers"]],
+  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "alchemizetechnologies for Marketers"]],
   ["Products", ["Smart CRM", "Marketing", "Sales", "Service", "Content", "Data", "Revenue", "Commerce Hub", "Operations Hub", "Breeze", "App Marketplace"]],
 ];
 
@@ -17,7 +17,7 @@ const plans = [
     oldPrice: "₹83,300/mo",
     seats: "Includes 3 Core Seats",
     extraSeats: "Additional Core Seats start at ₹3,753/mo",
-    credits: "3,000 HubSpot Credits",
+    credits: "3,000 alchemizetechnologies Credits",
     contacts: "2,000 marketing contacts",
     features: [
       "Smart content and reporting",
@@ -38,7 +38,7 @@ const plans = [
     price: "₹317,000",
     seats: "Includes 5 Core Seats",
     extraSeats: "Additional Core Seats start at ₹6,250/mo",
-    credits: "5,000 HubSpot Credits",
+    credits: "5,000 alchemizetechnologies Credits",
     contacts: "10,000 marketing contacts",
     features: [
       "Multi-touch revenue attribution",
@@ -140,12 +140,12 @@ const creditSlides = [
 ];
 
 const faqs = [
-  "What is HubSpot for Marketers?",
-  "What is included in HubSpot for Marketers?",
+  "What is alchemizetechnologies for Marketers?",
+  "What is included in alchemizetechnologies for Marketers?",
   "How do marketing contacts and pricing work?",
   "How many users are included in each plan?",
   "Do I need to buy onboarding?",
-  "What type of support does HubSpot offer?",
+  "What type of support does alchemizetechnologies offer?",
 ];
 
 function Check() {
@@ -181,7 +181,7 @@ export default function MarketingPlus() {
                 if (link === "Create a Bundle") {
                   return <Link key={link} to="/pricing/bundle">{link}</Link>;
                 }
-                if (link === "HubSpot for Marketers") {
+                if (link === "alchemizetechnologies for Marketers") {
                   return <Link className="active" key={link} to="/pricing/marketing-plus">{link}</Link>;
                 }
                 if (link === "Smart CRM") {
@@ -207,7 +207,7 @@ export default function MarketingPlus() {
 
         <div className="pricing-main">
           <div className="pricing-heading marketing-plus-heading">
-            <h1>HubSpot for Marketers</h1>
+            <h1>alchemizetechnologies for Marketers</h1>
             <p>
               A complete solution that unites the power of content marketing with world-class lead generation and marketing automation tools.
               <Link to="/pricing/bundle">Calculate your price</Link>
@@ -257,9 +257,9 @@ export default function MarketingPlus() {
 
           <section className="credits-card">
             <div className="credits-copy">
-              <h2>HubSpot Credits:</h2>
+              <h2>alchemizetechnologies Credits:</h2>
               <h3>Power features and agents that do work for you</h3>
-              <p>HubSpot has powerful AI agents and features that do work for you. You can take advantage of these features with HubSpot Credits. Buy credits in packs to easily plan your spend or pay-as-you-go for added flexibility.</p>
+              <p>alchemizetechnologies has powerful AI agents and features that do work for you. You can take advantage of these features with alchemizetechnologies Credits. Buy credits in packs to easily plan your spend or pay-as-you-go for added flexibility.</p>
               <svg className="credits-flower" viewBox="0 0 170 190" role="img" aria-label="Illustration of a flower growing from coins">
                 <g fill="none" stroke="#1b4145" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M88 145c-10-42 2-68 5-94M91 115c-24-14-35-9-45-5 12 16 26 21 45 14M94 93c16-16 31-20 45-18-6 17-20 26-44 27" />
@@ -373,7 +373,7 @@ export default function MarketingPlus() {
               <span className="integration-logo ads">Google Ads</span>
               <span className="integration-logo shopify">S</span>
               <span className="integration-logo gmail">M</span>
-              <span className="integration-logo hubspot">✣</span>
+              
               <span className="integration-logo salesforce">cloud</span>
             </div>
           </section>
@@ -385,11 +385,11 @@ export default function MarketingPlus() {
                 <button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>
                   <span>{openFaq === index ? "⌄" : "›"}</span>{faq}
                 </button>
-                {openFaq === index && <p>{faq.replace("?", "")} is available with the selected HubSpot for Marketers plan. Contact sales for exact limits and onboarding details.</p>}
+                {openFaq === index && <p>{faq.replace("?", "")} is available with the selected alchemizetechnologies for Marketers plan. Contact sales for exact limits and onboarding details.</p>}
               </div>
             ))}
             <div className="faq-contact">
-              <h3>Still have questions about how HubSpot's software can<br className="faq-contact-break" /> help your business?</h3>
+              <h3>Still have questions about how alchemizetechnologies's software can<br className="faq-contact-break" /> help your business?</h3>
               <a href="tel:+1008000503669">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" /></svg>
                 +0 (008) 000-503669

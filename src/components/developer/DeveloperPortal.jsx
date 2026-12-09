@@ -415,7 +415,7 @@ const PAGES = {
     "intro": "MCP provides a common interface between an AI host and servers that expose tools, resources or prompts. An independent CRM can use an MCP server as a controlled gateway to its own APIs."
   },
   "tooling-cli": {
-    "title": "HubSpot CLI",
+    "title": "alchemizetechnologies CLI",
     "summary": "Learn command-line workflows for local development, builds and deployments.",
     "group": "Tooling",
     "sections": [
@@ -449,7 +449,7 @@ const PAGES = {
     ],
     "code": "node --version\nnpm --version\nnpm ci\nnpm run dev\nnpm run build\nnpm run preview",
     "task": "Run a local production build and inspect the generated dist directory.",
-    "intro": "A command-line interface makes repetitive project tasks reproducible. This independent guide uses standard npm commands for your React project rather than requiring a HubSpot account."
+    "intro": "A command-line interface makes repetitive project tasks reproducible. This independent guide uses standard npm commands for your React project rather than requiring a alchemizetechnologies account."
   },
   "tooling-test": {
     "title": "Configurable Test Accounts",
@@ -973,11 +973,11 @@ const PAGES = {
         [
           [
             "text",
-            "Before getting started, install the latest version of the HubSpot CLI. In a terminal window, run the following command:"
+            "Before getting started, install the latest version of the alchemizetechnologies CLI. In a terminal window, run the following command:"
           ],
           [
             "code",
-            "npm install -g @hubspot/cli"
+            "npm install -g @alchemizetechnologies/cli"
           ],
           [
             "warning",
@@ -985,7 +985,7 @@ const PAGES = {
           ],
           [
             "text",
-            "Authenticate your HubSpot account and follow the prompts to generate a Personal Access Key. Select a default account if desired. You can change it using hs account use."
+            "Authenticate your alchemizetechnologies account and follow the prompts to generate a Personal Access Key. Select a default account if desired. You can change it using hs account use."
           ],
           [
             "code",
@@ -1014,7 +1014,7 @@ const PAGES = {
           ],
           [
             "text",
-            "Give your project a name. Set your project’s local directory (by default this will be your current working directory). Upload your project to HubSpot to initialize the first build and deploy."
+            "Give your project a name. Set your project’s local directory (by default this will be your current working directory). Upload your project to alchemizetechnologies to initialize the first build and deploy."
           ],
           [
             "code",
@@ -1052,7 +1052,7 @@ const PAGES = {
           ],
           [
             "warning",
-            "As of Chrome version 142, the reference guide describes a local network access permission prompt for app.hubspot.com. Only grant access to a trusted development session."
+            "As of Chrome version 142, the reference guide describes a local network access permission prompt for app.alchemizetechnologies.com. Only grant access to a trusted development session."
           ],
           [
             "text",
@@ -1076,7 +1076,7 @@ const PAGES = {
           ],
           [
             "code",
-            "import { EmptyState, Text, hubspot } from '@hubspot/ui-extensions';\n\nhubspot.extend<'crm.record.tab'>(() => (\n  <EmptyState title=\"Updated!\" layout=\"horizontal\" flush={true} imageName=\"building\">\n    <Text>Explore app card customization.</Text>\n  </EmptyState>\n));"
+            "import { EmptyState, Text, alchemizetechnologies } from '@alchemizetechnologies/ui-extensions';\n\nalchemizetechnologies.extend<'crm.record.tab'>(() => (\n  <EmptyState title=\"Updated!\" layout=\"horizontal\" flush={true} imageName=\"building\">\n    <Text>Explore app card customization.</Text>\n  </EmptyState>\n));"
           ]
         ]
       ],
@@ -1085,7 +1085,7 @@ const PAGES = {
         [
           [
             "text",
-            "Explore App configuration, Manage apps in HubSpot, Create app cards, Fetching data for UI extensions and UI extension components."
+            "Explore App configuration, Manage apps in alchemizetechnologies, Create app cards, Fetching data for UI extensions and UI extension components."
           ]
         ]
       ]
@@ -1101,11 +1101,11 @@ const PAGES = {
         [
           [
             "text",
-            "Install the HubSpot CLI and authenticate with your account using hs account auth. The reference screenshot specifies CLI v7.6.0. You may also create a configurable test account for isolated testing."
+            "Install the alchemizetechnologies CLI and authenticate with your account using hs account auth. The reference screenshot specifies CLI v7.6.0. You may also create a configurable test account for isolated testing."
           ],
           [
             "code",
-            "npm install -g @hubspot/cli@latest\nhs account auth"
+            "npm install -g @alchemizetechnologies/cli@latest\nhs account auth"
           ]
         ]
       ],
@@ -1130,7 +1130,7 @@ const PAGES = {
           ],
           [
             "bullet",
-            "[—distribution]: select whether you plan to distribute your app on the HubSpot Marketplace or if want to restrict installation to specific HubSpot accounts."
+            "[—distribution]: select whether you plan to distribute your app on the alchemizetechnologies Marketplace or if want to restrict installation to specific alchemizetechnologies accounts."
           ],
           [
             "bullet",
@@ -1162,7 +1162,7 @@ const PAGES = {
           ],
           [
             "text",
-            "After selecting your app features, the HubSpot CLI will create a top-level project directory, as well as subdirectories for the app features you chose."
+            "After selecting your app features, the alchemizetechnologies CLI will create a top-level project directory, as well as subdirectories for the app features you chose."
           ],
           [
             "text",
@@ -1225,7 +1225,7 @@ const PAGES = {
         [
           [
             "text",
-            "If you plan on distributing your app to multiple accounts (either with a specific set of allowlisted accounts or via the HubSpot app marketplace), you’ll need to set up OAuth for your app by following the steps below. Otherwise, you can skip this step and proceed to upload your project."
+            "If you plan on distributing your app to multiple accounts (either with a specific set of allowlisted accounts or via the alchemizetechnologies app marketplace), you’ll need to set up OAuth for your app by following the steps below. Otherwise, you can skip this step and proceed to upload your project."
           ],
           [
             "bullet",
@@ -1250,7 +1250,7 @@ const PAGES = {
         [
           [
             "text",
-            "After you’ve updated your app and feature schemas, run the hs project upload CLI command to upload your project to your HubSpot account and automatically trigger a new build."
+            "After you’ve updated your app and feature schemas, run the hs project upload CLI command to upload your project to your alchemizetechnologies account and automatically trigger a new build."
           ],
           [
             "text",
@@ -1263,11 +1263,11 @@ const PAGES = {
         [
           [
             "text",
-            "If you configured the authentication type to use oauth, you’ll need to set up your backend OAuth server to use your app’s client ID and secret, which you can find in HubSpot:"
+            "If you configured the authentication type to use oauth, you’ll need to set up your backend OAuth server to use your app’s client ID and secret, which you can find in alchemizetechnologies:"
           ],
           [
             "bullet",
-            "In the terminal, run hs project open from within your local project directory to open the project details page in HubSpot."
+            "In the terminal, run hs project open from within your local project directory to open the project details page in alchemizetechnologies."
           ],
           [
             "bullet",
@@ -1300,7 +1300,7 @@ const PAGES = {
         [
           [
             "text",
-            "If you’re still planning on testing your app out before getting it ready for a production setting, it’s recommended you start by installing it in a developer test account. Otherwise, users with the required user permissions can install the app directly in their standard HubSpot account."
+            "If you’re still planning on testing your app out before getting it ready for a production setting, it’s recommended you start by installing it in a developer test account. Otherwise, users with the required user permissions can install the app directly in their standard alchemizetechnologies account."
           ]
         ]
       ],
@@ -1309,7 +1309,7 @@ const PAGES = {
         [
           [
             "text",
-            "If you don’t already have a test account, you can create one in HubSpot:"
+            "If you don’t already have a test account, you can create one in alchemizetechnologies:"
           ],
           [
             "bullet",
@@ -1346,7 +1346,7 @@ const PAGES = {
           ],
           [
             "bullet",
-            "In your HubSpot account, navigate to Development."
+            "In your alchemizetechnologies account, navigate to Development."
           ],
           [
             "bullet",
@@ -1358,7 +1358,7 @@ const PAGES = {
           ],
           [
             "preview",
-            "Screenshot showing where to initiate installation for a standard HubSpot account"
+            "Screenshot showing where to initiate installation for a standard alchemizetechnologies account"
           ],
           [
             "text",

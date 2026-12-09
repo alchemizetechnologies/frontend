@@ -5,7 +5,7 @@ import "./Pricing.css";
 import "./SmartCrm.css";
 
 const sidebarSections = [
-  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "HubSpot for Marketers"]],
+  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "alchemizetechnologies for Marketers"]],
   ["Products", ["Smart CRM", "Marketing", "Sales", "Service", "Content", "Data", "Revenue", "Commerce Hub", "Operations Hub", "Breeze", "App Marketplace"]],
 ];
 
@@ -15,7 +15,7 @@ const plans = [
     description: "Comprehensive customer relationship management tools for centralized data and process management",
     price: "₹3,753",
     oldPrice: "₹4,170/mo/seat",
-    credits: "3,000 HubSpot Credits",
+    credits: "3,000 alchemizetechnologies Credits",
     includes: "Starter CRM features, plus:",
     features: [
       "Agent Hub",
@@ -31,7 +31,7 @@ const plans = [
     name: "Enterprise",
     description: "Our most powerful customer relationship management tools for advanced customization and flexibility",
     price: "₹6,250",
-    credits: "5,000 HubSpot Credits",
+    credits: "5,000 alchemizetechnologies Credits",
     includes: "Smart CRM Professional, plus:",
     features: [
       "Custom objects",
@@ -70,7 +70,7 @@ const comparisonSections = [
     title: "Unify Teams",
     rows: [
       ["Breeze Assistant", "check", "check"],
-      ["HubSpot Work (Beta)", "Full automation", "Full automation"],
+      ["alchemizetechnologies Work (Beta)", "Full automation", "Full automation"],
       ["Work Agents", "Full automation", "Full automation"],
       ["Customer agent", "check", "check"],
       ["Prospecting agent", "check", "check"],
@@ -96,9 +96,9 @@ const comparisonSections = [
 const faqs = [
   "What is Smart CRM?",
   "How is AI used in Smart CRM?",
-  "How does Smart CRM work with other HubSpot Hubs?",
-  "How many HubSpot Credits do I get with my Smart CRM plan?",
-  "What type of support does HubSpot offer for Smart CRM?",
+  "How does Smart CRM work with other alchemizetechnologies Hubs?",
+  "How many alchemizetechnologies Credits do I get with my Smart CRM plan?",
+  "What type of support does alchemizetechnologies offer for Smart CRM?",
 ];
 
 function Check() {
@@ -129,7 +129,7 @@ export default function SmartCrm() {
                 if (link === "Create a Bundle") {
                   return <Link key={link} to="/pricing/bundle">{link}</Link>;
                 }
-                if (link === "HubSpot for Marketers") {
+                if (link === "alchemizetechnologies for Marketers") {
                   return <Link key={link} to="/pricing/marketing-plus">{link}</Link>;
                 }
                 if (link === "Smart CRM") {
@@ -254,7 +254,7 @@ export default function SmartCrm() {
               <span className="integration-logo ads">Google Ads</span>
               <span className="integration-logo shopify">S</span>
               <span className="integration-logo gmail">M</span>
-              <span className="integration-logo hubspot">✣</span>
+              
               <span className="integration-logo salesforce">cloud</span>
             </div>
           </section>
@@ -270,7 +270,7 @@ export default function SmartCrm() {
               </div>
             ))}
             <div className="faq-contact">
-              <h3>Still have questions about how HubSpot's software can<br className="faq-contact-break" /> help your business?</h3>
+              <h3>Still have questions about how alchemizetechnologies's software can<br className="faq-contact-break" /> help your business?</h3>
               <a href="tel:+1008000503669">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" /></svg>
                 +0 (008) 000-503669

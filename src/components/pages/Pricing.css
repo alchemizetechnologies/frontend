@@ -1102,13 +1102,6 @@
   transform: rotate(-12deg);
 }
 
-.integration-logo.hubspot {
-  top: 110px;
-  right: 3%;
-  color: #ff5a1f;
-  font-size: 66px;
-}
-
 .integration-logo.salesforce {
   top: -25px;
   left: 64%;

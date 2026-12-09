@@ -3,13 +3,13 @@ import Navbar from "../shared/Navbar";
 import "./SitePage.css";
 
 const pathTitle = {
-  "/pricing": "HubSpot Pricing",
+  "/pricing": "alchemizetechnologies Pricing",
   "/customers": "Customer Stories",
-  "/partners": "HubSpot Partner Directory",
-  "/careers": "Careers at HubSpot",
+  "/partners": "alchemizetechnologies Partner Directory",
+  "/careers": "Careers at alchemizetechnologies",
   "/customer-support": "Customer Support",
-  "/hubspot-academy": "HubSpot Academy",
-  "/community": "HubSpot Community",
+  "/alchemizetechnologies-academy": "alchemizetechnologies Academy",
+  "/community": "alchemizetechnologies Community",
   "/knowledge-base": "Knowledge Base",
   "/developer-documentation": "Developer Documentation",
   "/partner-directory": "Partner Directory",
@@ -48,7 +48,7 @@ export default function SitePage() {
       <main className="site-page">
         <section className={isPricing ? "site-hero pricing-hero" : "site-hero"}>
           <div className="site-wrap">
-            <span className="site-eyebrow">{isPricing ? "Simple, transparent pricing" : "HubSpot Platform"}</span>
+            <span className="site-eyebrow">{isPricing ? "Simple, transparent pricing" : "alchemizetechnologies Platform"}</span>
             <h1>{title}</h1>
             <p>
               {isPricing
@@ -64,7 +64,7 @@ export default function SitePage() {
 
         <section className="site-content">
           <div className="site-wrap">
-            {isPricing && <h2>Choose the right HubSpot plan</h2>}
+            {isPricing && <h2>Choose the right alchemizetechnologies plan</h2>}
             <div className={isPricing ? "site-grid pricing-grid" : "site-grid"}>
               {cards.map(([name, price, description, extra]) => (
                 <article className="site-card" key={name}>

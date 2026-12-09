@@ -5,7 +5,7 @@ import "./Pricing.css";
 import "./ServiceHub.css";
 
 const sidebarSections = [
-  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "HubSpot for Marketers"]],
+  ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "alchemizetechnologies for Marketers"]],
   ["Products", ["Smart CRM", "Marketing", "Sales", "Service", "Content", "Data", "Revenue", "Commerce Hub", "Operations Hub", "Breeze", "App Marketplace"]],
 ];
 
@@ -25,8 +25,8 @@ const plans = [
     price: "₹585",
     period: "/mo/seat",
     oldPrice: "₹1,670/mo/seat",
-    credits: "500 HubSpot Credits",
-    includes: "Free tools with increased limits, plus remove HubSpot branding from:",
+    credits: "500 alchemizetechnologies Credits",
+    includes: "Free tools with increased limits, plus remove alchemizetechnologies branding from:",
     features: ["Live chat", "Agent Hub", "Agent Builder", "Ticketing", "Calling", "Meeting scheduling"],
     note: "Discounts available for new customers only.",
     billingToggle: true,
@@ -38,7 +38,7 @@ const plans = [
     price: "₹7,497",
     period: "/mo/seat",
     oldPrice: "₹8,330/mo/seat",
-    credits: "3,000 HubSpot Credits",
+    credits: "3,000 alchemizetechnologies Credits",
     includes: "Service Hub Starter, plus:",
     features: ["Customer agent", "Help Desk Workspace", "Customer success workspace", "Knowledge base", "Customer portal", "Customer feedback surveys"],
     onboarding: "Cost shown does not include the required, one-time Professional Onboarding for a fee of ₹125,000.",
@@ -50,7 +50,7 @@ const plans = [
     description: "Our most powerful help desk and customer success software with advanced routing and enterprise-grade controls",
     price: "₹12,500",
     period: "/mo/seat",
-    credits: "5,000 HubSpot Credits",
+    credits: "5,000 alchemizetechnologies Credits",
     includes: "Service Hub Professional, plus:",
     features: ["Conditional SLAs", "Customer journey analytics", "Skill-based Routing", "Capacity Limits", "Standard sandbox account"],
     onboarding: "Cost shown does not include the required, one-time Enterprise Onboarding for a fee of ₹292,000.",
@@ -97,14 +97,14 @@ const comparisonSections = [
   {
     title: "Scale Support",
     rows: [
-      ["Live chat", "Includes HubSpot branding.", "Remove HubSpot branding.", "Remove HubSpot branding.", "Remove HubSpot branding."],
+      ["Live chat", "Includes alchemizetechnologies branding.", "Remove alchemizetechnologies branding.", "Remove alchemizetechnologies branding.", "Remove alchemizetechnologies branding."],
       ["Conversational bots", "Limited features.", "Limited features.", "Additional features.", "Additional features."],
-      ["Facebook Messenger integration", "Send and receive simple messages and quick replies.", "Remove HubSpot branding.", "Includes advanced Messenger bot branching and advanced reporting.", "Use code snippets for custom Messenger bot actions."],
+      ["Facebook Messenger integration", "Send and receive simple messages and quick replies.", "Remove alchemizetechnologies branding.", "Includes advanced Messenger bot branching and advanced reporting.", "Use code snippets for custom Messenger bot actions."],
       ["Capacity Limits", "-", "-", "check", "Up to 99 active chats."],
       ["Logged-in visitor identification", "-", "-", "check", "check"],
       ["Ticketing", "check", "check", "check", "check"],
       ["Calling", "-", "500 minutes.", "3,000 minutes.", "12,000 minutes."],
-      ["HubSpot-provided phone numbers", "-", "1 phone number. Not supported in all countries.", "Up to 3 phone numbers. Not supported in all countries.", "Up to 5 phone numbers. Not supported in all countries."],
+      ["alchemizetechnologies-provided phone numbers", "-", "1 phone number. Not supported in all countries.", "Up to 3 phone numbers. Not supported in all countries.", "Up to 5 phone numbers. Not supported in all countries."],
       ["Call transcription and coaching", "-", "-", "750 hours of transcription per account per month.", "1,500 hours of transcription per account per month."],
       ["Interactive Voice Response", "-", "-", "check", "check"],
       ["Agent Hub", "-", "check", "check", "check"],
@@ -137,18 +137,18 @@ const comparisonSections = [
   {
     title: "Drive Retention",
     rows: [
-      ["1-to-1 email", "Includes HubSpot branding.", "HubSpot branding removed.", "HubSpot branding removed.", "HubSpot branding removed."],
+      ["1-to-1 email", "Includes alchemizetechnologies branding.", "alchemizetechnologies branding removed.", "alchemizetechnologies branding removed.", "alchemizetechnologies branding removed."],
       ["Canned snippets", "Up to 3 snippets.", "Up to 5,000 snippets.", "Up to 5,000 snippets.", "Up to 5,000 snippets."],
       ["Email templates", "Up to 3 email templates per account.", "Up to 10,000 email templates per account.", "Up to 10,000 email templates per account.", "Up to 10,000 email templates per account."],
       ["1:1 video messaging", "-", "-", "check", "check"],
-      ["Meeting scheduling", "Maximum of 1 personal meeting link. Includes HubSpot branding.", "1,000 personal and team meeting links. Remove HubSpot branding.", "1,000 personal and team meeting links. Remove HubSpot branding.", "1,000 personal and team meeting links. Remove HubSpot branding."],
+      ["Meeting scheduling", "Maximum of 1 personal meeting link. Includes alchemizetechnologies branding.", "1,000 personal and team meeting links. Remove alchemizetechnologies branding.", "1,000 personal and team meeting links. Remove alchemizetechnologies branding.", "1,000 personal and team meeting links. Remove alchemizetechnologies branding."],
       ["Notetaker", "-", "check", "check", "check"],
       ["Customer success workspace", "-", "-", "check", "check"],
       ["Health Scores", "-", "-", "50 scores.", "50 scores."],
       ["Handoff briefing", "-", "-", "check", "check"],
-      ["HubSpot Work (Beta)", "-", "Limited automation.", "Full automation.", "Full automation."],
+      ["alchemizetechnologies Work (Beta)", "-", "Limited automation.", "Full automation.", "Full automation."],
       ["Customer feedback surveys", "-", "-", "50 NPS surveys, 50 CES surveys, and 100 CSAT surveys.", "50 NPS surveys, 50 CES surveys, and 100 CSAT surveys."],
-      ["Feedback Topics", "-", "-", "This feature does not use HubSpot Credits at this time.", "This feature does not use HubSpot Credits at this time."],
+      ["Feedback Topics", "-", "-", "This feature does not use alchemizetechnologies Credits at this time.", "This feature does not use alchemizetechnologies Credits at this time."],
       ["Post-chat feedback", "-", "-", "check", "check"],
       ["Custom surveys", "-", "-", "100 custom surveys with unlimited questions and multiple question types. Share survey links by email.", "100 custom surveys with unlimited questions and multiple question types. Share survey links by email."],
       ["Goals", "-", "-", "Template goals.", "Template and custom goals."],
@@ -166,10 +166,10 @@ const comparisonSections = [
 const faqs = [
   "What is Service Hub?",
   "How many users do I get with my Service Hub plan?",
-  "How many HubSpot Credits do I get with my Service Hub plan?",
+  "How many alchemizetechnologies Credits do I get with my Service Hub plan?",
   "What's the difference between Sales and Service Hub?",
-  "What type of support does HubSpot offer?",
-  "Does HubSpot offer discount pricing for startups and nonprofits?",
+  "What type of support does alchemizetechnologies offer?",
+  "Does alchemizetechnologies offer discount pricing for startups and nonprofits?",
 ];
 
 function Check() {
@@ -200,7 +200,7 @@ export default function ServiceHub() {
               <h3>{section}</h3>
               {links.map((link) => {
                 if (link === "Create a Bundle") return <Link key={link} to="/pricing/bundle">{link}</Link>;
-                if (link === "HubSpot for Marketers") return <Link key={link} to="/pricing/marketing-plus">{link}</Link>;
+                if (link === "alchemizetechnologies for Marketers") return <Link key={link} to="/pricing/marketing-plus">{link}</Link>;
                 if (link === "Smart CRM") return <Link key={link} to="/pricing/smart-crm">{link}</Link>;
                 if (link === "Sales") return <Link key={link} to="/pricing/sales">{link}</Link>;
                 if (link === "Free Tools" || link === "Customer Platform") return <Link key={link} to="/pricing">{link}</Link>;
@@ -278,9 +278,9 @@ export default function ServiceHub() {
 
           <section className="credits-card service-credits">
             <div className="credits-copy">
-              <h2>HubSpot Credits:</h2>
+              <h2>alchemizetechnologies Credits:</h2>
               <h3>Power features and agents that do work for you</h3>
-              <p>HubSpot has powerful AI agents and features that do work for you. You can take advantage of these features with HubSpot Credits. Buy credits in packs to easily plan your spend or pay-as-you-go for added flexibility.</p>
+              <p>alchemizetechnologies has powerful AI agents and features that do work for you. You can take advantage of these features with alchemizetechnologies Credits. Buy credits in packs to easily plan your spend or pay-as-you-go for added flexibility.</p>
               <svg className="credits-flower" viewBox="0 0 170 190" role="img" aria-label="Illustration of a flower growing from coins">
                 <g fill="none" stroke="#1b4145" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M88 145c-10-42 2-68 5-94M91 115c-24-14-35-9-45-5 12 16 26 21 45 14M94 93c16-16 31-20 45-18-6 17-20 26-44 27" />
@@ -360,8 +360,8 @@ export default function ServiceHub() {
             <a href="tel:+0008000503669"><span aria-hidden="true">☎</span> +0 (008) 000-503669</a>
           </div>
           <section className="integration-banner">
-            <div><h2>Connect Service Hub to the tools your team already uses.</h2><p>Explore hundreds of integrations in the HubSpot App Marketplace.</p><Link to="/contact">Browse integrations ↗</Link></div>
-            <div className="integration-art" aria-hidden="true"><span className="integration-logo slack">✣</span><span className="integration-logo zapier">zapier</span><span className="integration-logo mailchimp">mailchimp</span><span className="integration-logo ads">Google Ads</span><span className="integration-logo shopify">S</span><span className="integration-logo gmail">M</span><span className="integration-logo hubspot">✥</span></div>
+            <div><h2>Connect Service Hub to the tools your team already uses.</h2><p>Explore hundreds of integrations in the alchemizetechnologies App Marketplace.</p><Link to="/contact">Browse integrations ↗</Link></div>
+            <div className="integration-art" aria-hidden="true"><span className="integration-logo slack">✣</span><span className="integration-logo zapier">zapier</span><span className="integration-logo mailchimp">mailchimp</span><span className="integration-logo ads">Google Ads</span><span className="integration-logo shopify">S</span><span className="integration-logo gmail">M</span></div>
           </section>
           <section className="faq-section service-faq">
             <h2>Frequently asked questions</h2>
@@ -376,7 +376,7 @@ export default function ServiceHub() {
             ))}
           </section>
           <div className="faq-contact">
-            <h3>Still have questions about how HubSpot's software can help your business?</h3>
+            <h3>Still have questions about how alchemizetechnologies's software can help your business?</h3>
             <a href="tel:+0008000503669"><span aria-hidden="true">☎</span> +0 (008) 000-503669</a>
           </div>
         </div>

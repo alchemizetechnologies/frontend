@@ -19,7 +19,7 @@ function readSelectedToolNames() {
     outlook: "Outlook",
     wordpress: "WordPress",
     "linkedin-sales-navigator": "LinkedIn Sales Navigator",
-    "chatgpt-connector": "HubSpot connector for ChatGPT",
+    "chatgpt-connector": "alchemizetechnologies connector for ChatGPT",
   };
 
   try {
