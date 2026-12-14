@@ -68,6 +68,10 @@ export default function DeveloperDocsHome({
     setModal("");
     setQuery("");
     setAnswer("");
+    if (target === "CMS") {
+      window.location.assign("/developer/cms-docs");
+      return;
+    }
     if (target === "Developer Changelog" && onChangelog) return onChangelog();
     if (target === "Platform Overview" && onBack) return onBack();
     if (target === "Log In" && onLogin) return onLogin();
@@ -139,7 +143,7 @@ export default function DeveloperDocsHome({
   );
 
   if (page === "Get Started") {
-    return <GetStarted initialPage="Introduction" onBack={() => setPage("Home")} onNavigate={onNavigate} />;
+    return <GetStarted initialPage="Introduction" onBack={() => setPage("Home")} onNavigate={(target) => go(target)} />;
   }
 
   if (page === "Apps") {

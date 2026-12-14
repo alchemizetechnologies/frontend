@@ -39,6 +39,19 @@ import Companies from "./components/crm/companies";
 
 // Developer Portal
 import DeveloperPortal from "./components/developer/DeveloperPortal";
+import CMSDocs from "./components/developer/CMSDocsData.jsx";
+
+const developerRoutes = {
+  Home: "/developer?page=docs",
+  Apps: "/developer?page=create-app",
+  "Get Started": "/developer?page=quickstart",
+  APIs: "/developer?page=api",
+  "Developer Tooling": "/developer?page=tooling-cli",
+  "Build with AI": "/developer?page=tooling-agents",
+  Changelog: "/developer?page=changelog",
+  "Log In": "/login",
+  "Sign up": "/signup",
+};
 
 function App() {
   return (
@@ -203,6 +216,17 @@ function App() {
         <Route
           path="/developer"
           element={<DeveloperPortal initialPage="changelog" />}
+        />
+
+        <Route
+          path="/developer/cms-docs"
+          element={
+            <CMSDocs
+              onNavigate={(target) => {
+                window.location.assign(developerRoutes[target] || "/developer");
+              }}
+            />
+          }
         />
 
         <Route

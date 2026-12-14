@@ -1,0 +1,54 @@
+.cmsdoc-layout {
+  grid-template-columns: 264px minmax(0, 764px) minmax(235px, 1fr);
+  gap: 0;
+}
+
+.cmsdoc-sidebar {
+  padding-left: 40px;
+}
+
+.cmsdoc-main {
+  padding: 44px 48px 65px;
+}
+
+.cmsdoc-toc {
+  padding-left: 0;
+}
+
+.cmsdoc-toc b {
+  margin-left: 35px;
+}
+
+.cmsdoc-toc button {
+  padding-left: 15px;
+}
+
+@media (max-width: 1100px) {
+  .cmsdoc-layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 28px;
+    padding-right: 24px;
+  }
+
+  .cmsdoc-toc {
+    display: none;
+  }
+
+  .cmsdoc-sidebar {
+    padding-left: 15px;
+  }
+
+  .cmsdoc-main {
+    padding: 44px 0 65px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cmsdoc-sidebar {
+    padding-left: 12px;
+  }
+
+  .cmsdoc-main {
+    padding: 24px 0 65px;
+  }
+}
