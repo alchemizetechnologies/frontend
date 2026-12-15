@@ -40,6 +40,7 @@ import Companies from "./components/crm/companies";
 // Developer Portal
 import DeveloperPortal from "./components/developer/DeveloperPortal";
 import CMSDocs from "./components/developer/CMSDocsData.jsx";
+import APIReference from "./components/developer/APIReference.jsx";
 
 const developerRoutes = {
   Home: "/developer?page=docs",
@@ -227,6 +228,16 @@ function App() {
               }}
             />
           }
+        />
+
+        <Route
+          path="/developer/api-reference"
+          element={<DeveloperPortal initialPage="api" />}
+        />
+
+        <Route
+          path="/api-reference"
+          element={<DeveloperPortal initialPage="api" />}
         />
 
         <Route
