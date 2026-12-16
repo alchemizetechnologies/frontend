@@ -1,9 +1,4 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Dashboard from "./components/pages/dashboard";
 import About from "./components/pages/About";
@@ -22,9 +17,7 @@ import RequireAuth from "./components/auth/RequireAuth";
 import OnboardingRole from "./components/onboarding/OnboardingRole";
 import CompanyWebsite from "./components/onboarding/CompanyWebsite";
 import AccountReview from "./components/account/AccountReview";
-import AccountWelcome, {
-  OnboardingLoading,
-} from "./components/account/AccountWelcome";
+import AccountWelcome, { OnboardingLoading } from "./components/account/AccountWelcome";
 import EmailSync from "./components/onboarding/EmailSync";
 import AiAssistSetup from "./components/onboarding/AiAssistSetup";
 import AiToolsSetup from "./components/onboarding/AiToolsSetup";
@@ -33,22 +26,21 @@ import AccountSelection from "./components/account/AccountSelection";
 import AccountWorkspace from "./components/account/AccountWorkspace";
 import AccountsDashboard from "./components/account/AccountsDashboard";
 import AccountContact from "./components/account/AccountContact";
-
-// Companies Page
 import Companies from "./components/crm/companies";
 
 // Developer Portal
 import DeveloperPortal from "./components/developer/DeveloperPortal";
 import CMSDocs from "./components/developer/CMSDocsData.jsx";
-import APIReference from "./components/developer/APIReference.jsx";
+import BuildWithAI from "./components/developer/BuildWithAI.jsx";
 
 const developerRoutes = {
   Home: "/developer?page=docs",
   Apps: "/developer?page=create-app",
   "Get Started": "/developer?page=quickstart",
-  APIs: "/developer?page=api",
+  CMS: "/developer/cms-docs",
+  APIs: "/developer/api-reference",
   "Developer Tooling": "/developer?page=tooling-cli",
-  "Build with AI": "/developer?page=tooling-agents",
+  "Build with AI": "/developer/build-with-ai?doc=introduction",
   Changelog: "/developer?page=changelog",
   "Log In": "/login",
   "Sign up": "/signup",
@@ -58,246 +50,63 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={<Navigate to="/dashboard" replace />}
-        />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-        <Route
-          path="/dashboard"
-          element={
-            <>
-              <Dashboard />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/about"
-          element={
-            <>
-              <About />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/contact"
-          element={
-            <>
-              <Contact />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing"
-          element={
-            <>
-              <Pricing />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing/marketing-plus"
-          element={
-            <>
-              <MarketingPlus />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing/smart-crm"
-          element={
-            <>
-              <SmartCrm />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing/sales"
-          element={
-            <>
-              <SalesHub />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing/service"
-          element={
-            <>
-              <ServiceHub />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing/content"
-          element={
-            <>
-              <ContentHub />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/pricing/bundle"
-          element={
-            <>
-              <Bundle />
-              <Footer />
-            </>
-          }
-        />
+        {/* Public pages */}
+        <Route path="/dashboard" element={<><Dashboard /><Footer /></>} />
+        <Route path="/about" element={<><About /><Footer /></>} />
+        <Route path="/contact" element={<><Contact /><Footer /></>} />
+        <Route path="/pricing" element={<><Pricing /><Footer /></>} />
+        <Route path="/pricing/marketing-plus" element={<><MarketingPlus /><Footer /></>} />
+        <Route path="/pricing/smart-crm" element={<><SmartCrm /><Footer /></>} />
+        <Route path="/pricing/sales" element={<><SalesHub /><Footer /></>} />
+        <Route path="/pricing/service" element={<><ServiceHub /><Footer /></>} />
+        <Route path="/pricing/content" element={<><ContentHub /><Footer /></>} />
+        <Route path="/pricing/bundle" element={<><Bundle /><Footer /></>} />
 
         {/* Authentication */}
-
-        <Route
-          path="/signup"
-          element={<AuthPage mode="signup" />}
-        />
-
-        <Route
-          path="/login"
-          element={<AuthPage mode="login" />}
-        />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
 
         {/* Account Dashboard */}
+        <Route path="/account" element={<RequireAuth><AccountSelection /></RequireAuth>} />
+        <Route path="/account/:accountId" element={<RequireAuth><AccountDetails /></RequireAuth>} />
+        <Route path="/workspace/:accountNumber/dashboard" element={<RequireAuth><AccountsDashboard /></RequireAuth>} />
+        <Route path="/workspace/:accountNumber" element={<RequireAuth><AccountWorkspace /></RequireAuth>} />
+        <Route path="/workspace/:accountNumber/contacts" element={<RequireAuth><AccountContact /></RequireAuth>} />
+        <Route path="/contacts" element={<RequireAuth><AccountContact /></RequireAuth>} />
+        <Route path="/companies" element={<RequireAuth><Companies /></RequireAuth>} />
 
-        <Route
-          path="/account"
-          element={<RequireAuth><AccountSelection /></RequireAuth>}
-        />
-
-        <Route
-          path="/account/:accountId"
-          element={<RequireAuth><AccountDetails /></RequireAuth>}
-        />
-
-        <Route
-          path="/workspace/:accountNumber/dashboard"
-          element={<RequireAuth><AccountsDashboard /></RequireAuth>}
-        />
-
-        <Route
-          path="/workspace/:accountNumber"
-          element={<RequireAuth><AccountWorkspace /></RequireAuth>}
-        />
-
-        <Route
-          path="/workspace/:accountNumber/contacts"
-          element={<RequireAuth><AccountContact /></RequireAuth>}
-        />
-
-        <Route
-          path="/contacts"
-          element={<RequireAuth><AccountContact /></RequireAuth>}
-        />
-
-        <Route
-          path="/companies"
-          element={<RequireAuth><Companies /></RequireAuth>}
-        />
-
-        {/* Developer Portal Routes */}
-
-        <Route
-          path="/developer"
-          element={<DeveloperPortal initialPage="changelog" />}
-        />
-
+        {/* Developer Portal */}
+        <Route path="/developer" element={<DeveloperPortal initialPage="changelog" />} />
         <Route
           path="/developer/cms-docs"
           element={
-            <CMSDocs
-              onNavigate={(target) => {
-                window.location.assign(developerRoutes[target] || "/developer");
-              }}
-            />
+            <CMSDocs onNavigate={(target) => {
+              window.location.assign(developerRoutes[target] || "/developer");
+            }} />
           }
         />
+        <Route path="/developer/api-reference" element={<DeveloperPortal initialPage="api" />} />
+        <Route path="/api-reference" element={<DeveloperPortal initialPage="api" />} />
 
-        <Route
-          path="/developer/api-reference"
-          element={<DeveloperPortal initialPage="api" />}
-        />
+        {/* Build with AI */}
+        <Route path="/developer/build-with-ai" element={<BuildWithAI />} />
+        <Route path="/build-with-ai" element={<Navigate to="/developer/build-with-ai?doc=introduction" replace />} />
+        <Route path="/developer/*" element={<DeveloperPortal />} />
 
-        <Route
-          path="/api-reference"
-          element={<DeveloperPortal initialPage="api" />}
-        />
+        {/* Onboarding */}
+        <Route path="/onboarding/role" element={<OnboardingRole />} />
+        <Route path="/onboarding/company-website" element={<CompanyWebsite />} />
+        <Route path="/onboarding/review" element={<AccountReview />} />
+        <Route path="/onboarding/welcome" element={<AccountWelcome />} />
+        <Route path="/onboarding/email-sync" element={<EmailSync />} />
+        <Route path="/onboarding/ai-loading" element={<OnboardingLoading />} />
+        <Route path="/onboarding/ai-assist" element={<AiAssistSetup />} />
+        <Route path="/onboarding/ai-tools" element={<AiToolsSetup />} />
 
-        <Route
-          path="/developer/*"
-          element={<DeveloperPortal />}
-        />
-
-        {/* Onboarding Routes */}
-
-        <Route
-          path="/onboarding/role"
-          element={<OnboardingRole />}
-        />
-
-        <Route
-          path="/onboarding/company-website"
-          element={<CompanyWebsite />}
-        />
-
-        <Route
-          path="/onboarding/review"
-          element={<AccountReview />}
-        />
-
-        <Route
-          path="/onboarding/welcome"
-          element={<AccountWelcome />}
-        />
-
-        <Route
-          path="/onboarding/email-sync"
-          element={<EmailSync />}
-        />
-
-        <Route
-          path="/onboarding/ai-loading"
-          element={<OnboardingLoading />}
-        />
-
-        <Route
-          path="/onboarding/ai-assist"
-          element={<AiAssistSetup />}
-        />
-
-        <Route
-          path="/onboarding/ai-tools"
-          element={<AiToolsSetup />}
-        />
-
-        {/* Fallback Route */}
-
-        <Route
-          path="*"
-          element={
-            <>
-              <SitePage />
-              <Footer />
-            </>
-          }
-        />
+        {/* Fallback */}
+        <Route path="*" element={<><SitePage /><Footer /></>} />
       </Routes>
     </BrowserRouter>
   );

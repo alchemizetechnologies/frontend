@@ -178,7 +178,7 @@ export default function DeveloperDocsHome({
             <button
               key={tab}
               className={page === tab ? "selected" : ""}
-              onClick={() => tab === "Build with AI" ? setModal("Ask Assistant") : go(tab)}
+              onClick={() => go(tab)}
             >
               {tab}
             </button>
