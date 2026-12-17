@@ -1,0 +1,164 @@
+/* Shared reading styles for API, CLI and AI documentation. */
+.dp-root .ar-root,
+.dp-root .dp-tooling-guide,
+.bai .bai-layout {
+  --doc-title: #142d43;
+  --doc-body: #344c60;
+  --doc-muted: #50677b;
+  --doc-line: #dce5ed;
+  --doc-panel: #f5f8fb;
+  --doc-accent: #b4390d;
+  --doc-highlight: #ffede3;
+  --doc-shadow: 0 4px 14px #152f4810;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: var(--doc-body);
+}
+
+.bai.bai-dark .bai-layout {
+  --doc-title: #f3f7fc;
+  --doc-body: #d5dfe9;
+  --doc-muted: #b6c5d2;
+  --doc-line: #394551;
+  --doc-panel: #202731;
+  --doc-accent: #ffab82;
+  --doc-highlight: #3b2a22;
+}
+
+.ar-root .ar-sidebar,
+.dp-root .dp-tooling-guide .dp-sidebar,
+.bai .bai-sidebar {
+  background: var(--doc-panel);
+  border-color: var(--doc-line);
+  scrollbar-width: thin;
+}
+
+.ar-root .ar-sidebar .ar-item.ar-selected,
+.dp-root .dp-tooling-guide .dp-sidebar .dp-active,
+.bai .bai-nav .bai-selected {
+  border-left: 0;
+  border-radius: 8px;
+  box-shadow: inset 3px 0 #ed6026;
+  background: var(--doc-highlight);
+  color: var(--doc-accent);
+  font-weight: 650;
+}
+
+.ar-root .ar-content article > h1,
+.dp-root .dp-tooling-guide .dp-guide-heading h1,
+.bai .bai-article > h1 {
+  margin: 12px 0 16px;
+  color: var(--doc-title);
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ar-root .ar-content article > p:first-of-type,
+.dp-root .dp-tooling-guide .dp-guide-heading .dp-lead,
+.bai .bai-article .bai-lead {
+  color: var(--doc-muted);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+.ar-root .ar-content article h2,
+.dp-root .dp-tooling-guide .dp-section-title-row h2,
+.bai .bai-article section h2 {
+  color: var(--doc-title);
+  font-size: clamp(21px, 1.8vw, 26px);
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.ar-root .ar-code,
+.dp-root .dp-tooling-guide .dp-code.dp-terminal,
+.bai .bai-article .bai-code {
+  border-radius: 12px;
+  box-shadow: var(--doc-shadow);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ar-root .ar-toolbar {
+  border-bottom: 1px solid var(--doc-line);
+  box-shadow: 0 3px 10px #152f4808;
+}
+
+.ar-root .ar-shell.ar-shell-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ar-root .ar-endpoint {
+  background: var(--doc-panel);
+  border: 1px solid var(--doc-line);
+  border-radius: 10px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dp-root .dp-tooling-guide .dp-guide-heading {
+  padding: clamp(18px, 2vw, 30px);
+  border: 1px solid var(--doc-line);
+  border-radius: 16px;
+  background: linear-gradient(115deg, #f3f8fd, #fff 68%, #fff3eb);
+}
+
+.dp-root .dp-tooling-guide .dp-guide-heading h1 {
+  margin-top: 0;
+}
+
+.dp-root .dp-tooling-guide .dp-guide-section {
+  padding-block: 22px;
+  border-color: var(--doc-line);
+}
+
+.dp-root .dp-tooling-guide .dp-section-number,
+.bai .bai-article .bai-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 32px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--doc-highlight);
+  color: var(--doc-accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.bai .bai-article .bai-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+
+.bai .bai-cards button {
+  padding: 20px;
+  border: 1px solid var(--doc-line);
+  border-radius: 12px;
+  box-shadow: var(--doc-shadow);
+  color: var(--doc-title);
+}
+
+.bai .bai-cards button:is(:hover, :focus-visible) {
+  border-color: var(--doc-accent);
+  background: var(--doc-panel);
+}
+
+@media (max-width: 700px) {
+  .bai .bai-nav { padding: 12px 16px; }
+  .bai .bai-article,
+  .dp-root .dp-tooling-guide .dp-article,
+  .ar-root .ar-main {
+    padding-inline: 16px;
+    overflow-wrap: anywhere;
+  }
+  .dp-root .dp-tooling-guide .dp-guide-meta { flex-wrap: wrap; }
+  .dp-root .dp-tooling-guide .dp-guide-section { padding-block: 16px; }
+}

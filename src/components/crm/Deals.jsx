@@ -3,9 +3,9 @@ import './Deals.css';
 const stages=['Appointment Scheduled','Qualified To Buy','Presentation Scheduled','Decision Maker Bought-In','Contract Sent','Closed Won','Closed Lost'];
 const colors=['#0078d4','#bd3900','#d00083','#8052e8','#087e86','#16834b','#ab3045'];
 const blank={name:'',owner:'Me',amount:'',stage:stages[0],close:'',company:'',contact:'',activity:''};
-export default function Deals(){
+export default function Deals({initialCreate = false}){
  const [deals,setDeals]=useState(()=>{try{return JSON.parse(localStorage.getItem('workspace-deals')||'[]')}catch{return []}});
- const [tab,setTab]=useState('all'),[query,setQuery]=useState(''),[view,setView]=useState('board'),[filter,setFilter]=useState(''),[sort,setSort]=useState('recent'),[modal,setModal]=useState(false),[form,setForm]=useState(blank),[menu,setMenu]=useState(''),[expanded,setExpanded]=useState(true),[custom,setCustom]=useState([]),[owner,setOwner]=useState(''),[close,setClose]=useState('');
+ const [tab,setTab]=useState('all'),[query,setQuery]=useState(''),[view,setView]=useState('board'),[filter,setFilter]=useState(''),[sort,setSort]=useState('recent'),[modal,setModal] = useState(initialCreate),[form,setForm]=useState(blank),[menu,setMenu]=useState(''),[expanded,setExpanded]=useState(true),[custom,setCustom]=useState([]),[owner,setOwner]=useState(''),[close,setClose]=useState('');
  const [filtersOpen,setFiltersOpen]=useState(false),[rules,setRules]=useState([]);
  const properties={name:'Deal name',owner:'Deal owner',stage:'Deal stage',amount:'Amount',close:'Close date',created:'Create date',activity:'Last activity date',company:'Associated company',contact:'Associated contact'};
  const addRule=group=>setRules(prev=>[...prev,{id:crypto.randomUUID(),group,field:group==='association'?'company':'stage',op:'equals',value:''}]);

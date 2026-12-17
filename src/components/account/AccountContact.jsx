@@ -30,7 +30,7 @@ const INITIAL_CONTACTS = [
   },
 ];
 
-export default function AccountContact() {
+export default function AccountContact({initialCreate = false}) {
   const [activeTab, setActiveTab] = useState("all"); // all | mine | unassigned
   const [contacts, setContacts] = useState(() => {
     try { const saved = JSON.parse(localStorage.getItem("workspace.contacts.v1")); return Array.isArray(saved) ? saved : INITIAL_CONTACTS; }
@@ -40,7 +40,7 @@ export default function AccountContact() {
   const [tableSearch, setTableSearch] = useState("");
   const [emailBannerDismissed, setEmailBannerDismissed] = useState(false);
   const [gmailConnected, setGmailConnected] = useState(false);
-  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [addModalOpen, setAddModalOpen] = useState(initialCreate);
   const [newName, setNewName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [newCompany, setNewCompany] = useState("alchemizetechnologies");

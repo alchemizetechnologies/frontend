@@ -1,3 +1,7 @@
+import QuickCreate from "./QuickCreate";
+import Tasks from "../crm/Tasks";
+import CallingPanel from "./CallingPanel";
+import AgentHub from "../developer/AgentHub";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { authRequest } from "../auth/authApi";
@@ -72,6 +76,7 @@ import ServiceReports from "../developer/ServiceReports";
 import Tickets from "../crm/Tickets";
 import Products from "../crm/Products";
 import Orders from "../crm/Orders";
+import MarketplaceHome from "./MarketplaceHome";
 import "./AccountsDashboard.css";
 import "./MoreMenu.css";
 
@@ -170,6 +175,11 @@ const START_GUIDES = [
       },
     ],
   },
+];
+
+const NOTIFICATION_PREVIEWS = [
+  { id: "deal-mention", label: "View deal", message: <>Alex Smith mentioned you on the deal <strong>“Acme Corp”</strong></>, icon: "@", destination: "deals" },
+  { id: "contact-assigned", label: "View contact", message: <>John Taylor assigned you the contact <strong>“Jessica Lee”</strong></>, icon: "↗", destination: "contacts" },
 ];
 
 const MORE_MENU_CATEGORIES = [
@@ -340,6 +350,78 @@ function MorePin() {
   return <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m9 2 5 5-2 1-2-1-3 3v2l-2-2-3 3 3-3-2-2h2l3-3-1-2Z" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" /></svg>;
 }
 
+function NotificationEmptyState({ title, description }) {
+  return (
+    <div className="hs-notification-empty-state">
+      <svg className="hs-notification-empty-art" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="43" cy="43" r="23" fill="none" stroke="#147f79" strokeWidth="2" />
+        <circle cx="77" cy="43" r="23" fill="none" stroke="#ff7049" strokeWidth="2" />
+        <circle cx="43" cy="77" r="23" fill="none" stroke="#147f79" strokeWidth="2" />
+        <circle cx="77" cy="77" r="23" fill="none" stroke="#ff7049" strokeWidth="2" />
+        <path d="M60 47v26M47 60h26" stroke="#a73587" strokeWidth="2" strokeLinecap="round" />
+        <path d="M38 38v10m-5-5h10M82 38v10m-5-5h10M38 72v10m-5-5h10M82 72v10m-5-5h10" stroke="#dd5b3f" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  );
+}
+
+function HelpCenterPanel({ context, onClose, onChat }) {
+  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const panelRef = useRef(null);
+  const videos = [
+    { id: "profile", title: "Set up your profile preferences", duration: "1 minute", tint: "mint", summary: "Update your profile details, language, and workspace defaults." },
+    { id: "notifications", title: "Manage your notification preferences", duration: "3 minutes", tint: "blue", summary: "Choose which activity notifications you want to see." },
+    { id: "permissions", title: "Understanding workspace permissions", duration: "6 minutes", tint: "lavender", summary: "Learn how roles and access work across your workspace." },
+  ];
+  const filteredVideos = videos.filter((video) => video.title.toLowerCase().includes(query.toLowerCase()));
+  useEffect(() => {
+    const closeOnEscape = (event) => { if (event.key === "Escape") onClose(); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [onClose]);
+  return (
+    <aside ref={panelRef} className={`hs-help-center ${expanded ? "is-expanded" : ""}`} role="dialog" aria-label="Help Center">
+      <header className="hs-help-header">
+        <span className="hs-help-grip" aria-hidden="true">⠿</span>
+        <h2>Help Center</h2>
+        <div>
+          <button type="button" aria-label={expanded ? "Minimize Help Center" : "Expand Help Center"} title={expanded ? "Minimize" : "Expand"} onClick={() => setExpanded((value) => !value)}>{expanded ? "↙" : "⛶"}</button>
+          <button type="button" aria-label="Close Help Center" title="Close" onClick={onClose}>×</button>
+        </div>
+      </header>
+      <div className="hs-help-scroll">
+        <section className="hs-academy-section">
+          <strong className="hs-academy-brand"><span aria-hidden="true">✦</span> Alchemize Academy</strong>
+          <label className="hs-help-search">
+            <span className="hs-sr-only">Search help videos</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="What would you like to learn?" />
+            <span aria-hidden="true">⌕</span>
+          </label>
+          <h3>Videos related to: <b>{context}</b></h3>
+          {filteredVideos.length ? <div className="hs-help-videos">
+            {filteredVideos.map((video) => (
+              <button type="button" className={`hs-help-video ${selectedVideo === video.id ? "is-selected" : ""}`} key={video.id} onClick={() => setSelectedVideo((current) => current === video.id ? null : video.id)}>
+                <span className={`hs-help-thumbnail ${video.tint}`} aria-hidden="true"><span>▶</span></span>
+                <span className="hs-help-video-copy"><strong>{video.title}</strong><span>Video <i /> {video.duration}</span></span>
+              </button>
+            ))}
+          </div> : <p className="hs-help-no-results">No videos match “{query}”. Try another search.</p>}
+          {selectedVideo && <div className="hs-help-video-detail"><strong>{videos.find((video) => video.id === selectedVideo)?.title}</strong><p>{videos.find((video) => video.id === selectedVideo)?.summary}</p><small>Video preview is available in this local demo.</small></div>}
+          <button type="button" className="hs-help-academy-link" onClick={() => setSelectedVideo("profile")}>Go to Alchemize Academy home <span aria-hidden="true">↗</span></button>
+        </section>
+        <section className="hs-help-support">
+          <h3>Support</h3>
+          <button type="button" onClick={onChat}><span className="hs-help-support-icon" aria-hidden="true">✦</span>Start a chat</button>
+        </section>
+      </div>
+    </aside>
+  );
+}
+
 function NavIcon({ type }) {
   switch (type) {
     case "home":
@@ -498,6 +580,14 @@ function NavIcon({ type }) {
           <path d="M10 19a2.2 2.2 0 0 0 4 0" />
         </svg>
       );
+    case "credits":
+      return (
+        <svg viewBox="0 0 24 24" className="hs-ico">
+          <circle cx="8.5" cy="12" r="5.5" />
+          <circle cx="15.5" cy="12" r="5.5" />
+          <path d="M10.5 9.5h3M10.5 14.5h3" />
+        </svg>
+      );
     case "spark":
       return (
         <svg viewBox="0 0 24 24" className="hs-ico">
@@ -554,10 +644,13 @@ function NavIcon({ type }) {
 }
 
 export default function WorkspaceDashboard() {
-  const { accountNumber } = useParams();
+  const { accountNumber, downloadTab } = useParams();
+  const downloadsRoute = downloadTab === "modules" || downloadTab === "themes";
   const navigate = useNavigate();
   const [activeGuideId, setActiveGuideId] = useState("service");
-  const [activeNav, setActiveNav] = useState("home");
+  const [navigation, setActiveNav] = useState(downloadsRoute ? "calendar preferences" : "home");
+  const creating = typeof navigation === "object";
+  const activeNav = creating ? navigation.page : navigation;
   const [moreOpen, setMoreOpen] = useState(false);
   const [activeMoreCat, setActiveMoreCat] = useState("crm");
   const [sidebarCompact, setSidebarCompact] = useState(false);
@@ -567,6 +660,28 @@ export default function WorkspaceDashboard() {
   const [connectedApps, setConnectedApps] = useState({});
   const [breezeOpen, setBreezeOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
+  const [creditsHelpOpen, setCreditsHelpOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [helpCenterOpen, setHelpCenterOpen] = useState(false);
+  const [marketplaceTab, setMarketplaceTab] = useState("Solutions Partners");
+  const openMarketplace = (tab) => {
+    setMarketplaceTab(tab);
+    setMarketplaceMenuOpen(false);
+    setBreezeOpen(false);
+    setActiveNav("marketplace");
+  };
+  const openMarketplaceApps = () => openMarketplace("Apps");
+  const [marketplaceMenuOpen, setMarketplaceMenuOpen] = useState(false);
+  const [preferencesInitialItem, setPreferencesInitialItem] = useState(downloadsRoute ? "Marketplace Downloads" : "General");
+  const viewingDownloads = activeNav === "calendar preferences" && preferencesInitialItem === "Marketplace Downloads";
+  useEffect(() => {
+    if (downloadsRoute && !viewingDownloads) {
+      navigate("/workspace/" + accountNumber + "/dashboard", { replace: true });
+    }
+  }, [downloadsRoute, viewingDownloads, accountNumber, navigate]);
+  const [notificationTab, setNotificationTab] = useState("Unread");
+  const [trashedNotificationIds, setTrashedNotificationIds] = useState([]);
   const [signOutError, setSignOutError] = useState("");
   const [setupPrompt, setSetupPrompt] = useState("");
   const [setupMessages, setSetupMessages] = useState([]);
@@ -581,6 +696,9 @@ export default function WorkspaceDashboard() {
   const flyoutRef = useRef(null);
   const moreItemsRef = useRef(null);
   const accountRef = useRef(null);
+  const creditsRef = useRef(null);
+  const notificationsRef = useRef(null);
+  const marketplaceRef = useRef(null);
   const handleSignOut = async () => {
     setSignOutError("");
     try {
@@ -824,6 +942,51 @@ export default function WorkspaceDashboard() {
   }, [accountOpen]);
 
   useEffect(() => {
+    if (!creditsOpen) return;
+    const closeOutside = (event) => {
+      if (!creditsRef.current?.contains(event.target)) {
+        setCreditsOpen(false);
+        setCreditsHelpOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [creditsOpen]);
+
+  useEffect(() => {
+    if (!notificationsOpen) return;
+    const closeOutside = (event) => {
+      const clickedInsideDrawer = event.target.closest?.(".hs-notifications-panel");
+      if (!notificationsRef.current?.contains(event.target) && !clickedInsideDrawer) {
+        setNotificationsOpen(false);
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setNotificationsOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [notificationsOpen]);
+
+  useEffect(() => {
+    if (!marketplaceMenuOpen) return;
+    const closeOutside = (event) => {
+      if (!marketplaceRef.current?.contains(event.target)) setMarketplaceMenuOpen(false);
+    };
+    const closeOnEscape = (event) => { if (event.key === "Escape") setMarketplaceMenuOpen(false); };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [marketplaceMenuOpen]);
+
+  useEffect(() => {
     if (!moreOpen || !moreItemsRef.current) return;
     const el = moreItemsRef.current;
     el.scrollTop = 0;
@@ -882,7 +1045,7 @@ export default function WorkspaceDashboard() {
   if (activeNav === "developer changelog") return <DeveloperChangelog onBack={() => setActiveNav("design manager")} />;
 
   return (
-    <div className="hs-page">
+    <div className="hs-page" data-marketplace={activeNav === "marketplace" || activeNav === "agent hub" || viewingDownloads || undefined}>
       {/* Top Bar */}
       <header className="hs-topbar">
         <div className="hs-topbar-left">
@@ -951,16 +1114,54 @@ export default function WorkspaceDashboard() {
         </div>
 
         <div className="hs-topbar-right">
-          <button type="button" className="hs-top-icon" title="Create">
+          <QuickCreate onCreate={page => {
+            setBreezeOpen(false);
+            goTo({page, key: crypto.randomUUID()});
+          }}>
             <NavIcon type="plus" />
-          </button>
-          <button type="button" className="hs-top-icon" title="Calls">
-            <NavIcon type="phone" />
-          </button>
-          <button type="button" className="hs-top-icon" title="Marketplace">
-            <NavIcon type="store" />
-          </button>
-          <button type="button" className="hs-top-icon" title="Help">
+          </QuickCreate>
+          <CallingPanel onNavigate={goTo}><NavIcon type="phone" /></CallingPanel>
+          <div className="hs-marketplace-wrap" ref={marketplaceRef}>
+            <button
+              type="button"
+              className={marketplaceMenuOpen ? "hs-top-icon is-open" : "hs-top-icon"}
+              title="Marketplace"
+              aria-label="Marketplace"
+              aria-haspopup="menu"
+              aria-expanded={marketplaceMenuOpen}
+              onClick={() => { setMarketplaceMenuOpen((open) => !open); setHelpCenterOpen(false); }}
+            >
+              <NavIcon type="store" />
+            </button>
+            {marketplaceMenuOpen && (
+              <div className="hs-marketplace-menu" role="menu" aria-label="Marketplace menu">
+                <button
+                  type="button"
+                  className="hs-marketplace-menu-title"
+                  role="menuitem"
+                  onClick={() => openMarketplace("Solutions Partners")}
+                >Alchemize Marketplace</button>
+                <button type="button" role="menuitem" onClick={() => { setMarketplaceMenuOpen(false); setPreferencesInitialItem("Connected Apps"); setActiveNav("calendar preferences"); }}>
+                  Connected Apps
+                </button>
+                <button type="button" role="menuitem" onClick={() => { setMarketplaceMenuOpen(false); setPreferencesInitialItem("Marketplace Downloads"); setActiveNav("calendar preferences"); }}>
+                  Marketplace Downloads
+                </button>
+                <button type="button" role="menuitem" onClick={() => { setMarketplaceMenuOpen(false); setActiveNav("customer agent"); }}>
+                  Added Agents
+                </button>
+              </div>
+            )}
+          </div>
+          <button
+            type="button"
+            className={helpCenterOpen ? "hs-top-icon is-open" : "hs-top-icon"}
+            title="Help Center"
+            aria-label="Help Center"
+            aria-haspopup="dialog"
+            aria-expanded={helpCenterOpen}
+            onClick={() => { setHelpCenterOpen((open) => !open); setNotificationsOpen(false); setCreditsOpen(false); }}
+          >
             <NavIcon type="help" />
           </button>
           <button
@@ -968,14 +1169,81 @@ export default function WorkspaceDashboard() {
             className="hs-top-icon"
             title="Settings"
             aria-label="Settings"
-            onClick={() => setActiveNav("calendar preferences")}
+            onClick={() => { setActiveNav("calendar preferences"); setBreezeOpen(true); }}
           >
             <NavIcon type="settings" />
           </button>
-          <button type="button" className="hs-top-icon hs-has-dot" title="Notifications">
-            <NavIcon type="bell" />
-            <span className="hs-notif-dot" />
-          </button>
+          <div className="hs-notifications-wrap" ref={notificationsRef}>
+            <button
+              type="button"
+              className={notificationsOpen ? "hs-top-icon hs-has-dot is-open" : "hs-top-icon hs-has-dot"}
+              title="Notifications"
+              aria-label="Notifications"
+              aria-haspopup="dialog"
+              aria-expanded={notificationsOpen}
+              onClick={() => setNotificationsOpen((open) => !open)}
+            >
+              <NavIcon type="bell" />
+              <span className="hs-notif-dot" />
+            </button>
+          </div>
+
+          <div className="hs-credits-wrap" ref={creditsRef}>
+            <button
+              type="button"
+              className={creditsOpen ? "hs-top-icon hs-credits-trigger is-open" : "hs-top-icon hs-credits-trigger"}
+              title="AI credits usage"
+              aria-label="AI credits usage"
+              aria-haspopup="dialog"
+              aria-expanded={creditsOpen}
+              onClick={() => {
+                setCreditsOpen((open) => !open);
+                setCreditsHelpOpen(false);
+              }}
+            >
+              <NavIcon type="credits" />
+            </button>
+            {creditsOpen && (
+              <section className="hs-credits-popover" role="dialog" aria-label="AI credits usage">
+                <span className="hs-credits-notch" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="hs-credits-close"
+                  aria-label="Close AI credits information"
+                  onClick={() => { setCreditsOpen(false); setCreditsHelpOpen(false); }}
+                >
+                  ×
+                </button>
+                <div className="hs-credits-heading">
+                  <span className="hs-credits-symbol"><NavIcon type="spark" /></span>
+                  <h2>AI credits usage</h2>
+                </div>
+                <p>AI credits help power assistants and other AI features across your workspace.</p>
+                {creditsHelpOpen && (
+                  <div className="hs-credits-help">
+                    Credits are used when AI features complete eligible tasks. Available usage depends on your workspace plan.
+                  </div>
+                )}
+                <div className="hs-credits-actions">
+                  <button
+                    type="button"
+                    className="hs-credits-upgrade"
+                    onClick={() => { setCreditsOpen(false); setActiveNav("starter"); }}
+                  >
+                    <span aria-hidden="true">↑</span> Explore upgrade
+                  </button>
+                  <button
+                    type="button"
+                    className="hs-credits-learn"
+                    aria-expanded={creditsHelpOpen}
+                    onClick={() => setCreditsHelpOpen((open) => !open)}
+                  >
+                    {creditsHelpOpen ? "Hide details" : "How do credits work?"}
+                  </button>
+                </div>
+              </section>
+            )}
+          </div>
 
           <span className="hs-top-sep" />
 
@@ -1057,6 +1325,111 @@ export default function WorkspaceDashboard() {
           </div>
         </div>
       </header>
+
+      {notificationsOpen && (
+        <aside className="hs-notifications-panel" role="dialog" aria-label="Notifications">
+          <header className="hs-notifications-heading">
+            <h2>Notifications</h2>
+            <button type="button" aria-label="Close notifications" onClick={() => setNotificationsOpen(false)}>×</button>
+          </header>
+          <div className="hs-notifications-tabs" role="tablist" aria-label="Notification categories">
+            {[
+              ["Unread", "Unread (0)"],
+              ["All", "All"],
+              ["Trash", "Trash"],
+            ].map(([tab, label]) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={notificationTab === tab}
+                className={notificationTab === tab ? "is-active" : ""}
+                onClick={() => setNotificationTab(tab)}
+              >
+                {label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="hs-notifications-settings"
+              aria-label="Notification settings"
+              title="Notification settings"
+              onClick={() => { setNotificationsOpen(false); setActiveNav("calendar preferences"); setBreezeOpen(true); }}
+            >
+              <NavIcon type="settings" />
+            </button>
+          </div>
+          <div className="hs-notifications-content">
+            {notificationTab === "Unread" && (
+              <>
+                <div className="hs-notifications-empty">You don’t have any unread notifications</div>
+                <section className="hs-notifications-guide">
+                  <h3>Get notified when a member of your team mentions you</h3>
+                  <div className="hs-notification-previews">
+                    {NOTIFICATION_PREVIEWS.filter((item) => !trashedNotificationIds.includes(item.id)).map((item) => (
+                      <article className="hs-notification-preview" key={item.id}>
+                        <p>{item.message}</p>
+                        <div className="hs-notification-card-actions">
+                          <button type="button" className="hs-notification-view" onClick={() => { setNotificationsOpen(false); setActiveNav(item.destination); }}>{item.label}</button>
+                          <button type="button" aria-label="View all notifications" title="View all notifications" onClick={() => setNotificationTab("All")}>✉</button>
+                          <button type="button" aria-label="Move to trash" title="Move to trash" onClick={() => setTrashedNotificationIds((ids) => [...new Set([...ids, item.id])])}>▤</button>
+                          <button type="button" aria-label="Dismiss example" title="Dismiss example" onClick={() => setTrashedNotificationIds((ids) => [...new Set([...ids, item.id])])}>⊘</button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  <p className="hs-notifications-description">Here, you’ll get real-time notifications whenever someone @mentions you, assigns a contact to you, or there’s a new unassigned email.</p>
+                  <button
+                    type="button"
+                    className="hs-invite-team"
+                    onClick={() => { setNotificationsOpen(false); setBreezeOpen(true); setSetupPrompt("How do I invite a teammate to this workspace?"); }}
+                  >
+                    Invite your team
+                  </button>
+                </section>
+              </>
+            )}
+            {notificationTab === "All" && (
+              <NotificationEmptyState
+                title="You don’t have any notifications"
+                description="But as soon as something happens, you’ll find it right here."
+              />
+            )}
+            {notificationTab === "Trash" && (
+              trashedNotificationIds.length === 0 ? (
+                <NotificationEmptyState
+                  title="You don’t have any deleted notifications"
+                  description="But as soon as you delete a notification, you’ll find it right here."
+                />
+              ) : (
+                <div className="hs-notification-list">
+                  {NOTIFICATION_PREVIEWS.filter((item) => trashedNotificationIds.includes(item.id)).map((item) => (
+                    <article className="hs-notification-preview is-trashed" key={item.id}>
+                      <p>{item.message}</p>
+                      <div className="hs-notification-card-actions">
+                        <span>Moved to trash</span>
+                        <button type="button" onClick={() => setTrashedNotificationIds((ids) => ids.filter((id) => id !== item.id))}>Restore</button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )
+            )}
+          </div>
+        </aside>
+      )}
+
+      {helpCenterOpen && (
+        <HelpCenterPanel
+          context={activeNav === "calendar preferences" ? "User Preferences" : activeNav.charAt(0).toUpperCase() + activeNav.slice(1)}
+          onClose={() => setHelpCenterOpen(false)}
+          onChat={() => {
+            setHelpCenterOpen(false);
+            setBreezeOpen(true);
+            setSetupPrompt("I need help with " + (activeNav === "calendar preferences" ? "my user preferences" : activeNav) + ".");
+          }}
+        />
+      )}
 
       {/* Main Layout */}
       <div className="hs-shell">
@@ -1251,29 +1624,43 @@ export default function WorkspaceDashboard() {
         {/* Main Light Sheet */}
         <main
           className={`hs-sheet ${activeNav === "events" ? "hs-events-sheet" : ""} ${activeNav === "inbox" ? "hs-inbox-sheet" : ""} ${activeNav === "home" ? "hs-start-guide-sheet" : ""} ${
-            ["calendar", "meetings scheduler", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics"].includes(activeNav)
+            ["agent hub", "calendar", "meetings scheduler", "marketplace", "podcasts", "case studies", "embeds", "remix", "videos", "web traffic analytics", "lead scoring", "social", "campaigns", "pages", "landing pages", "blog", "memberships", "developer projects", "design manager", "workflows", "starter", "segments", "message templates", "snippets", "playbooks", "ads", "seo", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics"].includes(activeNav)
               ? "hs-campaign-sheet"
               : ""
           }`}
-          key={activeNav}
+          key={creating ? navigation.key : activeNav}
           ref={activeNav === "home" ? homeSheetRef : undefined}
           onScroll={activeNav === "home" ? updateHomeScrollProgress : undefined}
-          style={(                    ["calendar", "meetings scheduler", "calendar preferences", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
+          style={(                    ["agent hub", "calendar", "meetings scheduler", "calendar preferences", "marketplace", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
         >
-          {activeNav === "contacts" ? (
-            <AccountContact onBack={() => setActiveNav("home")} />
+          {activeNav === "agent hub" ? (
+            <AgentHub onBuyNow={() => goTo("starter")} />
+          ) : activeNav === "marketplace" ? (
+            <MarketplaceHome key={marketplaceTab} initialTab={marketplaceTab}
+              onBreeze={() => setBreezeOpen(true)}
+              onPreferences={(item) => { setPreferencesInitialItem(item); setBreezeOpen(false); setActiveNav("calendar preferences"); }}
+              onNavigate={goTo}
+            />
+          ) : activeNav === "contacts" ? (
+            <AccountContact initialCreate={creating} onBack={() => setActiveNav("home")} />
           ) : activeNav === "calendar preferences" ? (
-            <CalendarPreferences onBack={() => setActiveNav("home")} />
+            <CalendarPreferences onOpenMarketplaceApps={openMarketplaceApps}
+              downloadCategory={downloadTab === "modules" ? "Modules" : "Themes"}
+              onDownloadCategory={name => navigate("/marketplace-settings/" + accountNumber + "/downloads/" + name.toLowerCase(), {replace:true})}
+              onSettingChange={setPreferencesInitialItem}
+              onReports={() => {setPreferencesInitialItem("General"); setActiveNav("dashboards");}} initialItem={preferencesInitialItem} onBack={() => { setPreferencesInitialItem("General"); setActiveNav("home"); }} />
           ) : activeNav === "companies" ? (
-            <Companies />
+            <Companies initialCreate={creating} />
           ) : activeNav === "orders" ? (
             <Orders />
           ) : activeNav === "products" ? (
             <Products onSetupPayments={() => setActiveNav("revenue hub")} />
           ) : activeNav === "tickets" ? (
-            <Tickets onSetupPayments={() => setActiveNav("revenue hub")} />
+            <Tickets initialCreate={creating} onSetupPayments={() => setActiveNav("revenue hub")} />
           ) : activeNav === "deals" ? (
-            <Deals />
+            <Deals initialCreate={creating} />
+          ) : activeNav === "tasks" ? (
+            <Tasks initialCreate={creating} accountNumber={accountNumber} />
           ) : activeNav === "aeo" ? (
             <AEO />
           ) : activeNav === "emails" ? (
@@ -1293,7 +1680,7 @@ export default function WorkspaceDashboard() {
           ) : activeNav === "playbooks" ? (
             <Playbooks />
           ) : activeNav === "meetings scheduler" ? (
-            <MeetingsScheduler />
+            <MeetingsScheduler onOpenMarketplaceApps={openMarketplaceApps} />
           ) : activeNav === "activity feed" ? (
             <ActivityFeed />
           ) : activeNav === "meetings" ? (
@@ -1321,7 +1708,7 @@ export default function WorkspaceDashboard() {
           ) : activeNav === "payment links" ? (
             <PaymentLinks />
           ) : activeNav === "revenue agent" ? (
-            <RevenueAgent />
+            <RevenueAgent onAgentHub={() => goTo("agent hub")} />
           ) : activeNav === "quotes" ? (
             <Quotes />
           ) : activeNav === "billing portal" ? (
@@ -1361,7 +1748,7 @@ export default function WorkspaceDashboard() {
           ) : activeNav === "lead scoring" ? (
             <LeadScoring />
           ) : activeNav === "calendar" ? (
-            <Calendar onNavigate={setActiveNav} />
+            <Calendar onNavigate={setActiveNav} onOpenMarketplaceApps={openMarketplaceApps} />
           ) : activeNav === "podcasts" ? (
             <Podcasts />
           ) : activeNav === "case studies" ? (
@@ -1635,7 +2022,7 @@ export default function WorkspaceDashboard() {
 
         {/* Breeze AI Setup Slide-Over Drawer */}
         {breezeOpen && (
-          <aside className="hs-breeze-drawer" aria-label="Breeze AI Assistant">
+          <aside className={activeNav === "calendar preferences" ? "hs-breeze-drawer is-preferences" : activeNav === "marketplace" ? "hs-breeze-drawer is-marketplace" : "hs-breeze-drawer"} aria-label="Breeze AI Assistant">
             <div className="hs-breeze-head">
               <div>
                 <span className="hs-sparkle">

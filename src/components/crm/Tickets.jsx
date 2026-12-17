@@ -3,9 +3,9 @@ import PaymentNotification from './PaymentNotification';
 import './Tickets.css';
 const stages=['New','Waiting on contact','Waiting on us','Closed'];
 const blank={name:'',owner:'Unassigned',priority:'Medium',stage:'New',description:''};
-export default function Tickets({onSetupPayments}){
+export default function Tickets({initialCreate = false, onSetupPayments}){
  const [tickets,setTickets]=useState(()=>{try{return JSON.parse(localStorage.getItem('alchemize-tickets')||'[]')}catch{return []}});
- const [tab,setTab]=useState('All tickets'),[query,setQuery]=useState(''),[view,setView]=useState('board'),[priority,setPriority]=useState('All priorities'),[owner,setOwner]=useState('All owners'),[sort,setSort]=useState('Newest'),[modal,setModal]=useState(false),[draft,setDraft]=useState(blank),[filters,setFilters]=useState(true);
+ const [tab,setTab]=useState('All tickets'),[query,setQuery]=useState(''),[view,setView]=useState('board'),[priority,setPriority]=useState('All priorities'),[owner,setOwner]=useState('All owners'),[sort,setSort]=useState('Newest'),[modal,setModal] = useState(initialCreate),[draft,setDraft]=useState(blank),[filters,setFilters]=useState(true);
  useEffect(()=>{localStorage.setItem('alchemize-tickets',JSON.stringify(tickets))},[tickets]);
  const rows=tickets.filter(t=>(tab==='All tickets'||(tab==='My open tickets'?t.owner==='Me'&&t.stage!=='Closed':t.owner==='Unassigned'))&&t.name.toLowerCase().includes(query.toLowerCase())&&(priority==='All priorities'||t.priority===priority)&&(owner==='All owners'||t.owner===owner)).sort((a,b)=>sort==='Name'?a.name.localeCompare(b.name):sort==='Oldest'?a.id-b.id:b.id-a.id);
  const add=()=>{setDraft({...blank});setModal(true)};

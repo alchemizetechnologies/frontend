@@ -1,41 +1,180 @@
-import React,{useState,useMemo} from 'react';
+import {useState,useRef} from 'react';
 import './MarketplaceTemplates.css';
-const themes=[
-['Focus','Stuff & Matters, Inc.',4.71,17,42200,'Upgraded version available!|Detailed documentation|Free premium support|Committed to Content Hub standards'],
-['Sprocket Rocket Free','Sprocket Rocket',4.61,77,39600,'Built with proven layouts|Easy to customize|Responsive and fast|Real human support|Helpful documentation'],
-['Thrifty','Juice Tactics - Snacks',4.31,36,30000,'Everything to get business rolling|Complete theme design system|Fully supports drag-and-drop|Optimized for user experience'],
-['Accelerator','Drive Web Studio',4.04,26,24900,'Responsive mobile web design|No-code website development|Page speed optimization'],
-['Atlas Free','kalungi.com',4.69,68,23100,'Built for scale|Drag and drop, modular design|Pro version available|Free theme support'],
-['Interactive','Drive Web Studio',4.5,10,17800,'Responsive mobile web design|No-code website development'],
-['Atomic Lite','GiantFocal',4.24,17,15800,'100% drag-and-drop|Theme settings|Perfect to get started|Fully responsive'],
-['Academia','MakeWebBetter',4.54,39,15500,'Mobile-first approach|Clean, simple & easy to use|Powerful theme with DIY settings|Pagespeed'],
-['Quest','Juice Tactics - Snacks',4.38,13,13300,'Complete theme design system|Full drag & drop experience|Flexible components'],
-['Infinity','MakeWebBetter',4.63,24,12500,'Ready-made & easily customizable templates|Professional homepage designs|One-click reusable sections'],
-['Redwood Apex','Growth Operations Firm',4.85,20,10100,'Full set of theme styling options|High performance & Core Web Vitals|Fully responsive templates|Full featured event listings|Registration / sign up landing page'],
-['StudioCanvas','Web Canopy Studio',4.18,11,9700,'Easy to customize modules|Designed for conversion'],
-['Designly','Drive Web Studio',5,5,8400,'Responsive mobile web design|No-code website development'],
-['Redwood FreeHold','Growth Operations Firm',4.73,11,7800,'Full set of theme styling options|Optimized for high performance|Fully responsive templates & modules|Full featured property listings|Custom agent / team member landing pages'],
-['Studio Launchpad','Web Canopy Studio',3.88,8,6200,'Parallax elements|Powerful modules'],
-['Environmental','MakeWebBetter',4,10,6200,'Theme setting|Pagespeed|Easy to use modules|Mobile first approach'],
-['DARK Free','FastestThemes',4.73,44,6100,'Build the website you want with ease|Flexible & powerful modules|Responsive, fast, Web Vitals compatible|Theme + migration = $999 (pay for theme only)'],
-['GrowFast Free','Lpd Themes',4.76,29,5500,'No coding or design skills required|Flexible & powerful modules|Build the website you want with ease|Theme + migration = $1489 (pay for theme only)|10+ years of CMS theme development experience'],
-['Relxo','MagicalMtas',3.67,6,5000,'Fully responsive|100% drag & drop|Powerful theme settings|Easy-to-read online documentation|CMS requirements fully met'],
-['Outlet','Get Responsive Web',4.33,3,4900,'Retail theme|Modern design|Fully supports drag-and-drop|Flexible components'],
-['Techies','ATBS',null,0,4500,'Light mode/dark mode|Drag and drop header and footer|17+ block layouts|Drag and drop for page|Load more articles button'],
-['Business Consult | Easy & Free DIY','TransFunnel Consulting',3.25,4,4000,'33 ready to use templates|100% responsive|Powerful theme settings|Documentation and verified performance|Pro theme offer: $120'],
-['Hatch Landing','GiantFocal',null,0,3800,'Faster pages = higher conversion rate|Your page, your layouts|Restyle the design|Optimized for Google PageSpeed Insights'],
-['Outlook','Juice Tactics - Snacks',null,0,3700,'Complete theme design system|Full drag & drop experience|Flexible components']];
-const industries=['Arts & entertainment','Customer service','Ecommerce','Event management','Financial services'];
-const collections=[['Best Themes for New Modules','These enhanced themes pair seamlessly with new modules. Unlock more flexibility and custom functionality with themes and modules working together to create a standout website experience.'],['Enhanced Themes for Marketers','Enhanced with more styling options and user-friendly layouts, these themes were recently updated by solutions partners and providers who are experts in web design and development.'],['Free Website Themes','Crafted by theme providers, this collection is custom-built for Content Hub users. Content Hub has tools to help you create and manage your content.']];
-export default function MarketplaceTemplates({query=''}){
-const [view,setView]=useState('Home'),[search,S]=useState(''),[sort,T]=useState('popular'),[size,Z]=useState(24),[page,P]=useState(1),[modal,M]=useState(null),[saved,U]=useState(()=>{try{return JSON.parse(localStorage.getItem('alchemize-themes')||'[]')}catch{return []}});
-const go=(v)=>{setView(v);P(1);S('')};
-const term=(search||query).trim().toLowerCase();const listing=term&&view==='Home'?'Themes':view;
-const results=useMemo(()=>themes.filter(t=>t.join(' ').toLowerCase().includes(term)).sort((a,b)=>sort==='rating'?(b[2]||0)-(a[2]||0):sort==='name'?a[0].localeCompare(b[0]):b[4]-a[4]),[term,sort]);
-const pages=Math.max(1,Math.ceil(results.length/size)),current=Math.min(page,pages),shown=results.slice((current-1)*size,current*size);
-const save=(name)=>{const next=saved.includes(name)?saved.filter(x=>x!==name):[...saved,name];U(next);try{localStorage.setItem('alchemize-themes',JSON.stringify(next))}catch{}};
-const collectionCards=<section className="mt-section"><div className="mt-heading"><div><h2>Browse Theme Collections</h2><p>Curated categories that make it simpler to discover remarkable themes.</p></div><button onClick={()=>M({kind:'collections'})}>View all collections</button></div><div className="mt-grid">{collections.map(c=><button className="mt-collection" key={c[0]} onClick={()=>M({kind:'collection',item:c})}><div className="mt-blank"/><small>Collection</small><h3>{c[0]}</h3><p>{c[1]}</p></button>)}</div></section>;
-return <div className="mt-root"><div className="mt-breadcrumb"><button onClick={()=>go('Home')}>Template Marketplace</button>{listing!=='Home'&&` / ${listing}`}</div><header className="mt-hero"><h1>Alchemize Template Marketplace</h1><p>Find everything your website needs</p><form onSubmit={e=>{e.preventDefault();setView('Themes');P(1)}}><input aria-label="Search templates" placeholder="Search templates" value={search} onChange={e=>{S(e.target.value);P(1)}}/><button type="submit">Search</button></form><nav>{['Themes','Modules'].map(v=><button key={v} className={listing===v?'mt-active':''} onClick={()=>go(v)}>{v}</button>)}</nav></header>
-{listing==='Home'?<><section className="mt-intro"><h2>Powerful designs that bring your vision to life</h2><p>Discover quality layouts packed with built-in features.</p></section><section className="mt-section"><h2>Ready to use website themes</h2><div className="mt-pair"><article><div className="mt-blank"/><h3>Simple to use, no coding required</h3><p>Choose from a variety of themes, crafted to help you create a modern website with ease.</p></article><article><div className="mt-blank"/><h3>Focus on what matters most</h3><p>Leave the heavy lifting to us. Delight customers with engaging websites optimized for quality and search.</p></article></div><button className="mt-primary" onClick={()=>go('Themes')}>Explore all website themes</button></section><section className="mt-section"><h2>Browse Themes By Industry</h2><div className="mt-industries">{industries.map(i=><button key={i} onClick={()=>M({kind:'industry',name:i})}><div className="mt-blank"/>{i}</button>)}</div></section>{collectionCards}<section className="mt-section"><h2>Enhance further with modules</h2><div className="mt-pair"><article><div className="mt-blank"/><h3>Customize your website</h3><p>Unlock the full potential of your website by adding tailored functionality with modules.</p></article><article><div className="mt-blank"/><h3>Stand out from the rest</h3><p>Use modules to elevate your website, making each page and experience unique.</p></article></div><button className="mt-primary" onClick={()=>go('Modules')}>Explore all website modules</button></section><section className="mt-provider"><h2>Build for the Template Marketplace</h2><p>Join a growing community of creators and reach thousands of customers.</p><button onClick={()=>M({kind:'provider'})}>Become a provider</button></section></>:listing==='Themes'?<><section className="mt-section"><div className="mt-hubs"><span>Marketing Hub</span><span>Content Hub</span></div><h2>The Best Website Themes and Templates</h2><p>Choose from professionally-designed web themes and templates to start building and customizing your website.</p><div className="mt-heading mt-tools"><span>{results.length?(current-1)*size+1:0}–{Math.min(current*size,results.length)} of {results.length} results</span><label>Sort <select value={sort} onChange={e=>{T(e.target.value);P(1)}}><option value="popular">Most popular</option><option value="rating">Highest rated</option><option value="name">Name A–Z</option></select></label></div><div className="mt-grid">{shown.map(t=><article className="mt-card" key={t[0]}><div className="mt-blank"/><div className="mt-card-body"><h3>{t[0]}</h3><small>By {t[1]}</small><span className="mt-tag">Theme</span><ul>{t[5].split('|').map(f=><li key={f}>{f}</li>)}</ul><strong>Free</strong><p className="mt-rating">{t[2]!=null?`★ ${t[2]}/5 (${t[3]})`:'Not yet rated'}</p><small>{t[4].toLocaleString('en-US')}+ installs</small><div className="mt-actions"><button className="mt-primary" onClick={()=>M({kind:'detail',item:t})}>View Details</button><button onClick={()=>M({kind:'preview',item:t})}>Preview</button></div></div></article>)}</div>{!results.length&&<p>No matching themes found.</p>}<div className="mt-pagination"><button disabled={current===1} onClick={()=>P(current-1)}>Prev</button>{Array.from({length:pages},(_,i)=><button key={i} className={current===i+1?'mt-active':''} onClick={()=>P(i+1)}>{i+1}</button>)}<button disabled={current===pages} onClick={()=>P(current+1)}>Next</button><select aria-label="Results per page" value={size} onChange={e=>{Z(Number(e.target.value));P(1)}}>{[6,12,24].map(n=><option key={n}>{n}</option>)}</select></div></section>{collectionCards}</>:<section className="mt-section"><h2>Website Modules</h2><p>No module listings have been supplied yet.</p><button onClick={()=>go('Themes')}>Browse themes</button></section>}
-{modal&&<div className="mt-overlay" onClick={()=>M(null)}><section className="mt-dialog" role="dialog" aria-modal="true" aria-label="Marketplace details" onClick={e=>e.stopPropagation()}><button className="mt-close" aria-label="Close" onClick={()=>M(null)}>×</button>{modal.kind==='detail'||modal.kind==='preview'?<><h2>{modal.item[0]} {modal.kind==='preview'?'— Preview':''}</h2><p>By {modal.item[1]}</p><div className="mt-blank"/><p>Free theme · {modal.item[4].toLocaleString()}+ installs</p><ul>{modal.item[5].split('|').map(f=><li key={f}>{f}</li>)}</ul>{modal.kind==='preview'&&<p>Theme preview assets are not available locally.</p>}<button className="mt-primary" onClick={()=>save(modal.item[0])}>{saved.includes(modal.item[0])?'Remove from saved themes':'Save theme'}</button></>:modal.kind==='collections'?<><h2>Theme collections</h2>{collections.map(c=><p key={c[0]}><button onClick={()=>M({kind:'collection',item:c})}>{c[0]}</button></p>)}</>:modal.kind==='collection'?<><h2>{modal.item[0]}</h2><p>{modal.item[1]}</p><p>Collection membership is not supplied; browse the available catalogue.</p><button onClick={()=>{M(null);go('Themes')}}>Browse themes</button></>:modal.kind==='industry'?<><h2>{modal.name}</h2><p>Industry-specific catalogue data is not supplied.</p><button onClick={()=>{M(null);go('Themes')}}>Browse all themes</button></>:<><h2>Become a provider</h2><p>Provider registration requires a backend service and is not yet available.</p></>}</section></div>}</div>;
+import { themes, modules, industries, collections } from "./templateCatalog";
+import TemplateDownload from "./TemplateDownload";
+
+const picks = {
+  [industries[0]]: ["StudioCanvas", "Interactive", "Infinity"],
+  [industries[1]]: ["Focus", "Quest", "Accelerator"],
+  [industries[2]]: ["Outlet", "Thrifty", "GrowFast Free"],
+  [industries[3]]: ["Interactive", "Atlas Free", "Academia"],
+  [industries[4]]: ["Redwood Apex", "Focus", "Business Consult | Easy & Free DIY"],
+  [collections[0][0]]: ["Atomic Lite", "Quest", "Atlas Free"],
+  [collections[1][0]]: ["Focus", "Sprocket Rocket Free", "Accelerator"],
+  "Featured themes": ["Focus", "Redwood Apex", "Atlas Free", "Thrifty", "Interactive", "Outlet"],
+};
+
+function Illustration({variant = 0}) {
+  return <div className={'mt-art mt-art-' + variant % 3} aria-hidden="true">
+    <div><i/><i/><i/><span/><b/><em/></div>
+  </div>;
+}
+
+function Benefits({title, items, action, onClick}) {
+  return <section className="mt-section">
+    <h2>{title}</h2>
+    <div className="mt-pair">{items.map(([name, text], index) =>
+      <article key={name}><Illustration variant={index + 1}/><h3>{name}</h3><p>{text}</p></article>
+    )}</div>
+    <button className="mt-primary" onClick={onClick}>{action}</button>
+  </section>;
+}
+
+export default function MarketplaceTemplates({query = "", onQueryChange, initialView = "Home"}) {
+  const [view, setView] = useState(initialView);
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("popular");
+  const [size, setSize] = useState(24);
+  const [page, setPage] = useState(1);
+  const [detail, setDetail] = useState(null);
+  const [saved, setSaved] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("alchemize-themes") || "[]"); }
+    catch { return []; }
+  });
+  const dialog = useRef(null);
+  const root = useRef(null);
+  const value = onQueryChange ? query : search || query;
+  const term = value.trim().toLowerCase();
+  const listing = term && view !== "Modules" ? "Themes" : view;
+  const matches = item => item.join(" ").toLowerCase().includes(term);
+  const results = themes.filter(item => matches(item) && (!picks[listing] || picks[listing].includes(item[0])))
+    .sort((a,b) => sort === "rating" ? b[2]-a[2] : sort === "name" ? a[0].localeCompare(b[0]) : b[4]-a[4]);
+  const pages = Math.max(1, Math.ceil(results.length / size));
+  const current = Math.min(page, pages);
+  const start = (current-1)*size;
+  const shown = results.slice(start, start+size);
+
+  function changeSearch(text) {
+    (onQueryChange || setSearch)(text);
+    setPage(1);
+  }
+  function go(next) {
+    setView(next);
+    changeSearch("");
+    root.current.scrollIntoView({block:"start"});
+  }
+  function open(item, preview = false) {
+    setDetail({item, preview});
+    dialog.current.showModal();
+  }
+  function save(name) {
+    const next = saved.includes(name) ? saved.filter(x => x !== name) : [...saved, name];
+    setSaved(next);
+    try { localStorage.setItem("alchemize-themes", JSON.stringify(next)); }
+    catch { /* Keep session saves when storage is disabled. */ }
+  }
+
+  const collectionCards = <section className="mt-section">
+    <div className="mt-heading">
+      <div><h2>Browse Theme Collections</h2><p>Curated categories that make it simpler to discover remarkable themes.</p></div>
+      {listing !== "Collections" && <button onClick={() => go("Collections")}>View all collections</button>}
+    </div>
+    <div className="mt-grid">{collections.map(([name,text],i) =>
+      <button className="mt-collection" key={name} onClick={() => go(name)}>
+        <Illustration variant={i}/><small>Collection</small><h3>{name}</h3><p>{text}</p>
+      </button>
+    )}</div>
+  </section>;
+
+  return <div className="mt-root" ref={root}>
+    <div className="mt-breadcrumb"><button onClick={() => go("Home")}>Template Marketplace</button>{listing !== "Home" && " / " + listing}</div>
+    <header className="mt-hero">
+      <h1>alchemizretechnologies Template Marketplace</h1>
+      <p>Find everything your website needs</p>
+      <form onSubmit={event => {event.preventDefault(); setView(listing === "Modules" ? "Modules" : "Themes"); setPage(1);}}>
+        <input type="search" aria-label="Search templates" placeholder="Search templates" value={value} onChange={event => changeSearch(event.target.value)}/>
+        <button type="submit" className="mt-primary">Search</button>
+      </form>
+      <nav>{["Themes","Modules"].map(name => <button key={name} className={listing === name ? "mt-active" : ""} onClick={() => go(name)}>{name}</button>)}</nav>
+    </header>
+    {listing === "Home" ? <>
+      <section className="mt-intro">
+        <h2>Powerful designs that bring your vision to life</h2>
+        <p>Discover quality layouts packed with built-in features.</p>
+      </section>
+      <section className="mt-feature">
+        <div><h2>Discover some of our favorite themes</h2>
+          <p>Exploring featured themes just got a lot easier! Check out our new collection page to learn more.</p>
+          <button className="mt-primary" onClick={() => go("Featured themes")}>Explore featured themes</button>
+        </div>
+        <Illustration/>
+      </section>
+      <Benefits title="Ready to use website themes" action="Explore all website themes" onClick={() => go("Themes")} items={[
+        ["Simple to use, no coding required","Choose from a variety of themes, crafted to help you create a modern website with ease."],
+        ["Focus on what matters most","Leave the heavy lifting to us. Delight customers with engaging websites optimized for quality and search."],
+      ]}/>
+      <section className="mt-section"><h2>Browse Themes By Industry</h2>
+        <div className="mt-industries">{industries.map((name,i) =>
+          <button key={name} onClick={() => go(name)}><Illustration variant={i}/>{name}</button>
+        )}</div>
+      </section>
+      {collectionCards}
+      <Benefits title="Enhance further with modules" action="Explore all website modules" onClick={() => go("Modules")} items={[
+        ["Customize your website","Unlock the full potential of your website by adding tailored functionality with modules."],
+        ["Stand out from the rest","Use modules to elevate your website, making each page and experience unique."],
+      ]}/>
+      <section className="mt-provider">
+        <h2>Build for the Template Marketplace</h2>
+        <p>Join a growing community of creators and reach thousands of alchemizretechnologies customers.</p>
+        <a href="/developer?page=marketplace-partner">Become a provider</a>
+      </section>
+    </> : listing === "Collections" ? collectionCards : listing === "Modules" ?
+      <section className="mt-section"><h2>Website Modules</h2><p>Explore sample modules for your website.</p>
+        <div className="mt-grid">{modules.filter(matches).map(([name,text],i) =>
+          <article className="mt-card" key={name}><Illustration variant={i}/><div className="mt-card-body"><h3>{name}</h3><p>{text}</p><TemplateDownload category="Modules" name={name}/></div></article>
+        )}</div>
+        {!modules.some(matches) && <p>No matching modules found.</p>}
+      </section> : <>
+      <section className="mt-section">
+        <h2>{listing === "Themes" ? "The Best Website Themes and Templates" : listing}</h2>
+        <div className="mt-heading">
+          <span>{shown.length ? start+1 : 0}–{start+shown.length} of {results.length} results</span>
+          <label>Sort <select value={sort} onChange={event => {setSort(event.target.value); setPage(1);}}>
+            <option value="popular">Most popular</option><option value="rating">Highest rated</option><option value="name">Name A–Z</option>
+          </select></label>
+        </div>
+        <div className="mt-grid">{shown.map(item =>
+          <article key={item[0]} className="mt-card">
+            <Illustration variant={themes.indexOf(item)}/>
+            <div className="mt-card-body"><h3>{item[0]}</h3><p>By {item[1]}</p>
+              <ul>{item[5].split("|").map(feature => <li key={feature}>{feature}</li>)}</ul>
+              <b>Free · {item[2] ? "★ " + item[2] + "/5 (" + item[3] + ")" : "Not yet rated"}</b>
+              <span>{item[4].toLocaleString()}+ installs</span>
+              <div className="mt-actions"><button onClick={() => open(item)}>View Details</button><button onClick={() => open(item,true)}>Preview</button></div><TemplateDownload category="Themes" name={item[0]}/>
+            </div>
+          </article>
+        )}</div>
+        {!shown.length && <p>No matching themes found.</p>}
+        <div className="mt-pagination">
+          <button disabled={current === 1} onClick={() => setPage(current-1)}>Prev</button>
+          {Array.from({length:pages},(_,i) => <button key={i} className={current === i+1 ? "mt-primary" : ""} onClick={() => setPage(i+1)}>{i+1}</button>)}
+          <button disabled={current === pages} onClick={() => setPage(current+1)}>Next</button>
+          <select aria-label="Themes per page" value={size} onChange={event => {setSize(Number(event.target.value)); setPage(1);}}>
+            {[6,12,24].map(n => <option key={n}>{n}</option>)}
+          </select>
+        </div>
+      </section>
+      {collectionCards}
+    </>}
+    <dialog className="mt-dialog" ref={dialog} aria-label="Theme details">
+      <button className="mt-close" aria-label="Close" onClick={() => dialog.current.close()}>×</button>
+      {detail && <>
+        <h2>{detail.item[0]}</h2><p>By {detail.item[1]}</p>
+        {detail.preview && <><Illustration variant={themes.indexOf(detail.item)}/><small>Illustrative layout preview</small></>}
+        <ul>{detail.item[5].split("|").map(feature => <li key={feature}>{feature}</li>)}</ul>
+        <button className="mt-primary" onClick={() => save(detail.item[0])}>{saved.includes(detail.item[0]) ? "Remove from saved themes" : "Save theme"}</button>
+        <TemplateDownload category="Themes" name={detail.item[0]}/>
+      </>}
+    </dialog>
+  </div>;
 }

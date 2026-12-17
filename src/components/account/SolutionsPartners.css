@@ -1,0 +1,167 @@
+.mh-marketplace .mh-tabs {
+  flex-wrap: wrap;
+  height: auto;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.mh-marketplace .mh-primary-tabs { flex-wrap: wrap; }
+.mh-marketplace .mh-tabs button { min-height: 42px; white-space: nowrap; }
+.mh-marketplace .mh-secondary-tabs { margin-left: auto; }
+.solutions-page {
+  container-type: inline-size;
+  margin: 0 auto;
+  max-width: 1260px;
+  color: #243749;
+  font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+.solutions-page * { box-sizing: border-box; }
+.solutions-page h1, .solutions-page h2, .solutions-page h3 {
+  margin: 0;
+  color: #1f3448;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.solutions-page h1 { font-size: clamp(26px,3.3cqw,40px); }
+.solutions-page h2 { font-size: clamp(21px,2.5cqw,28px); }
+.solutions-page h3 { font-size: 18px; }
+.solutions-page p { margin: 12px 0 20px; color: #465b6b; }
+.solutions-page section { margin: 36px 0; }
+.solutions-page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #076578;
+  text-decoration: none;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.solutions-page a svg { flex: none; }
+.solutions-page a:hover { text-decoration: underline; }
+.solutions-page a:focus-visible { outline: 3px solid #ee702c; outline-offset: 3px; }
+.solutions-page .solutions-cta {
+  padding: 12px 20px;
+  background: #bb3b0e;
+  border-radius: 28px;
+  color: white;
+}
+.solutions-page .solutions-cta:hover { background: #943210; text-decoration: none; }
+.solutions-hero,.solutions-tiers {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(20px,3cqw,40px);
+  background: white;
+  border: 1px solid #d6dde1;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px #26374a0d;
+}
+.solutions-photo {
+  min-height: 260px;
+  align-self: stretch;
+  position: relative;
+  background: linear-gradient(125deg,#fec899,#f57652);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.solutions-photo img {
+  position: absolute;
+  width: 94%;
+  height: 92%;
+  inset: auto 0 0 auto;
+  object-fit: cover;
+  border-radius: 90px 0 0;
+}
+.solutions-services,.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.solutions-services { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.solutions-services a,.solutions-grid article {
+  background: white;
+  border: 1px solid #d6dde1;
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #20364d0a;
+}
+.solutions-services a { padding: 16px; color: #243749; font-size: 14px; }
+.solutions-services a:hover { border-color: #17808b; background: #f3fffd; text-decoration: none; }
+.solutions-services svg:first-child { color: #09767e; font-size: 20px; }
+.solutions-services svg:last-child { margin-left: auto; }
+.solutions-grid article { display: flex; flex-direction: column; padding: 24px; }
+.solutions-grid article > svg,.solutions-grid li span {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffebe1;
+  color: #b33c12;
+  padding: 10px;
+  margin-bottom: 18px;
+}
+.solutions-grid article a { margin-top: auto; }
+.solutions-grid li { padding: 8px 12px; }
+.solutions-grid li span { display: grid; place-items: center; border-radius: 50%; font-weight: 700; }
+.solutions-explore { text-align: center; background: #e0f2ef; border-radius: 18px; padding: 36px 22px; }
+.solutions-explore p { max-width: 680px; margin-inline: auto; }
+.solutions-program { background: #20374a; color: white; padding: 24px; border-radius: 16px; }
+.solutions-program strong { font-size: 24px; color: #ffaf83; }
+.solutions-program h3 { color: white; margin-bottom: 18px; }
+.solutions-program div { border-top: 1px solid #ffffff29; padding: 8px 0; display: flex; gap: 10px; align-items: center; }
+.solutions-program svg { color: #ffc59d; }
+@container (max-width: 900px) {
+  .solutions-services,.solutions-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (max-width: 650px) {
+  .solutions-hero,.solutions-tiers,.solutions-grid { grid-template-columns: 1fr; gap: 16px; }
+  .solutions-photo { min-height: 190px; }
+  .solutions-page section { margin-block: 24px; }
+}
+@container (max-width: 480px) {
+  .solutions-services { grid-template-columns: 1fr; }
+}
+
+.solutions-page .solutions-hero {
+  grid-template-columns: minmax(0,1fr) 48%;
+  gap: 24px;
+  padding: 16px 8px 16px 32px;
+  border-color: #ccc;
+  border-radius: 16px;
+}
+.solutions-hero h1,.solutions-page section h2 { font-size: 22px; text-wrap: wrap; }
+.solutions-hero p { font-size: 16px; line-height: 1.5; margin: 16px 0 24px; color: #172f47; }
+.solutions-hero .solutions-photo { background: #eee; }
+.solutions-hero .solutions-photo img { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.solutions-page .solutions-hero .solutions-cta {
+  font-size: 14px; padding: 10px 24px; color: #203447; background: #fbfbfb; border: 1px solid #ccc;
+}
+.solutions-hero .solutions-cta svg,.solutions-track a svg:last-child { display: none; }
+.solutions-page .solutions-hero .solutions-cta:hover { background: #fff1ea; }
+.solutions-page section:first-of-type { margin-top: 24px; }
+.solutions-track { position: relative; }
+.solutions-track .solutions-services {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  gap: 16px; padding: 4px 2px 8px; margin: 12px -2px 0;
+}
+.solutions-track .solutions-services a {
+  flex: 0 0 min(306px, 94%); min-height: 104px; scroll-snap-align: start;
+  gap: 16px; padding: 20px; font-size: 16px; border-radius: 16px; border-color: #ccc;
+}
+.solutions-track a svg:first-child { width: 50px; height: 50px; padding: 16px; border-radius: 50%; background: #efedff; color: #282e34; }
+.solutions-track a:nth-child(4n+2) svg:first-child { background: #dff3fc; }
+.solutions-track a:nth-child(4n+3) svg:first-child { background: #d9f0e2; }
+.solutions-track a:nth-child(4n) svg:first-child { background: #fff5df; }
+.solutions-page .solutions-track button {
+  position: absolute; left: -16px; top: calc(50% - 20px); width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; background: white; color: #283340;
+  border: 1px solid #ccc; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 6px #14223412;
+}
+.solutions-page .solutions-track .solutions-forward { right: -16px; left: auto; }
+.solutions-track button:hover { border-color: #ed6026; }
+@container (max-width: 720px) {
+  .solutions-page .solutions-hero { grid-template-columns: minmax(0,1fr); padding: 18px; }
+}

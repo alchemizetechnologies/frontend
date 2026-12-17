@@ -1,0 +1,17 @@
+.privacy-page{--privacy-ink:#20333b;--privacy-muted:#64747a;--privacy-line:#e3eae7;min-height:65vh;background:#fbfcfb;color:var(--privacy-ink);font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif}
+.privacy-hero{padding:54px max(7vw,24px) 48px;background:radial-gradient(ellipse at 88% 5%,#f7b08d 0,transparent 28%),linear-gradient(120deg,#12353e,#1e5b5a);color:#fff}
+.privacy-hero>span{font-size:12px;font-weight:750;letter-spacing:.13em;color:#ffd7c6}
+.privacy-hero h1{margin:12px 0;font-size:clamp(38px,5vw,58px);line-height:1.1;letter-spacing:-2px}
+.privacy-hero p{max-width:660px;margin:0 0 14px;color:#e5efed;font-size:18px}
+.privacy-hero small{color:#c8dad7}
+.privacy-layout{display:grid;grid-template-columns:minmax(210px,270px) minmax(0,780px);gap:clamp(28px,6vw,88px);max-width:1240px;margin:0 auto;padding:48px 28px 80px;align-items:start}
+.privacy-summary{position:sticky;top:24px;padding:22px;border:1px solid var(--privacy-line);border-radius:16px;background:#fff;box-shadow:0 8px 28px #19333a0c}
+.privacy-summary strong{font-size:17px}.privacy-summary p{margin:8px 0 16px;color:var(--privacy-muted);font-size:14px;line-height:1.65}
+.privacy-page a{color:#c94b20;font-weight:650;text-underline-offset:3px}
+.privacy-content{min-width:0}.privacy-intro{margin:0 0 30px;padding:20px 22px;border-left:4px solid #398d70;border-radius:0 12px 12px 0;background:#f0f7f4;color:#33494c}
+.privacy-content section{padding:21px 0;border-bottom:1px solid var(--privacy-line);scroll-margin-top:24px}
+.privacy-content h2{margin:0 0 9px;color:#1f333c;font-size:22px;line-height:1.35;letter-spacing:-.35px}
+.privacy-content p{margin:8px 0 12px;color:#52636a}
+.privacy-contact{margin-top:28px;padding:24px;border:1px solid #f0d9cc;border-radius:16px;background:linear-gradient(130deg,#fff8f3,#fff)}
+.privacy-contact p{margin:0 0 14px}
+@media(max-width:700px){.privacy-hero{padding:38px 22px}.privacy-layout{display:block;padding:26px 18px 52px}.privacy-summary{position:static;margin-bottom:28px}.privacy-content section{padding:17px 0}.privacy-content h2{font-size:20px}}

@@ -1,0 +1,68 @@
+.mh-apps { container-type: inline-size; }
+.mh-apps .mh-header { min-height: 68px; border: 0; padding: 0 48px; }
+.mh-apps .mh-header h1 { font-size: 20px; }
+.mh-apps .mh-tabs { padding-inline: 48px; }
+.mh-apps .mh-content { background: #efefef; padding: 20px 48px 48px; }
+.ma-page { color: #253442; font: 15px/1.55 "Segoe UI",system-ui,sans-serif; }
+.ma-page h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.45px; margin: 24px 0 14px; color: #283340; }
+.ma-page button { cursor: pointer; color: inherit; }
+.ma-page button:focus-visible { outline: 3px solid #087da0; outline-offset: -3px; }
+.ma-page .ma-pill, .ma-slider > button {
+  background: white; border: 1px solid #cacaca; border-radius: 32px;
+  padding: 0 24px; font-weight: 600; min-height: 40px; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px;
+}
+.ma-page .ma-pill:hover, .ma-slider > button:hover { background: #fff1ea; border-color: #ce5728; }
+.ma-banner, .ma-page .ma-card, .ma-collection details, .ma-dialog {
+  background: white; border: 1px solid #ccc; border-radius: 16px;
+  box-shadow: 0 1px 4px #0002;
+}
+.ma-banner { display: grid; grid-template-columns: 1fr 48%; padding: 16px; gap: 24px; }
+.ma-banner > div:first-child { padding: 14px 0 14px 16px; }
+.ma-banner h2,.ma-end h2 { margin: 0; }
+.ma-banner p { font-size: 16px; margin: 16px 0 22px; line-height: 1.5; }
+.ma-photo { position: relative; min-height: 260px; background: #460829; border-radius: 16px; }
+.ma-photo img { position: absolute; inset: 9% 6% auto auto; width: 66%; height: 82%; object-fit: cover; border-radius: 4px; }
+.ma-photo > div { position: absolute; top: 19%; left: 6%; width: 42%; background: white; padding: 14px; border-radius: 5px; font-size: 11px; box-shadow: 0 8px 26px #18011540; }
+.ma-photo svg { color: #2062dd; vertical-align: middle; }
+.ma-photo hr { border: 0; border-top: 1px solid #ddd; }
+.ma-photo p { font-size: 10px; background: #f3f4f6; padding: 8px; margin: 8px 0; }
+.ma-photo b { color: #145a97; }
+.ma-slider { position: relative; }
+.ma-rail { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding: 3px 2px 6px; margin: 0 -2px; }
+.ma-page .ma-card {
+  flex: 0 0 min(306px, 92%); scroll-snap-align: start; display: flex; align-items: flex-start;
+  flex-direction: column; padding: 24px; min-width: 0; text-align: left; min-height: 270px;
+}
+.ma-page .ma-card:hover { border-color: #8b99a4; box-shadow: 0 3px 8px #15273c26; }
+.ma-card strong { font-size: 16px; line-height: 1.25; margin: 18px 0 2px; overflow-wrap: anywhere; }
+.ma-card small { font-size: 14px; }
+.ma-description { margin: 8px 0 16px; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ma-card b { margin-top: auto; font-size: 12px; background: #eee; padding: 2px 9px; border-radius: 14px; }
+.ma-initial { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: white; background: #086c83; font-size: 22px; font-weight: 700; }
+.ma-card:nth-child(even) .ma-initial { background: #6442a6; }
+.ma-slider > button { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; padding: 0; box-shadow: 0 2px 6px #17233a20; }
+.ma-prev { left: -20px; }
+.ma-next { right: -20px; }
+.ma-collection details { padding: 22px; }
+.ma-collection summary { cursor: pointer; font-weight: 650; font-size: 17px; }
+.ma-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,265px),1fr)); gap: 16px; }
+.ma-end { text-align: center; padding: 70px 0; }
+.ma-end p { margin: 8px 0 24px; }
+.ma-dialog { width: min(460px,90vw); margin: auto; padding: 26px; color: inherit; }
+.ma-dialog::backdrop { background: #14203466; }
+.ma-dialog button { float: right; border: 0; background: transparent; font-size: 20px; }
+@container (max-width: 900px) {
+  .mh-apps .mh-content,.mh-apps .mh-tabs,.mh-apps .mh-header { padding-inline: 22px; }
+  .mh-apps .mh-tabs { overflow-x: auto; }
+  .ma-banner { grid-template-columns: 1fr; gap: 14px; }
+  .ma-banner > div:first-child { padding: 6px; }
+  .ma-photo { min-height: 230px; }
+  .ma-photo > div { width: min(210px,60%); top: 10%; }
+}
+@container (max-width: 520px) {
+  .mh-apps .mh-header { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 12px; }
+  .mh-apps .mh-search { width: 100%; }
+  .ma-page h2 { font-size: 19px; }
+  .ma-page .ma-card { padding: 18px; }
+}

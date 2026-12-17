@@ -56,7 +56,7 @@ const legalLinks = [
   },
   {
     name: "Privacy Policy",
-    url: "https://legal.hubspot.com/privacy-policy?hubs_content=www.hubspot.com/&hubs_content-cta=privacy-policy&wfoid=4466b9ae61.1795501304",
+    to: "/privacy-policy",
   },
   {
     name: "Security",
@@ -68,7 +68,7 @@ const legalLinks = [
   },
   {
     name: "Manage Cookies",
-    url: "https://www.hubspot.com/?hubs_content=www.hubspot.com/our-story&hubs_content-cta=HubSpot&wfoid=4466b9ae61.1795501304",
+    to: "/manage-cookies",
   },
 ];
 
@@ -204,14 +204,13 @@ function Footer() {
 
           <div className="footer-legal-links">
             {legalLinks.map((item, index) => (
-              <a
-                href={item.url}
-                key={index}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.name}
-              </a>
+              item.to ? (
+                <Link to={item.to} key={item.name}>{item.name}</Link>
+              ) : (
+                <a href={item.url} key={index} target="_blank" rel="noopener noreferrer">
+                  {item.name}
+                </a>
+              )
             ))}
           </div>
 

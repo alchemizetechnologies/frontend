@@ -1,0 +1,58 @@
+.ma-agents .ma-agent-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #fcece6;
+  color: #df3434;
+  font: 700 20px/1 system-ui, sans-serif;
+}
+.ma-agents .ma-card small, .ma-agents .ma-end p { color: #526071; }
+.ma-agents .ma-card strong { margin-top: 16px; }
+.ma-agents .ma-description { line-height: 24px; }
+.ma-agents .ma-banner { align-items: center; }
+.ma-agents .ma-banner h2 { font-size: 28px; }
+.ma-breeze {
+  display: grid;
+  gap: 12px;
+  padding: 32px 10%;
+  border-radius: 14px;
+  background: radial-gradient(circle at 85% 10%, #ffb79b, transparent 49%),
+              linear-gradient(135deg,#442556,#984581);
+}
+.ma-breeze > * {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  border-radius: 14px 14px 14px 3px;
+  padding: 10px 16px;
+  justify-self: start;
+  box-shadow: 0 4px 14px #31113a24;
+  font-weight: 600;
+}
+.ma-breeze svg { color: #ef572d; font-size: 22px; }
+.ma-breeze span { justify-self: end; background: #ffe7da; border-radius: 14px 14px 3px; font-weight: 400; }
+.ma-collection-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.ma-collection-head button { border: 0; background: none; font-weight: 600; margin-bottom: 12px; }
+.ma-collection-head button:hover { text-decoration: underline; }
+.ma-collection-head svg { vertical-align: middle; }
+.ma-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px #0002;
+}
+.ma-actions h3 { margin: 0; font-size: 20px; }
+.ma-actions ul { list-style: none; margin: 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 10px; background: #f5f2fc; border-radius: 12px; }
+.ma-actions li { background: white; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+@container (max-width: 760px) {
+  .ma-actions { grid-template-columns: 1fr; padding: 18px; }
+  .ma-breeze { padding: 20px 12px; font-size: 13px; }
+}

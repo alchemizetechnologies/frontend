@@ -1,0 +1,35 @@
+.quick-create { position: relative; display: flex; }
+.quick-create > button[aria-expanded=true] { background: #ffffff20; border-radius: 50%; }
+.quick-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 164px;
+  box-sizing: border-box;
+  padding: 12px 0;
+  border: 1px solid #555660;
+  border-radius: 8px;
+  background: #34353d;
+  box-shadow: 0 3px 10px #19243715;
+  z-index: 150;
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+}
+.quick-menu button {
+  display: block;
+  width: 100%;
+  height: 40px;
+  text-align: left;
+  padding: 0 24px;
+  color: #f8f8fa;
+  background: transparent;
+  border: 0;
+  font: 500 14px "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+.quick-menu button:hover,.quick-menu button:focus-visible { background: #494b56; }
+.quick-menu button:focus-visible { outline: 2px solid #91daff; outline-offset: -2px; }
+@media(max-width:700px) {
+  .quick-menu { position: fixed; left: auto; right: 12px; top: 48px; transform: none; }
+}

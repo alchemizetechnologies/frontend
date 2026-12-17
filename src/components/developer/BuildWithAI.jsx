@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { groups, aiDocs } from "./BuildWithAIData.js";
 import "./BuildWithAI.css";
+import DeveloperHeader from "./DeveloperHeader.jsx";
 
 const ids = groups.flatMap((group) => group.ids);
 const emptySections = [];
@@ -29,7 +30,7 @@ function Code({ value }) {
   return (
     <div className="bai-code">
       <button type="button" onClick={copyCode}>
-        {copied ? "âœ“ Copied" : "Copy"}
+        {copied ? "Copied" : "Copy code"}
       </button>
 
       <pre>{value}</pre>
@@ -52,9 +53,6 @@ export default function BuildWithAI() {
   const searchRef = useRef(null);
 
   const [search, setSearch] = useState("");
-  const [menu, setMenu] = useState(
-    () => window.innerWidth > 900
-  );
   const [best, setBest] = useState(true);
   const [dark, setDark] = useState(false);
   const [vote, setVote] = useState("");
@@ -84,9 +82,6 @@ export default function BuildWithAI() {
       setBest(true);
     }
 
-    if (window.innerWidth <= 900) {
-      setMenu(false);
-    }
   };
 
   useEffect(() => {
@@ -197,13 +192,13 @@ export default function BuildWithAI() {
             key={item}
             onClick={() => go(item)}
           >
-            <span>â—‡</span>
+            <span aria-hidden="true">{"\u25c6"}</span>
 
             <strong>{aiDocs[item].title}</strong>
 
             <p>{aiDocs[item].description}</p>
 
-            <span className="bai-card-arrow">â†’</span>
+            <span className="bai-card-arrow" aria-hidden="true">{"\u2192"}</span>
           </button>
         ))}
     </div>
@@ -249,84 +244,18 @@ export default function BuildWithAI() {
 
   return (
     <div className={`bai ${dark ? "bai-dark" : ""}`}>
-      <header className="bai-site-header">
-        <div className="bai-site-top">
-          <button className="bai-brand" type="button" onClick={() => window.location.assign("/developer?page=docs")}>
-            <strong>Alchemize</strong><span>Developers</span>
-          </button>
-          <button className="bai-header-search" type="button" onClick={() => searchRef.current?.focus()}>? Search...</button>
-          <button className="bai-header-assistant" type="button" onClick={() => document.querySelector(".bai-ask input")?.focus()}>? Ask Assistant</button>
-          <span className="bai-header-spacer" />
-          <button type="button" onClick={() => window.location.assign("/developer?page=changelog")}>Changelog</button>
-          <button type="button" onClick={() => window.location.assign("/login")}>Log in</button>
-          <button type="button" onClick={() => window.location.assign("/signup")}>Sign up ›</button>
-        </div>
-        <nav className="bai-site-nav" aria-label="Developer navigation">
-          <button type="button" onClick={() => window.location.assign("/developer?page=docs")}>Home</button>
-          <button type="button" onClick={() => window.location.assign("/developer?page=quickstart")}>Get Started</button>
-          <button type="button" onClick={() => window.location.assign("/developer?page=create-app")}>Apps</button>
-          <button type="button" onClick={() => window.location.assign("/developer/cms-docs")}>CMS</button>
-          <button type="button" onClick={() => window.location.assign("/developer/api-reference")}>APIs</button>
-          <button type="button" onClick={() => window.location.assign("/developer?page=tooling-cli")}>Developer Tooling</button>
-          <button className="bai-nav-current" type="button" aria-current="page">Build with AI</button>
-        </nav>
-      </header>
-      {/* Search toolbar */}
-
-      <div className="bai-toolbar">
-        <button
-          type="button"
-          aria-expanded={menu}
-          onClick={() => setMenu(!menu)}
-        >
-          â˜° Menu
-        </button>
-
-        <input
-          ref={searchRef}
-          type="search"
-          aria-label="Search documentation"
-          placeholder="Search Build with AI..."
-          value={search}
-          onChange={(event) =>
-            setSearch(event.target.value)
-          }
-        />
-
-        {search.trim() && (
-          <div className="bai-results">
-            {searchResults.length ? (
-              searchResults.map((pageId) => (
-                <button
-                  type="button"
-                  key={pageId}
-                  onClick={() => go(pageId)}
-                >
-                  <strong>
-                    {aiDocs[pageId].title}
-                  </strong>
-
-                  <small>
-                    {aiDocs[pageId].description}
-                  </small>
-                </button>
-              ))
-            ) : (
-              <p>No matching documentation found.</p>
-            )}
-          </div>
-        )}
-      </div>
-
+<DeveloperHeader
+        activePage="build-with-ai"
+        searchValue={search}
+        searchResults={searchResults.map((pageId) => ({id: pageId, title: aiDocs[pageId].title, description: aiDocs[pageId].description}))}
+        searchRef={searchRef}
+        onSearchChange={setSearch}
+        onSearchSelect={go}
+        onAssistant={() => document.querySelector(".bai-ask input")?.focus()}
+      />
       {/* Main documentation layout */}
 
-      <div
-        className={`bai-layout ${
-          !menu ? "bai-hidden" : ""
-        }`}
-      >
-        {/* Left navigation sidebar */}
-
+      <div className="bai-layout">
         <aside className="bai-sidebar">
           <div className="bai-nav">
             {groups.map((group) => (
@@ -334,39 +263,19 @@ export default function BuildWithAI() {
                 <button
                   type="button"
                   className="bai-group"
-                  onClick={() => {
-                    if (
-                      group.title === "Best Practices"
-                    ) {
-                      setBest(!best);
-                    }
-                  }}
+                  aria-expanded={group.title !== "Best Practices" || best}
+                  onClick={() => group.title === "Best Practices" && setBest(!best)}
                 >
-                  {group.title === "Best Practices"
-                    ? best
-                      ? "âŒ„ "
-                      : "â€º "
-                    : ""}
-
+                  {group.title === "Best Practices" ? (best ? "\u2304 " : "\u203a ") : ""}
                   {group.title}
                 </button>
-
-                {(group.title !== "Best Practices" ||
-                  best) &&
+                {(group.title !== "Best Practices" || best) &&
                   group.ids.map((pageId) => (
                     <button
                       type="button"
                       key={pageId}
-                      className={
-                        id === pageId
-                          ? "bai-selected"
-                          : ""
-                      }
-                      aria-current={
-                        id === pageId
-                          ? "page"
-                          : undefined
-                      }
+                      className={id === pageId ? "bai-selected" : ""}
+                      aria-current={id === pageId ? "page" : undefined}
                       onClick={() => go(pageId)}
                     >
                       {aiDocs[pageId]?.title}
@@ -374,17 +283,15 @@ export default function BuildWithAI() {
                   ))}
               </div>
             ))}
-          </div>
-
-          <div className="bai-sidefooter">
-            <span>â—Ž English</span>
+          </div><div className="bai-sidefooter">
+            <span>English</span>
 
             <button
               type="button"
               aria-label="Toggle dark mode"
               onClick={() => setDark(!dark)}
             >
-              {dark ? "â˜€" : "â˜¾"}
+              {dark ? "Light mode" : "Dark mode"}
             </button>
           </div>
         </aside>
@@ -424,7 +331,7 @@ export default function BuildWithAI() {
                     What are you trying to do?
                   </div>
 
-                  <span>â†“</span>
+                  <span aria-hidden="true">{"\u2193"}</span>
 
                   {renderCards([
                     "breeze-assistant",
@@ -441,14 +348,14 @@ export default function BuildWithAI() {
                 <div className="bai-diagram">
                   <div>User prompt</div>
 
-                  <span>â†“</span>
+                  <span aria-hidden="true">{"\u2193"}</span>
 
-                  <div>LLM â†” Tools</div>
+                  <div>LLM {"\u2194"} Tools</div>
 
-                  <span>â†“</span>
+                  <span aria-hidden="true">{"\u2193"}</span>
 
                   <div>
-                    Instructions Â· Memory Â· Response
+                    Instructions {"\u00b7"} Memory {"\u00b7"} Response
                   </div>
                 </div>
               )}
@@ -529,7 +436,7 @@ export default function BuildWithAI() {
                     onClick={() => go(section.link)}
                   >
                     Learn more about{" "}
-                    {aiDocs[section.link].title} â†’
+                    {aiDocs[section.link].title} {"\u2192"}
                   </button>
                 )}
 
@@ -575,7 +482,7 @@ export default function BuildWithAI() {
                 }
                 onClick={() => setVote("yes")}
               >
-                â™¡ Yes
+                Yes
               </button>
 
               <button
@@ -602,7 +509,7 @@ export default function BuildWithAI() {
                   go(ids[currentIndex - 1])
                 }
               >
-                <small>â€¹ Previous</small>
+                <small>Previous</small>
 
                 <br />
 
@@ -620,7 +527,7 @@ export default function BuildWithAI() {
                   go(ids[currentIndex + 1])
                 }
               >
-                <small>Next â€º</small>
+                <small>Next</small>
 
                 <br />
 
@@ -653,7 +560,7 @@ export default function BuildWithAI() {
               aria-label="Submit question"
               disabled={!question.trim()}
             >
-              â†‘
+              {"\u2191"}
             </button>
 
             {answer && (
@@ -665,7 +572,7 @@ export default function BuildWithAI() {
         {/* Right-side table of contents */}
 
         <aside className="bai-toc">
-          <strong>â˜· On this page</strong>
+          <strong>On this page</strong>
 
           {sections.map((section) => (
             <a
@@ -699,7 +606,7 @@ export default function BuildWithAI() {
         </strong>
 
         <p>
-          Copyright Â© 2026 Alchemize Technologies
+          Copyright {"\u00a9"} 2026 Alchemize Technologies
         </p>
       </footer>
     </div>

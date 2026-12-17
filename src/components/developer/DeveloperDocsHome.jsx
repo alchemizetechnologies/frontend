@@ -40,6 +40,13 @@ const commands = {
 };
 
 const tabs = ["Home", "Get Started", "Apps", "CMS", "APIs", "Developer Tooling", "Build with AI"];
+const sectionRoutes = {
+  CMS: "/developer/cms-docs",
+  APIs: "/developer/api-reference",
+  "API Reference": "/developer/api-reference",
+  "Developer Tooling": "/developer?page=tooling-cli",
+  "Build with AI": "/developer/build-with-ai?doc=introduction",
+};
 const topics = [
   ...tabs.slice(1),
   ...features.flatMap((feature) => feature[2]),
@@ -68,8 +75,8 @@ export default function DeveloperDocsHome({
     setModal("");
     setQuery("");
     setAnswer("");
-    if (target === "CMS") {
-      window.location.assign("/developer/cms-docs");
+    if (Object.hasOwn(sectionRoutes, target) && (target === "CMS" || !onNavigate)) {
+      window.location.assign(sectionRoutes[target]);
       return;
     }
     if (target === "Developer Changelog" && onChangelog) return onChangelog();

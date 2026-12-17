@@ -1,0 +1,20 @@
+.cookies-page{--cookie-ink:#20343c;--cookie-muted:#617279;--cookie-line:#e1e9e5;min-height:65vh;background:#fbfcfb;color:var(--cookie-ink);font:16px/1.65 Inter,"Segoe UI",Arial,sans-serif}
+.cookies-hero{padding:48px max(7vw,24px);background:radial-gradient(ellipse at 88% 5%,#f7b08d 0,transparent 28%),linear-gradient(120deg,#12353e,#1e5b5a);color:white}
+.cookies-hero>span{color:#ffd7c6;font-size:12px;font-weight:750;letter-spacing:.13em}
+.cookies-hero h1{margin:12px 0;font-size:clamp(38px,5vw,56px);line-height:1.1;letter-spacing:-1.8px}
+.cookies-hero p{max-width:650px;margin:0;color:#e5efed;font-size:18px}
+.cookies-content{max-width:850px;margin:0 auto;padding:38px 24px 72px}
+.cookies-intro{margin:0 0 16px;padding:18px 20px;border:1px solid #dcebe5;border-left:4px solid #398d70;border-radius:12px;background:#f0f7f4}
+.cookies-intro p{margin:5px 0 0;color:var(--cookie-muted);font-size:14px}
+.cookie-choice{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:19px 20px;border:1px solid var(--cookie-line);border-radius:12px;background:#fff;margin-top:10px;cursor:pointer;transition:border-color .16s,box-shadow .16s}
+.cookie-choice:hover{border-color:#c8d7d0;box-shadow:0 5px 16px #18343a0b}
+.cookie-copy{display:block}.cookie-choice h2{margin:0 0 3px;font-size:17px;line-height:1.4}.cookie-choice p{margin:0;color:var(--cookie-muted);font-size:14px}
+.cookie-choice input{width:44px;height:24px;flex:0 0 auto;accent-color:#e65313;cursor:pointer}
+.cookie-always-on{flex:0 0 auto;padding:5px 9px;border-radius:999px;background:#edf5f1;color:#36775f;font-size:12px;font-weight:700}
+.cookies-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.cookies-actions button{min-height:42px;padding:9px 15px;border:1px solid #d8e0dc;border-radius:9px;background:#fff;color:#30434b;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.cookies-actions .cookies-primary{border-color:#e65313;background:#e65313;color:#fff}
+.cookies-actions button:hover{filter:brightness(.97)}
+.cookies-status{min-height:24px;margin:12px 0;color:var(--cookie-muted);font-size:13px}
+.cookies-policy-link{color:#bd471d;font-weight:650;text-underline-offset:3px}
+@media(max-width:600px){.cookies-hero{padding:36px 22px}.cookies-content{padding:24px 16px 48px}.cookie-choice{align-items:flex-start;padding:16px}.cookie-choice input{margin-top:3px}.cookies-actions{justify-content:stretch}.cookies-actions button{flex:1}}

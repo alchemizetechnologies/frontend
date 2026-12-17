@@ -1,0 +1,332 @@
+[
+  {
+    "heading": "New arrivals",
+    "items": [
+      {
+        "title": "Reassign conversation based on audience segment for customer agent handoff",
+        "usage": "40+ times",
+        "description": "Automatically assign conversations to the right team based on which audience segment the Customer Agent matched during the conversation",
+        "beta": true,
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Company Funding Sales Opportunity Brief",
+        "usage": "<10 times",
+        "description": "Automatically generate a sales opportunity brief when a company secures funding, with AI-powered research and recommendations.",
+        "beta": true,
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Send a follow-up reminder when a presentation scheduled",
+        "usage": "<10 times",
+        "description": "Never walk into a presentation unprepared — automatically remind the deal owner to prep 1 day before.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Renewal Prep: AI Health and QBR Brief",
+        "usage": "<10 times",
+        "description": "Automatically generate AI-powered customer health assessments and QBR briefs for companies approaching renewal.",
+        "beta": true,
+        "category": "Nurture Relationships"
+      },
+      {
+        "title": "Notify team when a new company is added",
+        "usage": "<10 times",
+        "description": "Keep your team in the loop when new companies enter your CRM so outreach starts fast.",
+        "category": "Follow Up"
+      },
+      {
+        "title": "AI-Powered Ad Conversion Follow-Up",
+        "usage": "10+ times",
+        "description": "Automatically assess ad leads with AI, evaluate their buying intent, and create a follow-up task for your team.",
+        "beta": true,
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Notify your team when a high-value company is identified",
+        "usage": "<10 times",
+        "description": "Flag high-value companies so your team can prioritize the biggest opportunities.",
+        "category": "Convert Leads"
+      }
+    ]
+  },
+  {
+    "heading": "Drive efficiency through marketing automation",
+    "items": [
+      {
+        "title": "Send an email series when a form is submitted",
+        "usage": "36K times",
+        "description": "Send a welcome email to new conversions. If you have not used automation to nurture leads, this is a good workflow to start with.",
+        "category": "Follow Up"
+      },
+      {
+        "title": "Send re-engagement email to cold leads",
+        "usage": "9K times",
+        "description": "Send an email to leads who have lost interest or customers who have not visited your website in awhile.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Send confirmation email after event sign-up",
+        "usage": "5K times",
+        "description": "Send a confirmation email to contacts that registered for an upcoming event.",
+        "category": "Promote Something"
+      },
+      {
+        "title": "Email website visitors based on page visited",
+        "usage": "6K times",
+        "description": "Share and promote a new product or service offering with your prospects and customers.",
+        "category": "Promote Something"
+      },
+      {
+        "title": "Send welcome email to new blog subscribers",
+        "usage": "3K times",
+        "description": "Send a welcome email to a new blog subscriber to make a good first impression on behalf of your brand.",
+        "category": "Nurture Relationships"
+      },
+      {
+        "title": "Send welcome email to new customers",
+        "usage": "10K times",
+        "description": "Start off with a great impression. Send a personalized welcome email to new contacts.",
+        "category": "Nurture Relationships"
+      },
+      {
+        "title": "Email customers on an anniversary",
+        "usage": "1K times",
+        "description": "Send an anniversary email to thank customers for their support.",
+        "category": "Nurture Relationships"
+      }
+    ]
+  },
+  {
+    "heading": "Suggestions from how you’re using alchemizretechnologies",
+    "items": [
+      {
+        "title": "Tell contact owners when leads interact with your website",
+        "usage": "10K times",
+        "description": "Send an email to a rep when a contact takes actions on your website that show a high likelihood to purchase.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Onboard customers after successful payment",
+        "usage": "900+ times",
+        "description": "Let contact owners know when a successful payment processes so they can begin onboarding new customers",
+        "category": "Nurture Relationships"
+      },
+      {
+        "title": "Remind customers to renew their subscriptions",
+        "usage": "900+ times",
+        "description": "Create a reminder task for your team to email customers a month before their subscription ends, and then send the customer email.",
+        "category": "Manage Payments"
+      },
+      {
+        "title": "Create tasks based on ticket source",
+        "usage": "1K times",
+        "description": "Reduce manual effort for teams by creating tasks automatically for tickets from a specific source.",
+        "category": "Support Customers"
+      },
+      {
+        "title": "Tell team members when a form is submitted",
+        "usage": "11K times",
+        "description": "Notify a team member when a new prospect or customer books a meeting.",
+        "category": "Share Meeting Details"
+      },
+      {
+        "title": "Welcome and assign new contacts to sales",
+        "usage": "400+ times",
+        "description": "Sends email, adds to static list, and creates a task whenever a contact submits a form"
+      },
+      {
+        "title": "Create and assign tasks when a new deal is created",
+        "usage": "17K times",
+        "description": "Keep new opportunities in motion with this template designed to help your team stay organized and informed.",
+        "category": "Convert Leads"
+      }
+    ]
+  },
+  {
+    "heading": "Based on your recent Marketplace activity",
+    "items": [
+      {
+        "title": "Send welcome email to new customers",
+        "usage": "10K times",
+        "description": "Start off with a great impression. Send a personalized welcome email to new contacts.",
+        "category": "Nurture Relationships"
+      },
+      {
+        "title": "Send an email series when a form is submitted",
+        "usage": "36K times",
+        "description": "Send a welcome email to new conversions. If you have not used automation to nurture leads, this is a good workflow to start with.",
+        "category": "Follow Up"
+      },
+      {
+        "title": "Send 4-email drip campaign to customers",
+        "usage": "11K times",
+        "description": "Send a customer satisfaction feedback survey to your customers.",
+        "category": "Gather Insights"
+      },
+      {
+        "title": "Create and assign tasks when a new deal is created",
+        "usage": "17K times",
+        "description": "Keep new opportunities in motion with this template designed to help your team stay organized and informed.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Tell contact owners when leads interact with your website",
+        "usage": "10K times",
+        "description": "Send an email to a rep when a contact takes actions on your website that show a high likelihood to purchase.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Send re-engagement email to cold leads",
+        "usage": "9K times",
+        "description": "Send an email to leads who have lost interest or customers who have not visited your website in awhile.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Assign new web leads to contact owners",
+        "usage": "10K times",
+        "description": "When you get a new web lead, automatically assign it to an owner.",
+        "category": "Convert Leads"
+      }
+    ]
+  },
+  {
+    "heading": "Most popular",
+    "items": [
+      {
+        "title": "Send an email series when a form is submitted",
+        "usage": "36K times",
+        "description": "Send a welcome email to new conversions. If you have not used automation to nurture leads, this is a good workflow to start with.",
+        "category": "Follow Up"
+      },
+      {
+        "title": "Update company properties based on defined criteria",
+        "usage": "16K times",
+        "description": "Automatically mark your best fit prospects for special prioritization",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Create and assign tasks when a new deal is created",
+        "usage": "17K times",
+        "description": "Keep new opportunities in motion with this template designed to help your team stay organized and informed.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Assign new web leads to contact owners",
+        "usage": "10K times",
+        "description": "When you get a new web lead, automatically assign it to an owner.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Tell contact owners when leads interact with your website",
+        "usage": "10K times",
+        "description": "Send an email to a rep when a contact takes actions on your website that show a high likelihood to purchase.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Send re-engagement email to cold leads",
+        "usage": "9K times",
+        "description": "Send an email to leads who have lost interest or customers who have not visited your website in awhile.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Send 4-email drip campaign to customers",
+        "usage": "11K times",
+        "description": "Send a customer satisfaction feedback survey to your customers.",
+        "category": "Gather Insights"
+      }
+    ]
+  },
+  {
+    "heading": "What's working for portals like yours",
+    "items": [
+      {
+        "title": "Set product plan on contacts associated with payments",
+        "usage": "100+ times",
+        "description": "When payments have line items for product plans or types, set associated contact properties to match.",
+        "category": "Manage Payments"
+      },
+      {
+        "title": "Set lead status to New when a new contact is created",
+        "usage": "10+ times",
+        "description": "Keep your CRM data clean — automatically stamp every new contact with a \"New\" lead status the moment they're created.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Create and assign tasks when a new deal is created",
+        "usage": "17K times",
+        "description": "Keep new opportunities in motion with this template designed to help your team stay organized and informed.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Sync deal owner to match contact owner when contact owner is updated",
+        "usage": "300+ times",
+        "description": "Updates the \"Deal owner\" to match the contact owner when the contact owner is updated. This helps the ownership of contacts and deals to be well synced."
+      },
+      {
+        "title": "Set priority on tickets",
+        "usage": "500+ times",
+        "description": "Help your team prioritize tickets by automatically setting ticket priority based on specific ticket criteria.",
+        "category": "Support Customers"
+      },
+      {
+        "title": "Change Lead Status when a contact fills out a form",
+        "usage": "200+ times",
+        "description": "Sets \"Lead Status\" to \"New\" when a contact with an unknown lead status submits a form."
+      },
+      {
+        "title": "Send notification when record is updated",
+        "usage": "100+ times",
+        "description": "Sends an in-app notification when a contact is updated.",
+        "category": "Nurture Relationships"
+      }
+    ]
+  },
+  {
+    "heading": "Getting attention today",
+    "items": [
+      {
+        "title": "Set product plan on contacts associated with payments",
+        "usage": "100+ times",
+        "description": "When payments have line items for product plans or types, set associated contact properties to match.",
+        "category": "Manage Payments"
+      },
+      {
+        "title": "Create a follow-up task for every new contact",
+        "usage": "<10 times",
+        "description": "Never miss a new lead — automatically create a follow-up task every time a contact is added to your CRM.",
+        "category": "Follow Up"
+      },
+      {
+        "title": "Pre-Call Research Brief Generator",
+        "usage": "70+ times",
+        "description": "Automatically generates an AI-powered research brief for sales reps before deal appointments.",
+        "category": "Nurture Relationships"
+      },
+      {
+        "title": "Auto-Enrich Target Account Companies",
+        "usage": "40+ times",
+        "description": "Automatically enriches newly marked target account companies with business data and creates a review task for your sales team.",
+        "category": "Gather Insights"
+      },
+      {
+        "title": "Create a task when a new deal is added",
+        "usage": "<10 times",
+        "description": "Keep every deal moving — automatically create a follow-up task the moment a new deal enters your CRM.",
+        "category": "Follow Up"
+      },
+      {
+        "title": "Set lead status to New when a new contact is created",
+        "usage": "10+ times",
+        "description": "Keep your CRM data clean — automatically stamp every new contact with a \"New\" lead status the moment they're created.",
+        "category": "Convert Leads"
+      },
+      {
+        "title": "Get notified when a lead becomes qualified",
+        "usage": "<10 times",
+        "description": "Stay on top of your leads — get instantly notified the moment a contact becomes qualified.",
+        "category": "Convert Leads"
+      }
+    ]
+  }
+]

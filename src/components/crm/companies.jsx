@@ -8,12 +8,12 @@ const initialCompanies = [
   { id: 4, name: "Evergreen Retail", domain: "evergreen.com", phone: "+1 555 010 4000", city: "Seattle", type: "Customer", owner: "Alex Morgan" },
 ];
 
-export default function Companies() {
+export default function Companies({initialCreate = false}) {
   const [companies, setCompanies] = useState(initialCompanies);
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [selected, setSelected] = useState([]);
-  const [showAddForm, setShowAddForm] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(initialCreate);
   const [showFilters, setShowFilters] = useState(false);
   const [sortNewest, setSortNewest] = useState(true);
   const [form, setForm] = useState({ name: "", domain: "", phone: "", city: "", type: "Prospect", owner: "" });

@@ -1,0 +1,45 @@
+.wf-catalog .ma-banner { align-items: center; }
+.wf-preview {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  padding: 30px 10px;
+  background: radial-gradient(#c8c4ed 1px, transparent 1px) 0 0 / 16px 16px, #eeedff;
+  border-radius: 12px;
+}
+.wf-preview span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #cecce8;
+  border-radius: 10px;
+  padding: 13px 20px;
+  box-shadow: 0 3px 8px #39275a15;
+  font-weight: 600;
+}
+.wf-preview span + span::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 34px;
+  border-left: 2px dashed #8172c6;
+}
+.wf-preview svg { color: #6753b9; }
+.wf-catalog .ma-card { min-height: 278px; }
+.wf-symbols, .wf-tags { display: flex; align-items: center; gap: 5px; }
+.wf-symbols svg { width: 27px; height: 27px; padding: 6px; border-radius: 6px; background: #eee; }
+.wf-symbols svg:last-of-type { color: #00874d; background: #dcf3e4; }
+.wf-symbols svg[aria-label="AI"] { color: #d92785; background: #ffebf3; }
+.wf-symbols em { font: 700 11px system-ui; color: #6543a3; background: #f2edff; padding: 4px 7px; border-radius: 5px; }
+.wf-catalog .ma-card strong { margin-top: 16px; }
+.wf-catalog .ma-card small, .wf-catalog .ma-end p { color: #526071; }
+.wf-catalog small span { margin-left: 12px; }
+.wf-catalog .ma-description { line-height: 24px; }
+.wf-tags { margin-top: auto; flex-wrap: wrap; gap: 8px; }
+.wf-catalog .wf-tags b { padding: 2px 8px; }
+.wf-filter { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 24px 0 18px; }
+.wf-filter h2 { margin: 0; }
+.wf-filter select { font: inherit; color: inherit; border: 1px solid #bbb; background: white; padding: 9px 14px; border-radius: 9px; }

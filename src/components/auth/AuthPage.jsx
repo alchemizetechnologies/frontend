@@ -279,7 +279,7 @@ export default function AuthPage({ mode = "signup" }) {
             <p className="auth-note">Your account is securely saved to the database.</p>
 
             <p className="auth-terms">
-              By continuing, you acknowledge Alchemize Technologies&apos; <a href="#privacy">Privacy<br className="term-break" /> Policy</a> and agree to get occasional product updates and<br className="desktop-break" /> promotional emails.
+              By continuing, you acknowledge Alchemize Technologies&apos; <a href="/privacy-policy">Privacy<br className="term-break" /> Policy</a> and agree to get occasional product updates and<br className="desktop-break" /> promotional emails.
             </p>
             <p className="auth-switch">Have an account? <Link to="/login">Sign in</Link></p>
           </section>
@@ -342,8 +342,8 @@ export default function AuthPage({ mode = "signup" }) {
       </div>
       <footer className="auth-footer">
         <span>&copy;2026 Alchemize Technologies. All Rights Reserved.</span>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#cookies">Manage Cookies</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/manage-cookies">Manage Cookies</a>
       </footer>
     </main>
   );

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import './AgentHub.css';
 const features = [
  ['Define your agents. Then let them do the work.', 'Build custom agents tailored to your business, powered by everything alchemizetechnologies already knows about your customers. Run agents on a schedule or let your colleagues run them to help with one-off tasks. Control the context your agents can access, because the right access means better outputs. When we say custom, we mean it.'],
@@ -35,7 +35,16 @@ export default function AgentHub({onTalkToSales,onBuyNow}) {
  function send(e){e.preventDefault();if(!message.trim())return;setMessages(m=>[...m,{text:message,user:true},{text:'This is a local preview. Agent Hub helps you build, manage, and monitor AI agents. For account-specific questions, use Talk to Sales.',user:false}]);setMessage('');}
  return <div className="ahu-page" ref={root} onScroll={e=>setSticky(e.currentTarget.scrollTop>650)}>
  {sticky&&<div className="ahu-sticky"><span className="ahu-question"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3h15v12H8l-5 4zM18 7h3v14l-5-4h-5"/><path d="M8 7a2.5 2.5 0 1 1 4 2c-1 .6-1.5 1-1.5 2M10.5 13h.01"/></svg></span><div className="ahu-sticky-copy"><strong>Have questions?</strong><p>Our product expert can answer questions and tailor a solution for you.</p></div><div className="ahu-actions">{buttons()}</div></div>}
- <main className="ahu-main"><aside className="ahu-offer"><strong>Save up to 65% on Starter</strong><p>Smarter tools, lower price. Get special Starter pricing when you choose a monthly or annual subscription. New customers only. Select offers available for a limited time.</p></aside><section className="ahu-hero"><div><h1>Your AI agents, all in one place</h1><p>Managing AI agents across tools means losing track of what’s working. Agent Hub brings every AI agent together in one workspace, so you can track results, activate new ones, and build custom agents using your CRM data. From awareness to retention, your entire AI workforce, organized and ready.</p><p>Unlock this and more with Starter. Starting at ₹585/mo/seat.</p><div className="ahu-hero-buttons"><button className="ahu-primary" onClick={()=>action('Buy now')}>Buy now</button><button className="ahu-secondary" onClick={()=>action('Talk to Sales')}>Talk to Sales</button></div></div><div className="ahu-image-space" aria-hidden="true"/></section>
+ <main className="ahu-main"><aside className="ahu-offer"><strong>Save up to 65% on Starter</strong><p>Smarter tools, lower price. Get special Starter pricing when you choose a monthly or annual subscription. New customers only. Select offers available for a limited time.</p></aside><section className="ahu-hero"><div><h1>Your AI agents, all in one place</h1><p>Managing AI agents across tools means losing track of what’s working. Agent Hub brings every AI agent together in one workspace, so you can track results, activate new ones, and build custom agents using your CRM data. From awareness to retention, your entire AI workforce, organized and ready.</p><p>Unlock this and more with Starter. Starting at ₹585/mo/seat.</p><div className="ahu-hero-buttons"><button className="ahu-primary" onClick={()=>action('Buy now')}>Buy now</button><button className="ahu-secondary" onClick={()=>action('Talk to Sales')}>Talk to Sales</button></div></div><div className="ahu-activity" aria-label="Example agent activity">
+  <div><strong>Agent Hub</strong><small>Last 30 days</small></div>
+  <div><span>Revenue agent</span><small>16 hours</small></div>
+  <div><span>Prospecting agent</span><small>4 hours</small></div>
+  <div><span>Customer agent</span><small>12 hours</small></div>
+  <aside><small>Last 30 days &nbsp; &middot; &nbsp; Connected</small>
+    <strong>106</strong><small>Hours of account research</small>
+    <div>Company assists <b>12</b></div><div>Contact assists <b>25</b></div>
+  </aside>
+</div></section>
  <h2 className="ahu-intro">Start with agents made for your team, or build your own.</h2>
  {features.map(([title,desc],i)=><section key={title} className={'ahu-feature '+(i%2?'ahu-reverse':'')}><div className="ahu-image-space" aria-hidden="true"/><div><h3>{title}</h3>{desc.split("\n\n").map((part,j)=><p key={j}>{part}</p>)}</div></section>)}
  {table('Marketing Hub',marketingRows,true)}{table('Sales Hub',salesRows)}{table('Service Hub',serviceRows)}{table('Content Hub',contentRows)}{table('Data Hub',dataRows)}

@@ -140,7 +140,7 @@ export default function AccountReview() {
       </section>
 
       <footer className="onboarding-footer">
-        <a href="#cookies">Manage Cookies</a>
+        <a href="/manage-cookies">Manage Cookies</a>
       </footer>
     </main>
   );
