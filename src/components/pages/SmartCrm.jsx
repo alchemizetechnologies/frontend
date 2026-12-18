@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { plans, comparisonSections } from "../crm/smartCrmPlans";
 import Navbar from "../shared/Navbar";
 import "./Pricing.css";
 import "./SmartCrm.css";
@@ -7,90 +8,6 @@ import "./SmartCrm.css";
 const sidebarSections = [
   ["Platform Solutions", ["Customer Platform", "Free Tools", "Create a Bundle", "alchemizetechnologies for Marketers"]],
   ["Products", ["Smart CRM", "Marketing", "Sales", "Service", "Content", "Data", "Revenue", "Commerce Hub", "Operations Hub", "Breeze", "App Marketplace"]],
-];
-
-const plans = [
-  {
-    name: "Professional",
-    description: "Comprehensive customer relationship management tools for centralized data and process management",
-    price: "₹3,753",
-    oldPrice: "₹4,170/mo/seat",
-    credits: "3,000 alchemizetechnologies Credits",
-    includes: "Starter CRM features, plus:",
-    features: [
-      "Agent Hub",
-      "Teams",
-      "Custom reporting",
-      "Calculated properties",
-      "Standard CRM interface configuration",
-      "Duplicate management",
-    ],
-    billingToggle: true,
-  },
-  {
-    name: "Enterprise",
-    description: "Our most powerful customer relationship management tools for advanced customization and flexibility",
-    price: "₹6,250",
-    credits: "5,000 alchemizetechnologies Credits",
-    includes: "Smart CRM Professional, plus:",
-    features: [
-      "Custom objects",
-      "Standard sandbox account",
-      "Admin notifications management",
-      "Organize teams",
-      "Field-level permissions",
-      "Sensitive Data",
-    ],
-  },
-];
-
-const comparisonSections = [
-  {
-    title: "Unify Customer Data",
-    rows: [
-      ["Agent Hub", "check", "check"],
-      ["Intent signals", "check", "check"],
-      ["Custom properties", "1,000 custom properties per object.", "1,000 custom properties per object."],
-      ["Smart properties", "check", "check"],
-      ["Calculated properties", "40 calculated properties", "200 calculated properties"],
-      ["Field-level permissions", "-", "check"],
-      ["Contact enrichment", "check", "check"],
-      ["Object Tags", "50", "100"],
-      ["Data Agent", "check", "check"],
-      ["Data quality overview (Beta)", "Scan account for data quality issues daily.", "Scan account for data quality issues daily."],
-      ["Duplicate management", "check", "check"],
-      ["AI insights on CRM index pages (Beta)", "-", "check"],
-      ["Custom objects", "-", "Up to 10 object definitions and 1,000,000 total custom object records."],
-      ["Standard sandbox account", "-", "One standard sandbox. Import up to 200K records per type; enroll up to 100K records per day per sandbox."],
-      ["Custom events", "-", "Limited to 500 event definitions and 30 million completions per month."],
-      ["Sensitive Data", "-", "check"],
-    ],
-  },
-  {
-    title: "Unify Teams",
-    rows: [
-      ["Breeze Assistant", "check", "check"],
-      ["alchemizetechnologies Work (Beta)", "Full automation", "Full automation"],
-      ["Work Agents", "Full automation", "Full automation"],
-      ["Customer agent", "check", "check"],
-      ["Prospecting agent", "check", "check"],
-      ["Pipelines", "Up to 100 total pipelines per account across object types.", "Up to 350 total pipelines per account across object types."],
-      ["Repeating tasks", "check", "check"],
-      ["Shared inbox", "Up to 100 inboxes", "Up to 200 inboxes"],
-      ["Reporting dashboard", "75 dashboards, 50 reports per dashboard", "100 dashboards, 50 reports per dashboard"],
-      ["Custom reporting", "Up to 100 custom reports and 10 million events per custom reporting query", "Up to 500 custom reports and 100 million events per custom reporting query"],
-      ["Projects", "check", "check"],
-    ],
-  },
-  {
-    title: "Unify Tech Stack",
-    rows: [
-      ["CRM Import", "Up to 500 imports/day, 10M rows/day via UI, and 80M rows/day via API", "Up to 500 imports/day, 10M rows/day via UI, and 80M rows/day via API"],
-      ["Slack integration", "check", "check"],
-      ["Salesforce integration", "500 field mappings; 10,000 Salesforce owners; 1 account", "500 field mappings; 10,000 Salesforce owners; 1 account"],
-      ["Salesforce custom object sync", "-", "check"],
-    ],
-  },
 ];
 
 const faqs = [
@@ -246,16 +163,14 @@ export default function SmartCrm() {
           </div>
 
           <section className="integration-banner">
-            <h2>Works with the tools you already use.<br />2,000+ integrations.</h2>
+            <h2>Seamlessly integrate your apps</h2>
+            <p>Over 2,000 leading apps and web services available</p>
             <div className="integration-art" aria-hidden="true">
-              <span className="integration-logo slack">✣</span>
-              <span className="integration-logo zapier">zapier</span>
+              <span className="integration-logo">Microsoft Teams</span>
+              <span className="integration-logo">Zoom</span>
+              <span className="integration-logo zapier">Zapier</span>
+              <span className="integration-logo">Zendesk</span>
               <span className="integration-logo mailchimp">Mailchimp</span>
-              <span className="integration-logo ads">Google Ads</span>
-              <span className="integration-logo shopify">S</span>
-              <span className="integration-logo gmail">M</span>
-              
-              <span className="integration-logo salesforce">cloud</span>
             </div>
           </section>
 

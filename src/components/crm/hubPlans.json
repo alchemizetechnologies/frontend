@@ -1,0 +1,1198 @@
+{
+  "sales": {
+    "banner": [
+      "Manage your full revenue journey on one customer platform",
+      "Go from prospecting to payment faster. Buy Sales Hub, get Revenue Hub Professional for ₹4,752/mo/seat (was ₹7,920/mo/seat) or Enterprise for ₹8,190/mo/seat (was ₹11,700/mo/seat) when billed annually. New Sales Hub and Revenue Hub customers only.",
+      "Talk to Sales"
+    ],
+    "title": "Sales Hub",
+    "intro": "Close more deals and accelerate growth with powerful sales software",
+    "plans": [
+      {
+        "name": "Starter",
+        "description": "Essential marketing, sales, service, content, and data management software",
+        "annual": "₹585/mo/seat",
+        "monthly": "₹1,670/mo/seat",
+        "seats": [
+          "Includes all Starter products."
+        ],
+        "credits": "500 alchemizetechnologies Credits",
+        "includes": "Free tools, plus:",
+        "features": [
+          "Agent Hub",
+          "Agent Builder",
+          "Prospecting agent",
+          "Notetaker",
+          "Calling",
+          "Task queues",
+          "Intent signals",
+          "Inbound Agent (Beta)"
+        ],
+        "note": "*Discounts available for new customers only. Offer available for a limited time.",
+        "purchase": true,
+        "split": 0
+      },
+      {
+        "name": "Professional",
+        "description": "Comprehensive sales software to automate and scale your sales processes",
+        "annual": "₹7,497/mo/seat",
+        "monthly": "₹8,330/mo/seat",
+        "seats": [],
+        "credits": "3,000 alchemizetechnologies Credits",
+        "includes": "Sales Hub Starter, plus:",
+        "features": [
+          "Deal Progression (Beta)",
+          "Forecasting",
+          "Deal Plans (Beta)",
+          "Conversation intelligence",
+          "Sequences"
+        ],
+        "note": "*Cost shown does not include the required, one-time onboarding fee.",
+        "purchase": true,
+        "split": 0
+      },
+      {
+        "name": "Enterprise",
+        "description": "Our most powerful sales software for advanced control and flexibility",
+        "annual": "₹12,500/mo/seat",
+        "monthly": null,
+        "seats": [],
+        "credits": "5,000 alchemizetechnologies Credits",
+        "includes": "Sales Hub Professional, plus:",
+        "features": [
+          "Deal splits",
+          "Deal journey analytics",
+          "Lead Form Routing",
+          "Pipeline approvals for Deals",
+          "Standard sandbox account"
+        ],
+        "note": "*Cost shown does not include the required, one-time onboarding fee.",
+        "purchase": false,
+        "split": 0
+      }
+    ],
+    "catalog": [
+      {
+        "hub": "Build Pipeline",
+        "rows": [
+          [
+            "alchemizetechnologies mobile app"
+          ],
+          [
+            "1-to-1 email",
+            "alchemizetechnologies branding removed\talchemizetechnologies branding removed\talchemizetechnologies branding removed"
+          ],
+          [
+            "Canned snippets",
+            "Up to 5,000 snippets\tUp to 5,000 snippets\tUp to 5,000 snippets"
+          ],
+          [
+            "Email templates",
+            "Up to 10,000 email templates per account.\tUp to 10,000 email templates per account.\tUp to 10,000 email templates per account."
+          ],
+          [
+            "1:1 video messaging"
+          ],
+          [
+            "Sales email frequency controls"
+          ],
+          [
+            "Agent Hub"
+          ],
+          [
+            "Agent Builder",
+            "Build and deploy custom agents with simple automation tailored to your business.\tBuild and deploy custom agents with advanced automation and event-based triggers.\tBuild and deploy custom agents with advanced automation and event-based triggers."
+          ],
+          [
+            "Data Agent"
+          ],
+          [
+            "Prospecting agent"
+          ],
+          [
+            "Customer agent"
+          ],
+          [
+            "Live chat",
+            "Remove alchemizetechnologies branding\tRemove alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+          ],
+          [
+            "Conversational bots",
+            "Limited features\tAdditional features\tAdditional features"
+          ],
+          [
+            "Facebook Messenger integration",
+            "Remove alchemizetechnologies branding\tIncludes advanced Messenger bot branching and advanced reporting\tIncludes the ability to use code snippets for custom Messenger bot actions"
+          ],
+          [
+            "Calling",
+            "500 minutes\t3,000 minutes\t12,000 minutes"
+          ],
+          [
+            "alchemizetechnologies-provided phone numbers",
+            "1 phone number. Not supported in all countries.\tUp to 3 phone numbers. Not supported in all countries.\tUp to 5 phone numbers. Not supported in all countries."
+          ],
+          [
+            "Call transcription and coaching",
+            "750 hours of transcription per account per month.\t1,500 hours of transcription per account per month."
+          ],
+          [
+            "Coaching Playlists"
+          ],
+          [
+            "Interactive Voice Response"
+          ],
+          [
+            "Sales automation",
+            "Up to 50 workflows with restricted triggers and actions.\tUp to 300 fully customizable workflows.\tUp to 1,000 fully customizable workflows, with the ability to trigger sequences. Also includes quote-based workflows and workflow health monitoring."
+          ],
+          [
+            "ABM tools and automation"
+          ],
+          [
+            "LinkedIn Sales Navigator and CRM Sync integrations"
+          ],
+          [
+            "Lead scoring",
+            "Up to 5 scores.\tUp to 10 scores."
+          ],
+          [
+            "Sequences",
+            "5,000 sequences per account, and up to 500 email sends/user/day. LinkedIn actions require a Sales Navigator subscription.\t5,000 sequences per account, and up to 1,000 email sends/user/day. LinkedIn actions require a Sales Navigator subscription. Includes the ability to trigger sequences via workflows."
+          ],
+          [
+            "Inbound Agent (Beta)"
+          ]
+        ]
+      },
+      {
+        "hub": "Close Deals",
+        "rows": [
+          [
+            "Pipelines",
+            "Up to 15 total pipelines per account across object types.\tUp to 100 total pipelines per account across object types.\tUp to 350 total pipelines per account across object types."
+          ],
+          [
+            "Deal Summaries"
+          ],
+          [
+            "Deal Progression (Beta)"
+          ],
+          [
+            "Pipeline approvals for Deals"
+          ],
+          [
+            "Deal splits"
+          ],
+          [
+            "Deal Plans (Beta)"
+          ],
+          [
+            "Meeting scheduling",
+            "1,000 personal & team meetings links",
+            "Remove alchemizetechnologies branding\t1,000 personal & team meetings links",
+            "Remove alchemizetechnologies branding\t1,000 personal & team meetings links",
+            "Remove alchemizetechnologies branding"
+          ],
+          [
+            "Lead Form Routing"
+          ],
+          [
+            "Reporting dashboard",
+            "30 dashboards, 50 reports per dashboard\t75 dashboards, 50 reports per dashboard\t100 dashboards, 50 reports per dashboard"
+          ],
+          [
+            "Sales analytics"
+          ],
+          [
+            "Custom reporting",
+            "Up to 100 custom reports and 10 million events per custom reporting query\tUp to 500 custom reports and 100 million events per custom reporting query"
+          ],
+          [
+            "Deal journey analytics",
+            "Each report can include up to 10 stages and 10 unique steps, and is limited to 36 months of data or 20 million events (whichever comes first)."
+          ],
+          [
+            "Goals",
+            "Limited features\tTemplate goals\tTemplate and custom goals"
+          ],
+          [
+            "Custom Signals (Beta)"
+          ],
+          [
+            "Forecasting",
+            "Default and custom forecasting and reporting\tDefault and custom forecasting and reporting, including forecasting across team hierarchies."
+          ],
+          [
+            "Notetaker"
+          ],
+          [
+            "Meeting prep and recap"
+          ],
+          [
+            "Conversation intelligence",
+            "Includes tracked terms."
+          ],
+          [
+            "Playbooks",
+            "Create up to 5 playbooks, and capture notes in playbooks\tCreate up to 5,000 playbooks. Embed properties or capture notes in playbooks."
+          ],
+          [
+            "alchemizetechnologies Work (Beta)",
+            "Limited automation\tFull automation\tFull automation"
+          ]
+        ]
+      }
+    ]
+  },
+  "service": {
+    "banner": [
+      "14-day unlimited free access to customer agent",
+      "When you purchase at least 1 Service Professional or Enterprise Seat, use customer agent free for 14 days. No restrictions on the number of messages of features. Completely free for 14 days.",
+      "Talk to Sales"
+    ],
+    "title": "Service Hub",
+    "intro": "Delight customers and grow your business with customer service software",
+    "plans": [
+      {
+        "name": "Starter",
+        "description": "Essential marketing, sales, service, content, and data management software",
+        "annual": "₹585/mo/seat",
+        "monthly": "₹1,670/mo/seat",
+        "seats": [
+          "Includes all Starter products."
+        ],
+        "credits": "500 alchemizetechnologies Credits",
+        "includes": "Free tools with increased limits, plus remove alchemizetechnologies branding from:",
+        "features": [
+          "Live chat",
+          "Agent Hub",
+          "Agent Builder",
+          "Ticketing",
+          "Calling",
+          "Meeting scheduling",
+          "Customer agent"
+        ],
+        "note": "*Discounts available for new customers only. Offer available for a limited time.",
+        "purchase": true,
+        "split": 1
+      },
+      {
+        "name": "Professional",
+        "description": "Comprehensive help desk and customer success software to scale support and drive retention",
+        "annual": "₹7,497/mo/seat",
+        "monthly": "₹8,330/mo/seat",
+        "seats": [],
+        "credits": "3,000 alchemizetechnologies Credits",
+        "includes": "Service Hub Starter, plus:",
+        "features": [
+          "Help Desk Workspace",
+          "Customer success workspace",
+          "Knowledge base",
+          "Customer portal",
+          "Customer feedback surveys",
+          "Notetaker capture and recap"
+        ],
+        "note": "*Cost shown does not include the required, one-time onboarding fee.",
+        "purchase": true,
+        "split": 0
+      },
+      {
+        "name": "Enterprise",
+        "description": "Our most powerful help desk and customer success software with advanced routing and enterprise-grade controls",
+        "annual": "₹12,500/mo/seat",
+        "monthly": null,
+        "seats": [],
+        "credits": "5,000 alchemizetechnologies Credits",
+        "includes": "Service Hub Professional, plus:",
+        "features": [
+          "Conditional SLAs",
+          "Customer journey analytics",
+          "Skill-based Routing",
+          "Capacity Limits",
+          "Standard sandbox account"
+        ],
+        "note": "*Cost shown does not include the required, one-time onboarding fee.",
+        "purchase": false,
+        "split": 0
+      }
+    ],
+    "catalog": [
+      {
+        "hub": "Scale Support",
+        "rows": [
+          [
+            "Live chat",
+            "Remove alchemizetechnologies branding\tRemove alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+          ],
+          [
+            "Conversational bots",
+            "Limited features\tAdditional features\tAdditional features"
+          ],
+          [
+            "Facebook Messenger integration",
+            "Remove alchemizetechnologies branding\tIncludes advanced Messenger bot branching and advanced reporting\tIncludes the ability to use code snippets for custom Messenger bot actions"
+          ],
+          [
+            "Capacity Limits",
+            "Up to 99 active chats"
+          ],
+          [
+            "Logged-in visitor identification"
+          ],
+          [
+            "Inbound Agent (Beta)"
+          ],
+          [
+            "Ticketing"
+          ],
+          [
+            "Calling",
+            "500 minutes\t3,000 minutes\t12,000 minutes"
+          ],
+          [
+            "alchemizetechnologies-provided phone numbers",
+            "1 phone number. Not supported in all countries.\tUp to 3 phone numbers. Not supported in all countries.\tUp to 5 phone numbers. Not supported in all countries."
+          ],
+          [
+            "Call transcription and coaching",
+            "750 hours of transcription per account per month.\t1,500 hours of transcription per account per month."
+          ],
+          [
+            "Interactive Voice Response"
+          ],
+          [
+            "Agent Hub"
+          ],
+          [
+            "Agent Builder",
+            "Build and deploy custom agents with simple automation tailored to your business.\tBuild and deploy custom agents with advanced automation and event-based triggers.\tBuild and deploy custom agents with advanced automation and event-based triggers."
+          ],
+          [
+            "Customer agent"
+          ],
+          [
+            "Prospecting agent"
+          ],
+          [
+            "Data Agent"
+          ],
+          [
+            "Knowledge Base Agent (Beta)"
+          ],
+          [
+            "Help Desk Workspace"
+          ],
+          [
+            "Custom Channels API"
+          ],
+          [
+            "Help Desk Spaces"
+          ],
+          [
+            "Macros",
+            "500 macros\t1,500 macros"
+          ],
+          [
+            "WhatsApp integration",
+            "Up to 1,000 messages per month\tUp to 1,000 messages per month"
+          ],
+          [
+            "Skill-based Routing"
+          ],
+          [
+            "Reply Recommendations"
+          ],
+          [
+            "Quality assurance score (Beta)",
+            "Unavailable for Sensitive Data accounts due to additional legal, compliance, and AI-processing requirements."
+          ],
+          [
+            "Customer experience score (Beta)",
+            "Unavailable for Sensitive Data accounts due to additional legal, compliance, and AI-processing requirements."
+          ],
+          [
+            "Handoff Summaries (Beta)"
+          ],
+          [
+            "SLAs"
+          ],
+          [
+            "Conditional SLAs"
+          ],
+          [
+            "Knowledge base",
+            "1 knowledge base per account with up to 2,000 articles.\t25 knowledge bases per account with up to 10,000 total articles."
+          ],
+          [
+            "Knowledge base single sign-on",
+            "Up to 2 access groups for private knowledge base (limit shared with customer portal).\tUp to 100 access groups for private knowledge base (limit shared with customer portal)."
+          ],
+          [
+            "Reporting dashboard",
+            "30 dashboards, 50 reports per dashboard\t75 dashboards, 50 reports per dashboard\t100 dashboards, 50 reports per dashboard"
+          ],
+          [
+            "Service analytics"
+          ],
+          [
+            "Insights dashboard"
+          ],
+          [
+            "Customer journey analytics",
+            "Each report can include up to 15 stages (with 1-5 events per stage, up to a max of 15 unique events) and is limited to 60 months of data or 20 million events (whichever comes first)."
+          ]
+        ]
+      },
+      {
+        "hub": "Drive Retention",
+        "rows": [
+          [
+            "1-to-1 email",
+            "alchemizetechnologies branding removed\talchemizetechnologies branding removed\talchemizetechnologies branding removed"
+          ],
+          [
+            "Canned snippets",
+            "Up to 5,000 snippets\tUp to 5,000 snippets\tUp to 5,000 snippets"
+          ],
+          [
+            "Email templates",
+            "Up to 10,000 email templates per account.\tUp to 10,000 email templates per account.\tUp to 10,000 email templates per account."
+          ],
+          [
+            "1:1 video messaging"
+          ],
+          [
+            "Meeting scheduling",
+            "1,000 personal & team meetings links",
+            "Remove alchemizetechnologies branding\t1,000 personal & team meetings links",
+            "Remove alchemizetechnologies branding\t1,000 personal & team meetings links",
+            "Remove alchemizetechnologies branding"
+          ],
+          [
+            "Notetaker"
+          ],
+          [
+            "Customer success workspace"
+          ],
+          [
+            "Health Scores",
+            "50 scores\t50 scores"
+          ],
+          [
+            "Handoff briefing"
+          ],
+          [
+            "alchemizetechnologies Work (Beta)",
+            "Limited automation\tFull automation\tFull automation"
+          ],
+          [
+            "Customer feedback surveys",
+            "50 NPS surveys, 50 CES surveys, and 100 CSAT surveys\t50 NPS surveys, 50 CES surveys, and 100 CSAT surveys"
+          ],
+          [
+            "Feedback Topics",
+            "This feature does not use alchemizetechnologies Credits at this time.\tThis feature does not use alchemizetechnologies Credits at this time."
+          ],
+          [
+            "Post-chat feedback"
+          ],
+          [
+            "Custom surveys",
+            "100 custom surveys. Add unlimited questions, use diverse question types (star ratings, radio select, text fields), and easily share your survey as a link in an email.\t100 custom surveys. Add unlimited questions, use diverse question types (star ratings, radio select, text fields), and easily share your survey as a link in an email."
+          ],
+          [
+            "Goals",
+            "Template goals\tTemplate and custom goals"
+          ],
+          [
+            "Conversation intelligence",
+            "Includes tracked terms."
+          ],
+          [
+            "Coaching Playlists"
+          ],
+          [
+            "Playbooks",
+            "Create up to 5 playbooks, and capture notes in playbooks\tCreate up to 5,000 playbooks. Embed properties or capture notes in playbooks."
+          ],
+          [
+            "Forecasting",
+            "Default and custom forecasting and reporting\tDefault and custom forecasting and reporting, including forecasting across team hierarchies."
+          ],
+          [
+            "Sequences",
+            "5,000 sequences per account, and up to 500 email sends/user/day.\t5,000 sequences per account, and up to 1,000 email sends/user/day. Includes the ability to trigger sequences via workflows."
+          ],
+          [
+            "Custom events",
+            "Limited to 500 event definitions and 30 million completions per month."
+          ],
+          [
+            "Product Usage Tracking (Beta)",
+            "10 activation or usage events per portal.\t10 activation or usage events per portal."
+          ]
+        ]
+      }
+    ]
+  },
+  "content": {
+    "banner": [
+      "Save up to 65% on Starter",
+      "Smarter tools, lower price. Get special Starter pricing when you choose a monthly or annual subscription. New customers only. Select offers available for a limited time.",
+      "Buy now"
+    ],
+    "title": "Content Hub",
+    "intro": "Create and manage content that fuels the entire customer journey",
+    "plans": [
+      {
+        "name": "Starter",
+        "description": "Essential marketing, sales, service, content, and data management software",
+        "annual": "₹585/mo/seat",
+        "monthly": "₹1,670/mo/seat",
+        "seats": [
+          "Includes all Starter products."
+        ],
+        "credits": "500 alchemizetechnologies Credits",
+        "includes": "Free tools with increased limits, plus remove alchemizetechnologies branding from:",
+        "features": [
+          "Website pages",
+          "Landing pages",
+          "Live chat",
+          "Agent Hub",
+          "Blog",
+          "Content library",
+          "Drag-and-drop editor",
+          "Cookie Management Tools",
+          "Design manager"
+        ],
+        "note": "*Discounts available for new customers only. Offer available for a limited time.",
+        "purchase": true,
+        "split": 3
+      },
+      {
+        "name": "Professional",
+        "description": "Comprehensive content marketing software to leverage and scale results from content",
+        "annual": "₹37,530/mo",
+        "monthly": "₹41,700/mo",
+        "seats": [
+          "Includes 3 Core Seats",
+          "Additional Core Seats start at ₹3,753/mo"
+        ],
+        "credits": "3,000 alchemizetechnologies Credits",
+        "includes": "Content Hub Starter, plus:",
+        "features": [
+          "Memberships",
+          "Smart content for pages",
+          "A/B testing",
+          "Content remix (Beta)",
+          "Video creation & editing"
+        ],
+        "purchase": true,
+        "split": 0
+      },
+      {
+        "name": "Enterprise",
+        "description": "Our most powerful content marketing software for advanced control and flexibility",
+        "annual": "₹125,000/mo",
+        "monthly": null,
+        "seats": [
+          "Includes 5 Core Seats",
+          "Additional Core Seats start at ₹6,250/mo"
+        ],
+        "credits": "5,000 alchemizetechnologies Credits",
+        "includes": "Content Hub Professional, plus:",
+        "features": [
+          "Activity logging",
+          "Content Sync (Beta)",
+          "Organize teams",
+          "Multisites",
+          "Limit access to content and data",
+          "Content Approvals",
+          "Serverless functions"
+        ],
+        "purchase": true,
+        "split": 0
+      }
+    ],
+    "catalog": [
+      {
+        "hub": "Create Content",
+        "rows": [
+          [
+            "Agent Hub"
+          ],
+          [
+            "Agent Builder",
+            "Build and deploy custom agents with simple automation tailored to your business.\tBuild and deploy custom agents with advanced automation and event-based triggers.\tBuild and deploy custom agents with advanced automation and event-based triggers."
+          ],
+          [
+            "Prospecting agent"
+          ],
+          [
+            "Data Agent"
+          ],
+          [
+            "Customer agent"
+          ],
+          [
+            "Ad management",
+            "3 connected accounts. Advanced website audiences. 2 contact and company list audiences. 5 ad conversion events.\t500 connected accounts. 5 contact and company list audiences. 50 ad conversion events.\t500 connected accounts. 15 contact and company list audiences. 100 ad conversion events."
+          ],
+          [
+            "AI assistants"
+          ],
+          [
+            "AI image generator"
+          ],
+          [
+            "Blog",
+            "One blog on the same subdomain as your website. Includes 10K blog posts, up to 20 authors, and 50 tags. Remove alchemizetechnologies branding.\tUp to 100 blogs on unlimited subdomains. Includes 10K blog posts, up to 2K authors, and 5K tags. Remove alchemizetechnologies branding.\tUp to 100 blogs on unlimited subdomains. Includes 10K blog posts, up to 2K authors, and 5K tags. Remove alchemizetechnologies branding."
+          ],
+          [
+            "Built-in AMP (Accelerated Mobile Pages) support for blogs"
+          ],
+          [
+            "CTAs",
+            "Does not include custom targeting by device type, country, referral URL, etc.\tIncludes custom targeting by device type, country, referral URL, and more.\tIncludes custom targeting by device type, country, referral URL, and more."
+          ],
+          [
+            "Landing pages",
+            "Up to 30 total landing pages. Includes custom templates. Remove alchemizetechnologies branding.\tUp to 10K landing pages. Includes custom templates, smart content for personalization, A/B testing, adaptive testing, and SEO recommendations. Remove alchemizetechnologies branding. (Note: Dynamic pages don't count against your landing page limit.)\tUp to 10K landing pages. Includes custom templates, smart content for personalization, A/B testing, adaptive testing, and SEO recommendations. Remove alchemizetechnologies branding. (Note: Dynamic pages don't count against your landing page limit.)"
+          ],
+          [
+            "Live chat",
+            "Remove alchemizetechnologies branding\tRemove alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+          ],
+          [
+            "Conversational bots",
+            "Additional features\tAdditional features\tAdditional features"
+          ],
+          [
+            "Facebook Messenger integration",
+            "Remove alchemizetechnologies branding\tIncludes advanced Messenger bot branching and advanced reporting\tIncludes the ability to use code snippets for custom Messenger bot actions"
+          ],
+          [
+            "Logged-in visitor identification"
+          ],
+          [
+            "Draggable chat widget"
+          ],
+          [
+            "Inbound Agent (Beta)"
+          ],
+          [
+            "Website pages",
+            "Up to 30 total website pages.",
+            "Remove alchemizetechnologies branding.\tUp to 10K website pages. Includes smart content for personalization, A/B testing, adaptive testing, and SEO recommendations. Remove alchemizetechnologies branding. (Note: Dynamic pages do not count against your website page limit.)\tUp to 10K website pages. Includes smart content for personalization, A/B testing, adaptive testing, and SEO recommendations. Remove alchemizetechnologies branding. (Note: Dynamic pages do not count against your website page limit.)"
+          ],
+          [
+            "99.95% measured uptime"
+          ],
+          [
+            "Advanced menus",
+            "Applies to website pages and blog posts. Does not include landing pages.\tApplies to website pages and blog posts. Does not include landing pages.\tApplies to website pages and blog posts. Does not include landing pages."
+          ],
+          [
+            "Apex hosting and redirects"
+          ],
+          [
+            "Automatically-generated XML sitemap"
+          ],
+          [
+            "Cookie Management Tools",
+            "Create up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove alchemizetechnologies branding.\tCreate up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove alchemizetechnologies branding.\tCreate up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove alchemizetechnologies branding."
+          ],
+          [
+            "Connect a custom domain"
+          ],
+          [
+            "Custom domain security settings"
+          ],
+          [
+            "Design manager"
+          ],
+          [
+            "Drag-and-drop editor"
+          ],
+          [
+            "Local website development"
+          ],
+          [
+            "Mobile optimization"
+          ],
+          [
+            "Premium hosting"
+          ],
+          [
+            "Site export"
+          ],
+          [
+            "Website structure import"
+          ],
+          [
+            "Content staging"
+          ],
+          [
+            "Site tree"
+          ],
+          [
+            "Code alerts"
+          ],
+          [
+            "Multisites",
+            "Includes your core domain plus 9 additional root domains."
+          ],
+          [
+            "Content library",
+            "Includes content library module. Remove alchemizetechnologies branding.\tIncludes content library module, plus the ability to gate your content library behind a login. Remove alchemizetechnologies branding.\tIncludes content library module, plus the ability to gate your content library behind a login. Remove alchemizetechnologies branding."
+          ],
+          [
+            "URL mappings"
+          ],
+          [
+            "Smart content for pages"
+          ],
+          [
+            "Content embed",
+            "Up to 3 blocks per page.\tUp to 3 blocks per page."
+          ],
+          [
+            "A/B testing"
+          ],
+          [
+            "Adaptive testing",
+            "Test up to 5 page variations at a time.\tTest up to 5 page variations at a time."
+          ],
+          [
+            "AI translation",
+            "Automatically translate content.\tAutomatically translate content."
+          ],
+          [
+            "Video creation & editing"
+          ],
+          [
+            "Multi-language content creation",
+            "Up to 50 alchemizetechnologies-supported languages\tUnlimited alchemizetechnologies-supported languages\tUnlimited alchemizetechnologies-supported languages"
+          ],
+          [
+            "Content Sync (Beta)"
+          ]
+        ]
+      },
+      {
+        "hub": "Manage Content",
+        "rows": [
+          [
+            "Reporting dashboard",
+            "30 dashboards, 50 reports per dashboard\t75 dashboards, 50 reports per dashboard\t100 dashboards, 50 reports per dashboard"
+          ],
+          [
+            "Website traffic analytics",
+            "Standard web analytics dashboard\tCustomizable website traffic analytics\tCustomizable website traffic analytics"
+          ],
+          [
+            "Contact create attribution",
+            "Track up to 10,000 logged contact interactions\tTrack up to 10,000 logged contact interactions"
+          ],
+          [
+            "SEO analytics"
+          ],
+          [
+            "Google Search Console integration"
+          ],
+          [
+            "SEO recommendations & optimizations",
+            "Basic recommendations.\tAdvanced recommendations, full site auditing, and topics.\tAdvanced recommendations, full site auditing, and topics."
+          ],
+          [
+            "HubDB"
+          ],
+          [
+            "Dynamic pages"
+          ],
+          [
+            "Memberships",
+            "Up to 2 access groups.\tUp to 100 access groups."
+          ],
+          [
+            "Member blog",
+            "Up to 2 access groups.\tUp to 100 access groups."
+          ],
+          [
+            "Password-protected pages"
+          ],
+          [
+            "Video hosting & management",
+            "Up to 150 videos\tUp to 500 videos"
+          ],
+          [
+            "Content Approvals"
+          ],
+          [
+            "Serverless functions"
+          ]
+        ]
+      }
+    ]
+  },
+  "revenue": {
+    "banner": [
+      "Manage your full revenue journey on one customer platform",
+      "Go from prospecting to payment faster. Buy Sales Hub, get Revenue Hub Professional for ₹4,752/mo/seat (was ₹7,920/mo/seat) or Enterprise for ₹8,190/mo/seat (was ₹11,700/mo/seat) when billed annually. New Sales Hub and Revenue Hub customers only.",
+      "Talk to Sales"
+    ],
+    "title": "Revenue Hub",
+    "intro": "Connect quoting, billing, and payments in one place — so every team works from the same revenue picture. Unlock quoting with Professional and Enterprise.",
+    "plans": [
+      {
+        "name": "Professional",
+        "description": "Everything your sales team needs to create AI-powered quotes in minutes and close deals faster.",
+        "annual": "₹7,087/mo/seat",
+        "monthly": "₹7,920/mo/seat",
+        "seats": [],
+        "credits": "3,000 alchemizetechnologies Credits",
+        "includes": "Includes:",
+        "features": [
+          "Agent Hub",
+          "Standard quote approvals",
+          "Single-page quote editor",
+          "AI-generated quotes",
+          "Quote templates",
+          "Quote workflows",
+          "e-signature",
+          "Tiered pricing",
+          "Automated sales tax"
+        ],
+        "purchase": true,
+        "split": 0
+      },
+      {
+        "name": "Enterprise",
+        "description": "Everything your sales team needs to create AI-powered quotes with advanced approvals that comply with your business rules.",
+        "annual": "₹11,700/mo/seat",
+        "monthly": null,
+        "seats": [],
+        "credits": "5,000 alchemizetechnologies Credits",
+        "includes": "Professional, plus increased limits",
+        "features": [
+          "e-signature",
+          "Advanced quote approvals",
+          "Quote Rules"
+        ],
+        "purchase": false,
+        "split": 0
+      }
+    ],
+    "catalog": [
+      {
+        "hub": "Quote without delay",
+        "rows": [
+          [
+            "Agent Hub"
+          ],
+          [
+            "Agent Builder",
+            "Build and deploy custom agents with advanced automation and event-based triggers.\tBuild and deploy custom agents with advanced automation and event-based triggers."
+          ],
+          [
+            "Revenue Agent (Beta)"
+          ],
+          [
+            "Prospecting agent"
+          ],
+          [
+            "Data Agent"
+          ],
+          [
+            "Product library",
+            "Up to 15 million products\tUp to 15 million products"
+          ],
+          [
+            "Price Books"
+          ],
+          [
+            "Flat rate pricing"
+          ],
+          [
+            "Products API"
+          ],
+          [
+            "Tax rates"
+          ],
+          [
+            "Tiered pricing"
+          ],
+          [
+            "Quotes"
+          ],
+          [
+            "Quote templates"
+          ],
+          [
+            "Custom coded quote modules"
+          ],
+          [
+            "AI-generated quotes"
+          ],
+          [
+            "Single-page quote editor"
+          ],
+          [
+            "Quote activity tracking"
+          ],
+          [
+            "Password-protected quotes"
+          ],
+          [
+            "Quote workflows"
+          ],
+          [
+            "Quote reporting"
+          ],
+          [
+            "Signable quote attachments"
+          ],
+          [
+            "Standard quote approvals",
+            "Up to 10 approvers\tUp to 10 approvers"
+          ],
+          [
+            "Advanced quote approvals",
+            "Up to 10 approvers and up to 5 approval steps. Users with workflow permissions can create and edit approvals, but cannot enable them without a Revenue Seat."
+          ],
+          [
+            "Quote Rules",
+            "The rules engine supports four main types of rules to help guide reps and ensure quotes are accurate: (1) Incompatibility rules – prevent products that should never be sold together from being added to the same quote (2) Compatibility rules – ensure products that must be sold together are included (3) Pricing rules (min/max thresholds) – enforce discount limits or pricing boundaries to protect margins (4) Quantity rules (min/max thresholds) – control minimum or maximum quantities and trigger requirements based on volume."
+          ],
+          [
+            "Serverless functions"
+          ],
+          [
+            "e-signature",
+            "25 signatures per user per account per month. Purchase the E-signature Limit Increase for more volume.\t50 signatures per user per account per month. Purchase the E-signature Limit Increase for more volume."
+          ]
+        ]
+      },
+      {
+        "hub": "Bill with confidence",
+        "rows": [
+          [
+            "Contracts"
+          ],
+          [
+            "Orders"
+          ],
+          [
+            "Invoices"
+          ],
+          [
+            "Automated invoice reminders"
+          ],
+          [
+            "Revenue custom domains — invoices",
+            "alchemizetechnologies payments account required for invoice checkout functionality.\talchemizetechnologies payments account required for invoice checkout functionality."
+          ],
+          [
+            "Credit memos (Beta)"
+          ],
+          [
+            "AI Invoice Prioritization"
+          ],
+          [
+            "Automated sales tax"
+          ],
+          [
+            "Revenue analytics suite"
+          ],
+          [
+            "Simple revenue reporting"
+          ],
+          [
+            "Custom revenue reporting"
+          ],
+          [
+            "Subscriptions"
+          ],
+          [
+            "Subscription Retries"
+          ],
+          [
+            "Xero integration (Beta)"
+          ],
+          [
+            "QuickBooks Online Integration"
+          ]
+        ]
+      },
+      {
+        "hub": "Collect payments",
+        "rows": [
+          [
+            "Billing Portal"
+          ],
+          [
+            "B2B Checkout"
+          ],
+          [
+            "Default checkout fees"
+          ],
+          [
+            "Stored payment methods"
+          ],
+          [
+            "alchemizetechnologies payments"
+          ],
+          [
+            "alchemizetechnologies capital financing — powered by Stripe"
+          ],
+          [
+            "Stripe payment processing",
+            "Available to customers with an integrated Stripe account.\tAvailable to customers with an integrated Stripe account."
+          ],
+          [
+            "Payment links",
+            "Available to customers with a connected payments account\tAvailable to customers with a connected payments account"
+          ],
+          [
+            "Revenue custom domains — payment links",
+            "alchemizetechnologies payments account required.\talchemizetechnologies payments account required."
+          ]
+        ]
+      }
+    ]
+  },
+  "data": {
+    "banner": [
+      "Save up to 65% on Starter",
+      "Smarter tools, lower price. Get special Starter pricing when you choose a monthly or annual subscription. New customers only. Select offers available for a limited time.",
+      "Buy now"
+    ],
+    "title": "Data Hub",
+    "intro": "Everything you need to connect your apps, sync and clean customer data, and automate business processes.",
+    "plans": [
+      {
+        "name": "Starter",
+        "description": "Essential marketing, sales, service, content, and data management software",
+        "annual": "₹585/mo/seat",
+        "monthly": "₹1,670/mo/seat",
+        "seats": [
+          "Includes all Starter products."
+        ],
+        "credits": "500 alchemizetechnologies Credits",
+        "includes": "Free tools, plus:",
+        "features": [
+          "Data sync",
+          "Custom field mappings",
+          "AI-powered data formatting recommendations",
+          "Company enrichment",
+          "Contact enrichment"
+        ],
+        "note": "*Discounts available for new customers only. Offer available for a limited time.",
+        "purchase": true,
+        "split": 0
+      },
+      {
+        "name": "Professional",
+        "description": "Comprehensive data management software to automate and scale processes",
+        "annual": "₹60,030/mo",
+        "monthly": "₹66,700/mo",
+        "seats": [
+          "Includes 1 Core Seat",
+          "Additional Core Seats start at ₹3,753/mo"
+        ],
+        "credits": "5,000 alchemizetechnologies Credits",
+        "includes": "Data Hub Starter, plus:",
+        "features": [
+          "Agent Hub",
+          "Data studio (Beta)",
+          "Data quality overview (Beta)",
+          "Data quality automation",
+          "Bulk duplicate management",
+          "Programmable automation"
+        ],
+        "purchase": true
+      },
+      {
+        "name": "Enterprise",
+        "description": "Our most powerful data management software for advanced control and flexibility",
+        "annual": "₹167,000/mo",
+        "seats": [
+          "Includes 1 Core Seat",
+          "Additional Core Seats start at ₹6,250/mo"
+        ],
+        "credits": "10,000 alchemizetechnologies Credits",
+        "includes": "Data Hub Professional, plus:",
+        "features": [
+          "Data Warehouse Integrations",
+          "Standard sandbox account",
+          "Custom objects"
+        ]
+      }
+    ],
+    "catalog": [
+      {
+        "hub": "Combine Data",
+        "rows": [
+          [
+            "Agent Hub"
+          ],
+          [
+            "Agent Builder",
+            "Build and deploy custom agents with simple automation tailored to your business.\tBuild and deploy custom agents with advanced automation and event-based triggers.\tBuild and deploy custom agents with advanced automation and event-based triggers."
+          ],
+          [
+            "Prospecting agent"
+          ],
+          [
+            "Data Agent"
+          ],
+          [
+            "Customer agent"
+          ],
+          [
+            "Data studio (Beta)",
+            "—\tThis feature uses alchemizetechnologies Credits.\tThis feature uses alchemizetechnologies Credits."
+          ],
+          [
+            "Data Warehouse Integrations"
+          ],
+          [
+            "Data sync"
+          ]
+        ]
+      },
+      {
+        "hub": "Enhance Data",
+        "rows": [
+          [
+            "Data quality automation"
+          ],
+          [
+            "Data quality overview (Beta)",
+            "Scan account for data quality issues daily.\tScan account for data quality issues in real time.\tScan account for data quality issues in real time."
+          ],
+          [
+            "Data health trends"
+          ],
+          [
+            "Duplicate management"
+          ],
+          [
+            "Bulk duplicate management"
+          ],
+          [
+            "Programmable automation"
+          ],
+          [
+            "Scheduled workflow triggers"
+          ],
+          [
+            "Webhook workflow triggers",
+            "—\tCreate up to 10 webhook triggers for use in workflows\tCreate up to 100 webhook triggers for use in workflows"
+          ]
+        ]
+      }
+    ]
+  }
+}

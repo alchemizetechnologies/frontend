@@ -155,84 +155,48 @@
 .acp-sidebar nav button.acp-sub { padding-left: 24px; color: #64747a; }
 .acp-sidebar nav button.acp-sub.selected { padding-left: 21px; }
 .acp-profile-main {
-  max-width: 1040px;
-  padding: 26px clamp(24px, 4vw, 54px) 52px;
-  background: #f4f7f7;
+  max-width: none;
+  padding: 20px 32px 40px;
+  background: white;
+  color: #213343;
 }
-.acp-profile-main > h1 {
-  margin-bottom: 20px;
-  color: #20343b;
-  font-size: 26px;
-  letter-spacing: -.025em;
+.acp-profile-main > h1 { font-size: 24px; font-weight: 600; }
+.acp-profile-tabs { overflow-x: auto; }
+.acp-profile-tabs > button {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 clamp(14px, 2vw, 28px);
+  background: #f5f5f5;
+  border-color: #ccc;
+  font-weight: 500;
 }
-.acp-profile-tabs { min-height: 48px; border-bottom-color: #d5dfde; }
-.acp-profile-tabs > button, .acp-more-tab-wrap > button {
-  min-width: 112px;
-  border-color: #d5dfde;
-  background: #edf1f1;
-  color: #5a6a6f;
-  font-weight: 600;
+.acp-profile-tabs > button + button { border-left: 0; }
+.acp-profile-tabs > button:last-child { border-radius: 0 6px 0 0; }
+.acp-profile-tabs > button:hover { background: #eee; }
+.acp-profile-tabs > button.active { background: white; color: inherit; font-weight: 700; }
+.acp-profile-tabs > button.active::after { display: none; }
+.acp-profile-note { color: inherit; font-size: 14px; }
+.acp-profile-main .acp-profile-section { padding: 0; margin-bottom: 32px; }
+.acp-profile-section h2 { font-size: 20px; margin-bottom: 2px; }
+.acp-profile-section > p { color: inherit; font-size: 14px; }
+.acp-profile-avatar-row { margin: 30px 0; font-size: 14px; font-weight: 700; }
+.acp-profile-avatar-row .acp-profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-top: 6px;
+  background: #ebebeb;
+  color: #333;
 }
-.acp-profile-tabs > button:hover, .acp-more-tab-wrap > button:hover { background: #f7f9f9; color: #334a4e; }
-.acp-profile-tabs > button.active, .acp-more-tab-wrap > button.active {
-  background: #fff;
-  color: #206e65;
-}
-.acp-profile-note {
-  margin: 0 0 20px !important;
-  padding: 14px 16px;
-  border: 1px solid #d9e8e4;
-  border-left: 3px solid #389b8d;
-  border-radius: 0 9px 9px 0;
-  background: #eef6f4;
-  color: #4b6362;
-  font-size: 13px;
-}
-.acp-profile-section {
-  margin: 0 0 18px;
-  padding: 23px 24px 25px;
-  border: 1px solid #e0e7e6;
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 7px 22px -20px rgba(28, 54, 59, .32);
-}
-.acp-profile-section + .acp-profile-section { padding-top: 23px; }
-.acp-profile-section h2 { color: #263e43; font-size: 18px; }
-.acp-profile-section > p { color: #718086; font-size: 13px; }
-.acp-profile-avatar-row {
-  margin: 20px 0 23px;
-  padding: 16px 0 19px;
-  border-bottom: 1px solid #edf1f0;
-}
-.acp-profile-avatar {
-  width: 76px; height: 76px;
-  border: 3px solid #f2f7f6;
-  background: linear-gradient(145deg, #dcece8, #edf2f2);
-  color: #347f76;
-  box-shadow: 0 2px 8px rgba(44, 96, 88, .12);
-}
-.acp-profile-fields { gap: 18px 20px; }
-.acp-profile-fields > label, .acp-profile-fields fieldset { color: #40535a; font-size: 12.5px; }
+.acp-profile-fields { grid-template-columns: minmax(0, 500px); gap: 30px; }
+.acp-profile-fields > label { font-size: 14px; gap: 6px; }
 .acp-profile-fields input, .acp-profile-fields select {
-  min-height: 43px;
-  padding: 9px 12px;
-  border-color: #cbd6d5;
-  border-radius: 8px;
-  background-color: #fff;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-.acp-profile-fields input:hover, .acp-profile-fields select:hover { border-color: #9db9b5; }
-.acp-profile-fields input:focus, .acp-profile-fields select:focus {
-  outline: 0;
-  border-color: #389b8d;
-  box-shadow: 0 0 0 3px rgba(56,155,141,.13);
-}
-.acp-profile-save-row {
-  position: sticky;
-  bottom: 0;
-  margin-top: 5px;
-  padding: 14px 0;
-  background: linear-gradient(180deg, rgba(244,247,247,0), #f4f7f7 24%);
+  height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: white;
 }
 .acp .acp-primary { min-height: 41px; box-shadow: 0 5px 13px rgba(22,143,131,.18); }
 .acp-email-section { padding-top: 10px; }

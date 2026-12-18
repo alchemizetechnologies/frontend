@@ -1,12 +1,16 @@
+import { sample, read } from './teamPreview';
 import React,{useState,useEffect} from 'react';
 import './UsersTeams.css';
 const statuses=['Active','Pending','Bounced','Deactivated','AI Teammates'];
 const columns=['Name','Email','Seat','Access','Default Team (Formerly Main Team)','Invite Status','Last Active (GMT+5:30)','Created date (GMT+5:30)'];
-const sample=[{id:'demo',name:'Demo Admin',email:'admin@example.com',seat:'Core',access:'Super Admin',team:'--',status:'Active',last:'Today',created:'--'}];
-function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
-export default function UsersTeams({initialUsers=sample}){
- const [tab,T]=useState('Users'),[users,U]=useState(()=>read('alchemize-users-preview',initialUsers)),[capacity,C]=useState(()=>read('alchemize-seat-preview',2)),[view,V]=useState('Active'),[query,Q]=useState(''),[seat,S]=useState('All'),[last,L]=useState('All'),[ai,A]=useState('Hidden'),[selected,X]=useState([]),[cols,K]=useState(columns),[modal,M]=useState(''),[menu,B]=useState(''),[email,E]=useState(''),[role,R]=useState('Standard user'),[target,G]=useState(null),[message,J]=useState(''),[asc,D]=useState(true),[extra,F]=useState(false),[access,H]=useState('All');
+export default function UsersTeams({initialUsers=sample,initialModal=''}){
+ const [tab,T]=useState('Users'),[users,U]=useState(()=>read('alchemize-users-preview',initialUsers)),[capacity,C]=useState(()=>read('alchemize-seat-preview',2)),[view,V]=useState('Active'),[query,Q]=useState(''),[seat,S]=useState('All'),[last,L]=useState('All'),[ai,A]=useState('Hidden'),[selected,X]=useState([]),[cols,K]=useState(columns),[modal,M]=useState(initialModal),[menu,B]=useState(''),[email,E]=useState(''),[role,R]=useState('Standard user'),[target,G]=useState(null),[message,J]=useState(''),[asc,D]=useState(true),[extra,F]=useState(false),[access,H]=useState('All');
  useEffect(()=>{localStorage.setItem('alchemize-users-preview',JSON.stringify(users));localStorage.setItem('alchemize-seat-preview',JSON.stringify(capacity))},[users,capacity]);
+ useEffect(()=>{
+   const refresh=()=>{U(read('alchemize-users-preview',initialUsers));V('Pending')};
+   window.addEventListener('team-preview-added',refresh);
+   return ()=>window.removeEventListener('team-preview-added',refresh);
+ },[initialUsers]);
  const core=users.filter(u=>u.seat==='Core'&&u.status!=='Deactivated').length, dev=users.filter(u=>u.seat==='Developer'&&u.status!=='Deactivated').length;
  const filtered=users.filter(u=>(tab==='Seats'?u.status!=='Deactivated':view==='All'||u.status===view)&&(`${u.name} ${u.email}`.toLowerCase().includes(query.toLowerCase()))&&(seat==='All'||u.seat===seat)&&(last==='All'||u.last===last)&&(access==='All'||u.access===access)&&(tab==='Seats'||ai==='Shown'||view==='AI Teammates'||u.status!=='AI Teammates')).sort((a,b)=>asc?a.name.localeCompare(b.name):b.name.localeCompare(a.name));
  const clear=()=>{Q('');S('All');L('All');A('Hidden');H('All');X([])};

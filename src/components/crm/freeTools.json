@@ -1,0 +1,444 @@
+[
+  {
+    "hub": "Marketing Hub",
+    "rows": [
+      [
+        "Agent Hub"
+      ],
+      [
+        "Agent Builder",
+        "Build and deploy custom agents with simple automation tailored to your business."
+      ],
+      [
+        "Prospecting agent"
+      ],
+      [
+        "Content Agent (Beta)",
+        "Only available for existing alchemizetechnologies AEO customers"
+      ],
+      [
+        "Customer agent"
+      ],
+      [
+        "SEO recommendations & optimizations",
+        "Basic recommendations.\tBasic recommendations, one page at a time."
+      ],
+      [
+        "Ad management",
+        "3 connected accounts. Website audience creation only.\t3 connected accounts. Advanced website audiences. 2 contact and company list audiences. 5 ad conversion events."
+      ],
+      [
+        "Ad retargeting",
+        "All available ad types",
+        "2 audiences\tAll available ad types",
+        "2 audiences"
+      ],
+      [
+        "Simple ad automation",
+        "1 simple workflow per form, with up to 10 actions."
+      ],
+      [
+        "CRM segments",
+        "10 active CRM segments",
+        "1,000 static CRM segments",
+        "Additional limits\tUp to 50 active CRM segments and 1,000 static CRM segments. CRM segmentation criteria limited to form submission data, contact property information, and marketing email activity."
+      ],
+      [
+        "Filter insights in segments (Beta)"
+      ],
+      [
+        "Segment analytics (Beta)"
+      ],
+      [
+        "Live chat",
+        "Includes alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Conversational bots",
+        "Limited features\tLimited features"
+      ],
+      [
+        "Facebook Messenger integration",
+        "Send and receive simple messages and quick replies\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Inbound Agent (Beta)"
+      ],
+      [
+        "CTAs",
+        "Does not include custom targeting by device type, country, referral URL, etc."
+      ],
+      [
+        "Email marketing",
+        "2,000 email sends per calendar month, with alchemizetechnologies branding\t5x marketing contact tier email send limit per calendar month. Connect and authenticate an email sending domain.",
+        "Remove alchemizetechnologies branding"
+      ],
+      [
+        "Email automation",
+        "1 automated action\tUp to 10 automated actions"
+      ],
+      [
+        "Email health reporting",
+        "Limited features\tLimited features"
+      ],
+      [
+        "Messaging Insights (Beta)"
+      ],
+      [
+        "Cookie Management Tools",
+        "Create up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button.\tCreate up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove alchemizetechnologies branding."
+      ],
+      [
+        "Reporting dashboard",
+        "10 dashboards, 50 reports per dashboard\t30 dashboards, 50 reports per dashboard"
+      ],
+      [
+        "Website traffic analytics",
+        "Standard web analytics dashboard\tStandard web analytics dashboard"
+      ],
+      [
+        "alchemizetechnologies Work (Beta)",
+        "Limited automation"
+      ],
+      [
+        "Brand Identity"
+      ]
+    ]
+  },
+  {
+    "hub": "Sales Hub",
+    "rows": [
+      [
+        "alchemizetechnologies mobile app"
+      ],
+      [
+        "1-to-1 email",
+        "Includes alchemizetechnologies branding\talchemizetechnologies branding removed"
+      ],
+      [
+        "Canned snippets",
+        "Up to 3 snippets\tUp to 5,000 snippets"
+      ],
+      [
+        "Email templates",
+        "Up to 3 email templates per account.\tUp to 10,000 email templates per account."
+      ],
+      [
+        "Agent Hub"
+      ],
+      [
+        "Agent Builder",
+        "Build and deploy custom agents with simple automation tailored to your business."
+      ],
+      [
+        "Data Agent"
+      ],
+      [
+        "Prospecting agent"
+      ],
+      [
+        "Customer agent"
+      ],
+      [
+        "Live chat",
+        "Includes alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Conversational bots",
+        "Limited features\tLimited features"
+      ],
+      [
+        "Facebook Messenger integration",
+        "Send and receive simple messages and quick replies\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Calling",
+        "500 minutes"
+      ],
+      [
+        "alchemizetechnologies-provided phone numbers",
+        "1 phone number. Not supported in all countries."
+      ],
+      [
+        "Sales automation",
+        "Up to 50 workflows with restricted triggers and actions."
+      ],
+      [
+        "Inbound Agent (Beta)"
+      ],
+      [
+        "Pipelines",
+        "Up to 15 total pipelines per account across object types."
+      ],
+      [
+        "Meeting scheduling",
+        "Maximum of 1 personal meetings link",
+        "Includes alchemizetechnologies branding\t1,000 personal & team meetings links",
+        "Remove alchemizetechnologies branding"
+      ],
+      [
+        "Reporting dashboard",
+        "10 dashboards, 50 reports per dashboard\t30 dashboards, 50 reports per dashboard"
+      ],
+      [
+        "Sales analytics"
+      ],
+      [
+        "Goals",
+        "Limited features"
+      ],
+      [
+        "Custom Signals (Beta)"
+      ],
+      [
+        "Notetaker"
+      ],
+      [
+        "alchemizetechnologies Work (Beta)",
+        "Limited automation"
+      ]
+    ]
+  },
+  {
+    "hub": "Service Hub",
+    "rows": [
+      [
+        "Live chat",
+        "Includes alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Conversational bots",
+        "Limited features\tLimited features"
+      ],
+      [
+        "Facebook Messenger integration",
+        "Send and receive simple messages and quick replies\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Inbound Agent (Beta)"
+      ],
+      [
+        "Ticketing"
+      ],
+      [
+        "Calling",
+        "500 minutes"
+      ],
+      [
+        "alchemizetechnologies-provided phone numbers",
+        "1 phone number. Not supported in all countries."
+      ],
+      [
+        "Agent Hub"
+      ],
+      [
+        "Agent Builder",
+        "Build and deploy custom agents with simple automation tailored to your business."
+      ],
+      [
+        "Customer agent"
+      ],
+      [
+        "Prospecting agent"
+      ],
+      [
+        "Data Agent"
+      ],
+      [
+        "Reporting dashboard",
+        "10 dashboards, 50 reports per dashboard\t30 dashboards, 50 reports per dashboard"
+      ],
+      [
+        "Service analytics"
+      ],
+      [
+        "1-to-1 email",
+        "Includes alchemizetechnologies branding\talchemizetechnologies branding removed"
+      ],
+      [
+        "Canned snippets",
+        "Up to 3 snippets\tUp to 5,000 snippets"
+      ],
+      [
+        "Email templates",
+        "Up to 3 email templates per account.\tUp to 10,000 email templates per account."
+      ],
+      [
+        "Meeting scheduling",
+        "Maximum of 1 personal meetings link",
+        "Includes alchemizetechnologies branding\t1,000 personal & team meetings links",
+        "Remove alchemizetechnologies branding"
+      ],
+      [
+        "Notetaker"
+      ],
+      [
+        "alchemizetechnologies Work (Beta)",
+        "Limited automation"
+      ]
+    ]
+  },
+  {
+    "hub": "Content Hub",
+    "rows": [
+      [
+        "Agent Hub"
+      ],
+      [
+        "Agent Builder",
+        "Build and deploy custom agents with simple automation tailored to your business."
+      ],
+      [
+        "Prospecting agent"
+      ],
+      [
+        "Data Agent"
+      ],
+      [
+        "Customer agent"
+      ],
+      [
+        "Ad management",
+        "3 connected accounts. Website audience creation only.\t3 connected accounts. Advanced website audiences. 2 contact and company list audiences. 5 ad conversion events."
+      ],
+      [
+        "AI assistants"
+      ],
+      [
+        "AI image generator"
+      ],
+      [
+        "Blog",
+        "One blog on the same subdomain as your website. Up to 100 blog posts, 20 authors, and 50 tags. Includes alchemizetechnologies branding.\tOne blog on the same subdomain as your website. Includes 10K blog posts, up to 20 authors, and 50 tags. Remove alchemizetechnologies branding."
+      ],
+      [
+        "Built-in AMP (Accelerated Mobile Pages) support for blogs"
+      ],
+      [
+        "CTAs",
+        "Does not include custom targeting by device type, country, referral URL, etc."
+      ],
+      [
+        "Landing pages",
+        "Up to 30 total landing pages. Includes alchemizetechnologies branding.\tUp to 30 total landing pages. Includes custom templates. Remove alchemizetechnologies branding."
+      ],
+      [
+        "Live chat",
+        "Includes alchemizetechnologies branding\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Conversational bots",
+        "Limited features\tAdditional features"
+      ],
+      [
+        "Facebook Messenger integration",
+        "Send and receive simple messages and quick replies\tRemove alchemizetechnologies branding"
+      ],
+      [
+        "Inbound Agent (Beta)"
+      ],
+      [
+        "Website pages",
+        "Up to 30 total website pages.",
+        "Includes alchemizetechnologies branding.",
+        "Favicon is not customizable.\tUp to 30 total website pages.",
+        "Remove alchemizetechnologies branding."
+      ],
+      [
+        "99.95% measured uptime"
+      ],
+      [
+        "Advanced menus",
+        "Applies to website pages and blog posts. Does not include landing pages.\tApplies to website pages and blog posts. Does not include landing pages."
+      ],
+      [
+        "Apex hosting and redirects"
+      ],
+      [
+        "Automatically-generated XML sitemap"
+      ],
+      [
+        "Cookie Management Tools",
+        "Create up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button.\tCreate up to 100 consent banners with different geotargeting rules, languages, and banner templates. Includes support for GPC signals. Allow visitors to update their consent preferences with the cookie settings button. Remove alchemizetechnologies branding."
+      ],
+      [
+        "Connect a custom domain"
+      ],
+      [
+        "Custom domain security settings"
+      ],
+      [
+        "Design manager"
+      ],
+      [
+        "Drag-and-drop editor"
+      ],
+      [
+        "Local website development"
+      ],
+      [
+        "Mobile optimization"
+      ],
+      [
+        "Premium hosting"
+      ],
+      [
+        "Site export"
+      ],
+      [
+        "Website structure import"
+      ],
+      [
+        "Content library",
+        "Includes content library module, with alchemizetechnologies branding.\tIncludes content library module. Remove alchemizetechnologies branding."
+      ],
+      [
+        "URL mappings"
+      ],
+      [
+        "Multi-language content creation",
+        "Up to 3 alchemizetechnologies-supported languages\tUp to 50 alchemizetechnologies-supported languages"
+      ],
+      [
+        "Reporting dashboard",
+        "10 dashboards, 50 reports per dashboard\t30 dashboards, 50 reports per dashboard"
+      ],
+      [
+        "Website traffic analytics",
+        "Standard web analytics dashboard\tStandard web analytics dashboard"
+      ],
+      [
+        "SEO recommendations & optimizations",
+        "Basic recommendations.\tBasic recommendations."
+      ]
+    ]
+  },
+  {
+    "hub": "Data Hub",
+    "rows": [
+      [
+        "Agent Hub"
+      ],
+      [
+        "Agent Builder",
+        "Build and deploy custom agents with simple automation tailored to your business."
+      ],
+      [
+        "Prospecting agent"
+      ],
+      [
+        "Data Agent"
+      ],
+      [
+        "Customer agent"
+      ],
+      [
+        "Data sync"
+      ],
+      [
+        "Data quality overview (Beta)",
+        "Scan account for data quality issues daily."
+      ]
+    ]
+  }
+]

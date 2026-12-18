@@ -18,6 +18,7 @@ const Bundle = lazy(() => import("./components/pages/Bundle"));
 const SitePage = lazy(() => import("./components/pages/SitePage"));
 const PrivacyPolicy = lazy(() => import("./components/pages/PrivacyPolicy"));
 const ManageCookies = lazy(() => import("./components/pages/ManageCookies"));
+const WebinarRegistration = lazy(() => import("./components/pages/WebinarRegistration"));
 const Footer = lazy(() => import("./components/shared/footer"));
 const AuthPage = lazy(() => import("./components/auth/AuthPage"));
 const OnboardingRole = lazy(() => import("./components/onboarding/OnboardingRole"));
@@ -87,6 +88,7 @@ function App() {
             <Route path="/contact" element={<><Contact /><Footer /></>} />
             <Route path="/privacy-policy" element={<><PrivacyPolicy /><Footer /></>} />
             <Route path="/manage-cookies" element={<><ManageCookies /><Footer /></>} />
+            <Route path="/webinar/inbound-agent" element={<WebinarRegistration />} />
             <Route path="/pricing" element={<><Pricing /><Footer /></>} />
             <Route path="/pricing/marketing-plus" element={<><MarketingPlus /><Footer /></>} />
             <Route path="/pricing/smart-crm" element={<><SmartCrm /><Footer /></>} />
@@ -104,7 +106,19 @@ function App() {
             <Route path="/account/:accountId" element={<RequireAuth><AccountDetails /></RequireAuth>} />
             <Route path="/marketplace-settings/:accountNumber/downloads/:downloadTab" element={<RequireAuth><AccountsDashboard /></RequireAuth>} />
             <Route path="/workspace/:accountNumber/dashboard" element={<RequireAuth><AccountsDashboard /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/smart-crm" element={<RequireAuth><AccountsDashboard pricingRoute="smart-crm" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/customer-platform" element={<RequireAuth><AccountsDashboard pricingRoute="customer-platform" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/free-tools" element={<RequireAuth><AccountsDashboard pricingRoute="free-tools" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/marketers" element={<RequireAuth><AccountsDashboard pricingRoute="marketers" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/marketing" element={<RequireAuth><AccountsDashboard pricingRoute="marketing" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/sales" element={<RequireAuth><AccountsDashboard pricingRoute="sales" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/service" element={<RequireAuth><AccountsDashboard pricingRoute="service" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/content" element={<RequireAuth><AccountsDashboard pricingRoute="content" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/data" element={<RequireAuth><AccountsDashboard pricingRoute="data" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/revenue" element={<RequireAuth><AccountsDashboard pricingRoute="revenue" /></RequireAuth>} />
+            <Route path="/pricing/:accountNumber/for-you" element={<RequireAuth><AccountsDashboard pricingRoute /></RequireAuth>} />
             <Route path="/workspace/:accountNumber" element={<RequireAuth><AccountWorkspace /></RequireAuth>} />
+            <Route path="/academy/:accountNumber" element={<RequireAuth><AccountsDashboard initialNav="academy" /></RequireAuth>} />
             <Route path="/workspace/:accountNumber/contacts" element={<RequireAuth><AccountContact /></RequireAuth>} />
             <Route path="/contacts" element={<RequireAuth><AccountContact /></RequireAuth>} />
             <Route path="/companies" element={<RequireAuth><Companies /></RequireAuth>} />

@@ -2,6 +2,7 @@ import QuickCreate from "./QuickCreate";
 import Tasks from "../crm/Tasks";
 import CallingPanel from "./CallingPanel";
 import AgentHub from "../developer/AgentHub";
+import AlchemizeAcademy from "../developer/AlchemizeAcademy";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { authRequest } from "../auth/authApi";
@@ -37,6 +38,7 @@ import SocialMedia from "../marketing/SocialMedia";
 import Videos from "../developer/Videos";
 import Calendar from "../developer/Calendar";
 import CalendarPreferences from "../developer/CalendarPreferences";
+import CreateUserDrawer from "./CreateUserDrawer";
 import Podcasts from "../developer/Podcasts";
 import CaseStudies from "../developer/CaseStudies";
 import ContentEmbed from "../developer/ContentEmbed";
@@ -395,7 +397,7 @@ function HelpCenterPanel({ context, onClose, onChat }) {
       </header>
       <div className="hs-help-scroll">
         <section className="hs-academy-section">
-          <strong className="hs-academy-brand"><span aria-hidden="true">✦</span> Alchemize Academy</strong>
+          <strong className="hs-academy-brand"><span aria-hidden="true">✦</span> alchemizetechnologies Academy</strong>
           <label className="hs-help-search">
             <span className="hs-sr-only">Search help videos</span>
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="What would you like to learn?" />
@@ -411,7 +413,7 @@ function HelpCenterPanel({ context, onClose, onChat }) {
             ))}
           </div> : <p className="hs-help-no-results">No videos match “{query}”. Try another search.</p>}
           {selectedVideo && <div className="hs-help-video-detail"><strong>{videos.find((video) => video.id === selectedVideo)?.title}</strong><p>{videos.find((video) => video.id === selectedVideo)?.summary}</p><small>Video preview is available in this local demo.</small></div>}
-          <button type="button" className="hs-help-academy-link" onClick={() => setSelectedVideo("profile")}>Go to Alchemize Academy home <span aria-hidden="true">↗</span></button>
+          <button type="button" className="hs-help-academy-link" onClick={() => setSelectedVideo("profile")}>Go to alchemizetechnologies Academy home <span aria-hidden="true">↗</span></button>
         </section>
         <section className="hs-help-support">
           <h3>Support</h3>
@@ -643,12 +645,12 @@ function NavIcon({ type }) {
   }
 }
 
-export default function WorkspaceDashboard() {
+export default function WorkspaceDashboard({ pricingRoute = false, initialNav = "home" }) {
   const { accountNumber, downloadTab } = useParams();
   const downloadsRoute = downloadTab === "modules" || downloadTab === "themes";
   const navigate = useNavigate();
   const [activeGuideId, setActiveGuideId] = useState("service");
-  const [navigation, setActiveNav] = useState(downloadsRoute ? "calendar preferences" : "home");
+  const [navigation, setActiveNav] = useState(pricingRoute ? "pricing" : downloadsRoute ? "calendar preferences" : initialNav);
   const creating = typeof navigation === "object";
   const activeNav = creating ? navigation.page : navigation;
   const [moreOpen, setMoreOpen] = useState(false);
@@ -660,6 +662,8 @@ export default function WorkspaceDashboard() {
   const [connectedApps, setConnectedApps] = useState({});
   const [breezeOpen, setBreezeOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [classicUser, setClassicUser] = useState(false);
+  const [creatingUser, setCreatingUser] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [creditsHelpOpen, setCreditsHelpOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -674,12 +678,13 @@ export default function WorkspaceDashboard() {
   const openMarketplaceApps = () => openMarketplace("Apps");
   const [marketplaceMenuOpen, setMarketplaceMenuOpen] = useState(false);
   const [preferencesInitialItem, setPreferencesInitialItem] = useState(downloadsRoute ? "Marketplace Downloads" : "General");
+  const [profileVisit, setProfileVisit] = useState(0);
   const viewingDownloads = activeNav === "calendar preferences" && preferencesInitialItem === "Marketplace Downloads";
   useEffect(() => {
-    if (downloadsRoute && !viewingDownloads) {
+    if ((downloadsRoute && !viewingDownloads) || (pricingRoute && activeNav !== "pricing")) {
       navigate("/workspace/" + accountNumber + "/dashboard", { replace: true });
     }
-  }, [downloadsRoute, viewingDownloads, accountNumber, navigate]);
+  }, [downloadsRoute, viewingDownloads, pricingRoute, activeNav, accountNumber, navigate]);
   const [notificationTab, setNotificationTab] = useState("Unread");
   const [trashedNotificationIds, setTrashedNotificationIds] = useState([]);
   const [signOutError, setSignOutError] = useState("");
@@ -1033,6 +1038,14 @@ export default function WorkspaceDashboard() {
     );
   };
 
+  const openAccountSettings = (item, classic = false) => {
+    setClassicUser(classic);
+    setPreferencesInitialItem(item);
+    setProfileVisit(visit => visit + 1);
+    setBreezeOpen(false);
+    goTo("calendar preferences");
+  };
+
   const goTo = (key) => {
     setActiveNav(key);
     setMoreOpen(false);
@@ -1047,6 +1060,11 @@ export default function WorkspaceDashboard() {
   return (
     <div className="hs-page" data-marketplace={activeNav === "marketplace" || activeNav === "agent hub" || viewingDownloads || undefined}>
       {/* Top Bar */}
+      {creatingUser && <CreateUserDrawer
+        onClose={() => setCreatingUser(false)}
+        onClassic={() => { setCreatingUser(false); openAccountSettings("Users & Teams", true); }}
+        onUpgrade={() => { setCreatingUser(false); goTo("starter"); }}
+      />}
       <header className="hs-topbar">
         <div className="hs-topbar-left">
           <Link to="/" className="hs-brand-btn" title="Back to alchemizetechnologies Accounts">
@@ -1258,53 +1276,72 @@ export default function WorkspaceDashboard() {
               onClick={() => setAccountOpen((o) => !o)}
             >
               <span className="hs-account-avatar">
-                {companyName.charAt(0).toUpperCase()}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21a8 8 0 0 1 16 0" />
+                </svg>
               </span>
               <span className="hs-account-name">{companyName}</span>
-              <span className="hs-account-caret">▾</span>
+              <svg className="hs-account-caret" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
 
             {accountOpen && (
               <div className="hs-account-menu" role="menu">
                 <div className="hs-account-who">
-                  <span className="hs-account-avatar-lg">
-                    {ownerName.charAt(0).toUpperCase()}
+                  <span className="hs-account-avatar-lg" aria-hidden="true">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor">
+                      <circle cx="24" cy="22" r="7" />
+                      <path d="M9 48a15 17 0 0 1 30 0" />
+                    </svg>
                   </span>
                   <div>
                     <strong>{ownerName}</strong>
                     {ownerEmail && <span className="hs-account-mail">{ownerEmail}</span>}
+                    <button type="button" className="hs-account-item is-link" role="menuitem"
+                      onClick={() => openAccountSettings("General")}>
+                      Profile &amp; Preferences
+                    </button>
                   </div>
                 </div>
-                <button type="button" className="hs-account-item is-link" role="menuitem">
-                  Profile &amp; Preferences
-                </button>
 
                 <div className="hs-account-section">
+                  <Link to="/account" role="menuitem">Switch account</Link>
                   <small>Account</small>
                   <b>{companyName}</b>
                   <span>{accountNumber}</span>
                 </div>
 
-                <button type="button" className="hs-account-item" role="menuitem" onClick={() => goTo("home")}>
+                <button type="button" className="hs-account-item account-row" role="menuitem" onClick={() => goTo("home")}>
                   Start Guide
                 </button>
-                <Link to="/account" className="hs-account-item" role="menuitem">
-                  Switch account
-                </Link>
-
-                <div className="hs-account-divider" />
-                <button type="button" className="hs-account-item" role="menuitem" onClick={() => goTo("starter")}>
-                  Pricing &amp; Features
+                <button type="button" className="hs-account-item account-row" role="menuitem" onClick={() => {
+                  setAccountOpen(false);
+                  setCreatingUser(true);
+                }}>
+                  <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" aria-hidden="true">
+                    <rect x="2" y="1" width="11" height="14" rx="1" />
+                    <circle cx="7.5" cy="6" r="2" />
+                    <path d="M4 12q3.5-6 7 0M0 4h3M0 12h3" />
+                  </svg>
+                  Create a user
                 </button>
-                <button type="button" className="hs-account-item" role="menuitem">
+
+                <Link className="hs-account-item" role="menuitem" target="_blank" rel="noopener"
+                  to={`/pricing/${accountNumber}/for-you?upgradeSource=nav-dropdown`}
+                  onClick={() => setAccountOpen(false)}>
+                  Pricing &amp; Features ↗
+                </Link>
+                <button type="button" className="hs-account-item" role="menuitem" onClick={() => openAccountSettings("Account & Billing")}>
                   Account &amp; Billing
                 </button>
 
                 <div className="hs-account-divider" />
-                <button type="button" className="hs-account-item" role="menuitem">
+                <button type="button" className="hs-account-item" role="menuitem" onClick={() => openAccountSettings("Product Updates")}>
                   Product Updates
                 </button>
-                <button type="button" className="hs-account-item" role="menuitem">
+                <button type="button" className="hs-account-item" role="menuitem" onClick={() => { setAccountOpen(false); navigate(`/academy/${accountNumber}`); }}>
                   alchemizetechnologies Academy
                 </button>
                 <button type="button" className="hs-account-item" role="menuitem">
@@ -1633,7 +1670,9 @@ export default function WorkspaceDashboard() {
           onScroll={activeNav === "home" ? updateHomeScrollProgress : undefined}
           style={(                    ["agent hub", "calendar", "meetings scheduler", "calendar preferences", "marketplace", "podcasts", "case studies", "embeds", "remix", "videos", "seo", "social", "lead scoring", "web traffic analytics", "memberships", "developer projects", "design manager", "sales workspace", "prospecting agent", "documents", "sequences", "forecast", "sales analytics", "contracts", "invoices", "payments", "subscriptions", "payment links", "revenue agent", "quotes", "billing portal", "chatflows", "help desk", "data integration", "data agent", "customer success", "customer agent", "knowledge base", "customer portal", "feedback surveys", "service analytics"].includes(activeNav)) ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" } : activeNav === "brand" ? { padding: 0, margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" } : activeNav === "buyer intent" ? { padding: "16px", margin: 0, minWidth: 0, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden", background: "#efefef" } : activeNav === "forms" ? { padding: 0, margin: 0, borderRadius: "16px 0 0 0", background: "#fff", minWidth: 0, minHeight: 0, overflowX: "hidden", overflowY: "auto" } : undefined}
         >
-          {activeNav === "agent hub" ? (
+          {activeNav === "academy" ? (
+            <AlchemizeAcademy />
+          ) : activeNav === "agent hub" ? (
             <AgentHub onBuyNow={() => goTo("starter")} />
           ) : activeNav === "marketplace" ? (
             <MarketplaceHome key={marketplaceTab} initialTab={marketplaceTab}
@@ -1644,10 +1683,11 @@ export default function WorkspaceDashboard() {
           ) : activeNav === "contacts" ? (
             <AccountContact initialCreate={creating} onBack={() => setActiveNav("home")} />
           ) : activeNav === "calendar preferences" ? (
-            <CalendarPreferences onOpenMarketplaceApps={openMarketplaceApps}
+            <CalendarPreferences classicUser={classicUser} key={profileVisit} ownerName={ownerName === "Account owner" ? "" : ownerName}
+              onOpenMarketplaceApps={openMarketplaceApps}
               downloadCategory={downloadTab === "modules" ? "Modules" : "Themes"}
               onDownloadCategory={name => navigate("/marketplace-settings/" + accountNumber + "/downloads/" + name.toLowerCase(), {replace:true})}
-              onSettingChange={setPreferencesInitialItem}
+              onSettingChange={item => { setClassicUser(false); setPreferencesInitialItem(item); }}
               onReports={() => {setPreferencesInitialItem("General"); setActiveNav("dashboards");}} initialItem={preferencesInitialItem} onBack={() => { setPreferencesInitialItem("General"); setActiveNav("home"); }} />
           ) : activeNav === "companies" ? (
             <Companies initialCreate={creating} />
@@ -1777,6 +1817,8 @@ export default function WorkspaceDashboard() {
             <Blog onNavigate={setActiveNav} />
           ) : activeNav === "revenue hub" ? (
             <Revenue onNavigate={setActiveNav} />
+          ) : activeNav === "pricing" ? (
+            <StarterUpgrade onPayments={() => goTo("payments")} key={String(pricingRoute)} page={pricingRoute === true ? "for-you" : pricingRoute} smartCrm={pricingRoute === "smart-crm"} companyName={companyName} ownerName={ownerName} />
           ) : activeNav === "starter" ? (
             <StarterUpgrade />
           ) : activeNav === "workflows" ? (
